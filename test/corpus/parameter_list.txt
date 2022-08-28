@@ -1,0 +1,23 @@
+================
+parameter list
+================
+
+fn x(a: bool, b: int) __builtin__
+
+fn x(b: int,) __builtin__
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list
+      (parameter (identifier) (type (builtin_type)))
+      (parameter (identifier) (type (builtin_type))))
+    (builtin_marker))
+  (unit_definition
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type (builtin_type))))
+    (builtin_marker)))

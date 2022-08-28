@@ -1,0 +1,19 @@
+================
+entity
+================
+
+entity x() -> bool {
+    true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (expression
+        (bool_literal))))
+)

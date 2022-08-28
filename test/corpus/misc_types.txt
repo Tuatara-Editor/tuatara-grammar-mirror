@@ -1,0 +1,27 @@
+================
+misc types
+================
+
+fn x(
+  b: (bool, bool),
+  c: [bool; 10]
+) __builtin__
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type
+          (tuple_type
+            (type (builtin_type))
+            (type (builtin_type)))))
+      (parameter
+        (identifier)
+        (type
+          (array_type
+            (type (builtin_type))
+            (type (int_literal))))))
+    (builtin_marker)))

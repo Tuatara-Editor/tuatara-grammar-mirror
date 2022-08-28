@@ -1,0 +1,51 @@
+================
+fn bodies
+================
+
+fn x() {
+  true
+}
+
+fn x() {
+  0
+}
+
+fn x() {
+  let x = 0;
+  0
+}
+
+fn x() {
+  let x: bool = 0;
+  0
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (expression
+        (bool_literal))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (expression
+        (int_literal))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (identifier) (expression (int_literal)))
+      (expression
+        (int_literal))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (identifier) (type (builtin_type)) (expression (int_literal)))
+      (expression
+        (int_literal)))))

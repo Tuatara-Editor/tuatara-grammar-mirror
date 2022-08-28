@@ -1,0 +1,18 @@
+================
+generic type
+================
+
+fn x() -> int<8> __builtin__
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type
+      (builtin_type)
+      (type (int_literal)))
+    (builtin_marker)))
+
+

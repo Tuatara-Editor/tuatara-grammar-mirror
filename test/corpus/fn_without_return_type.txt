@@ -1,0 +1,13 @@
+================
+fn without return type
+================
+
+fn x() __builtin__
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (builtin_marker)))

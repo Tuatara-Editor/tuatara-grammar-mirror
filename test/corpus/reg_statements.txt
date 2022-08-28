@@ -1,0 +1,41 @@
+================
+Reg statements
+================
+
+fn x() {
+  reg(clk) x = 0;
+  true
+}
+
+fn x() {
+  reg(clk) x reset(rst: true) = 0;
+  true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (reg_statement
+        (identifier)
+        (identifier)
+        (expression (int_literal)))
+      (expression
+        (bool_literal))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (reg_statement
+        (identifier)
+        (identifier)
+        (reg_reset
+            (identifier)
+            (expression (bool_literal)))
+        (expression (int_literal)))
+      (expression
+        (bool_literal))))
+)

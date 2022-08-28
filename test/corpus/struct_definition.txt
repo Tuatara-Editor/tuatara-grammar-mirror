@@ -1,0 +1,30 @@
+================
+struct definition
+================
+
+struct X{}
+
+struct X<T, #T>{}
+
+struct X{a: bool}
+
+
+---
+
+(source_file
+  (struct_definition
+    (identifier)
+    (braced_parameter_list))
+
+  (struct_definition
+    (identifier)
+    (generic_parameters
+      (identifier)
+      (identifier))
+    (braced_parameter_list))
+
+  (struct_definition
+    (identifier)
+    (braced_parameter_list
+      (parameter
+        (identifier) (type (builtin_type))))))

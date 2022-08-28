@@ -1,0 +1,21 @@
+================
+generic_with_multi_args
+================
+
+fn x() -> X<1, 2> __builtin__
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type
+      (identifier)
+      (type
+        (int_literal))
+      (type
+        (int_literal)))
+    (builtin_marker)))
+
+

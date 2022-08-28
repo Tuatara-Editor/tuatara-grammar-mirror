@@ -1,0 +1,29 @@
+================
+pipeline
+================
+
+pipeline(10) x(clk: clk) -> bool {
+        let x = 0;
+    reg;
+        true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (int_literal)
+    (identifier)
+    (parameter_list
+        (parameter
+            (identifier)
+            (type (identifier))))
+    (type (builtin_type))
+    (block
+      (let_binding
+        (identifier)
+        (expression (int_literal)))
+      (pipeline_reg_marker)
+      (expression
+        (bool_literal))))
+)
