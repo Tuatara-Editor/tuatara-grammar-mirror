@@ -25,7 +25,11 @@ module.exports = grammar({
         ),
 
         unit_definition: $ => seq(
-            'fn',
+            choice(
+                $._fn_start,
+                $._entity_start,
+                $._pipeline_start
+            ),
             $.identifier,
             $.parameter_list,
             optional(
@@ -37,6 +41,15 @@ module.exports = grammar({
             $._body_or_builtin
         ),
 
+        _fn_start: $ => 'fn',
+        _entity_start: $ => 'entity',
+        _pipeline_start: $ => seq(
+            'pipeline',
+            '(',
+            $.int_literal,
+            ')',
+        ),
+
         struct_definition: $ => seq(
             'struct',
             $.identifier,
@@ -46,7 +59,62 @@ module.exports = grammar({
 
         _body_or_builtin: $ => choice(
             $.builtin_marker,
-            // TODO fn body
+            $.block
+        ),
+
+        block: $ => seq (
+            '{',
+            repeat($._statement),
+            $.expression,
+            '}'
+        ),
+
+        _statement: $ => choice (
+            $.let_binding,
+            $.reg_statement,
+            $.pipeline_reg_marker,
+        ),
+
+        let_binding: $ => seq (
+            'let',
+            $.identifier,
+            optional(seq(':', $.type)),
+            '=',
+            $.expression,
+            ';'
+        ),
+
+        reg_statement: $ => seq (
+            'reg',
+            '(',
+            $.identifier,
+            ')',
+            $.identifier,
+            optional($.reg_reset),
+            '=',
+            $.expression,
+            ';'
+        ),
+
+        pipeline_reg_marker: $ => 'reg;',
+
+        reg_reset: $ => seq (
+            'reset',
+            '(',
+            $.identifier,
+            ':',
+            $.expression,
+            ')',
+        ),
+
+        expression: $ => choice(
+            $.bool_literal,
+            $.int_literal
+        ),
+
+        bool_literal: $ => choice(
+            'true',
+            'false'
         ),
 
         builtin_marker: $ => choice('__builtin__'),
