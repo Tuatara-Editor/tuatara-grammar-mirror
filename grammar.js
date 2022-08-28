@@ -65,7 +65,7 @@ module.exports = grammar({
         block: $ => seq (
             '{',
             repeat($._statement),
-            $.expression,
+            $._expression,
             '}'
         ),
 
@@ -80,7 +80,7 @@ module.exports = grammar({
             $.identifier,
             optional(seq(':', $.type)),
             '=',
-            $.expression,
+            $._expression,
             ';'
         ),
 
@@ -92,7 +92,7 @@ module.exports = grammar({
             $.identifier,
             optional($.reg_reset),
             '=',
-            $.expression,
+            $._expression,
             ';'
         ),
 
@@ -103,11 +103,24 @@ module.exports = grammar({
             '(',
             $.identifier,
             ':',
-            $.expression,
+            $._expression,
             ')',
         ),
 
-        expression: $ => choice(
+        _expression: $ => choice (
+            $._base_expression,
+            $.binary_expression
+        ),
+
+        op_add: $ => '+',
+        op_mul: $ => '*',
+
+        binary_expression: $ => choice (
+            prec.left(2, seq($._expression, $.op_mul, $._expression)),
+            prec.left(1, seq($._expression, $.op_add, $._expression)),
+        ),
+
+        _base_expression: $ => choice(
             $.bool_literal,
             $.int_literal
         ),

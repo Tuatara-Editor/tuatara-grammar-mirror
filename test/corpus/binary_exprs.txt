@@ -1,0 +1,55 @@
+================
+Binary expressions
+================
+
+fn x() -> bool {
+    0 + 1
+}
+
+fn x() -> bool {
+    0 * 2 + 1
+}
+
+fn x() -> bool {
+    0 + 2 * 1
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_add)
+        (int_literal))))
+
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (binary_expression
+          (int_literal)
+          (op_mul)
+          (int_literal))
+        (op_add)
+        (int_literal))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_add)
+        (binary_expression
+          (int_literal)
+          (op_mul)
+          (int_literal)))))
+)
+

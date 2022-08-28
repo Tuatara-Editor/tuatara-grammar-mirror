@@ -14,6 +14,5 @@ entity x() -> bool {
     (parameter_list)
     (type (builtin_type))
     (block
-      (expression
-        (bool_literal))))
+      (bool_literal)))
 )

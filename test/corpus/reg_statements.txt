@@ -22,9 +22,8 @@ fn x() {
       (reg_statement
         (identifier)
         (identifier)
-        (expression (int_literal)))
-      (expression
-        (bool_literal))))
+        (int_literal))
+        (bool_literal)))
   (unit_definition
     (identifier)
     (parameter_list)
@@ -34,8 +33,7 @@ fn x() {
         (identifier)
         (reg_reset
             (identifier)
-            (expression (bool_literal)))
-        (expression (int_literal)))
-      (expression
-        (bool_literal))))
+            (bool_literal))
+        (int_literal))
+        (bool_literal)))
 )

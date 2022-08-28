@@ -27,25 +27,21 @@ fn x() {
     (identifier)
     (parameter_list)
     (block
-      (expression
-        (bool_literal))))
+      (bool_literal)))
   (unit_definition
     (identifier)
     (parameter_list)
     (block
-      (expression
-        (int_literal))))
+      (int_literal)))
   (unit_definition
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (expression (int_literal)))
-      (expression
-        (int_literal))))
+      (let_binding (identifier) (int_literal))
+      (int_literal)))
   (unit_definition
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (type (builtin_type)) (expression (int_literal)))
-      (expression
-        (int_literal)))))
+      (let_binding (identifier) (type (builtin_type)) (int_literal))
+      (int_literal))))
