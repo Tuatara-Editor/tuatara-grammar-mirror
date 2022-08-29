@@ -109,15 +109,54 @@ module.exports = grammar({
 
         _expression: $ => choice (
             $._base_expression,
-            $.binary_expression
+            $.binary_expression,
+            $.unary_expression
         ),
 
         op_add: $ => '+',
+        op_sub: $ => '-',
         op_mul: $ => '*',
+        op_equals: $ => '==',
+        op_lt: $ => '<',
+        op_gt: $ => '>',
+        op_le: $ => '<=',
+        op_ge: $ => '>=',
+        op_lshift: $ => '<<',
+        op_rshift: $ => '>>',
+        op_bitwise_and: $ => '&',
+        op_bitwise_xor: $ => '^',
+        op_bitwise_or: $ => '|',
+        op_logical_and: $ => '&&',
+        op_logical_or: $ => '||',
+
+        // Combined parsers for operators which have the same precedence
+        _op_add_like: $ => choice($.op_add, $.op_sub),
+        _op_relational: $ => choice($.op_lt, $.op_gt, $.op_le, $.op_ge),
+        _op_shifty: $ => choice($.op_lshift, $.op_rshift),
+        _op_shifty: $ => choice($.op_lshift, $.op_rshift),
+
+        op_custom_infix: $ => seq('`', $.identifier, '`'),
 
         binary_expression: $ => choice (
-            prec.left(2, seq($._expression, $.op_mul, $._expression)),
-            prec.left(1, seq($._expression, $.op_add, $._expression)),
+            prec.left(-1, seq($._expression, $.op_mul, $._expression)),
+            prec.left(-2, seq($._expression, $._op_add_like, $._expression)),
+            prec.left(-3, seq($._expression, $._op_shifty, $._expression)),
+            prec.left(-4, seq($._expression, $.op_equals, $._expression)),
+            prec.left(-5, seq($._expression, $._op_relational, $._expression)),
+            prec.left(-6, seq($._expression, $.op_bitwise_and, $._expression)),
+            prec.left(-7, seq($._expression, $.op_bitwise_xor, $._expression)),
+            prec.left(-8, seq($._expression, $.op_bitwise_or, $._expression)),
+            prec.left(-9, seq($._expression, $.op_logical_and, $._expression)),
+            prec.left(-10, seq($._expression, $.op_logical_or, $._expression)),
+            prec.left(-11, seq($._expression, $.op_custom_infix, $._expression)),
+        ),
+
+        unary_expression: $ => prec(
+            0,
+            choice (
+                seq($.op_sub, $._expression),
+                seq('!', $._expression),
+            )
         ),
 
         _base_expression: $ => choice(
