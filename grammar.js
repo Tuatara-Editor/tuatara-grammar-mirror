@@ -24,6 +24,7 @@ module.exports = grammar({
         _item: $ => choice(
             $.unit_definition,
             $.struct_definition,
+            $.enum_definition,
             $.use,
         ),
 
@@ -59,6 +60,18 @@ module.exports = grammar({
             optional($.generic_parameters),
             $.braced_parameter_list,
         ),
+
+
+        enum_definition: $ => seq(
+            'enum',
+            $.identifier,
+            optional($.generic_parameters),
+            $.enum_body,
+        ),
+
+        enum_body: $ => seq('{', sep($.enum_member, ',', true), '}'),
+
+        enum_member: $ => seq($.identifier, optional($.braced_parameter_list)),
 
         use: $ => seq(
             'use',
@@ -328,11 +341,15 @@ module.exports = grammar({
                 optional($._generic_list),
             ),
             $.tuple_type,
-            $.array_type
+            $.array_type,
+            $.mut_wire,
+            $.wire
         ),
 
         tuple_type: $ => seq('(', sep($.type, ',', true), ')'),
         array_type: $ => seq('[', $.type, ';', $.type, ']'),
+        mut_wire: $ => seq('&', 'mut', $.type),
+        wire: $ => seq('&', $.type),
 
         _generic_list: $ => seq (
             '<',
@@ -359,7 +376,8 @@ module.exports = grammar({
 
         builtin_type: $ => choice (
             'int',
-            'bool'
+            'bool',
+            'clock'
         ),
 
         // TODO: Same regex as spade
