@@ -26,5 +26,5 @@ struct X{a: bool}
   (struct_definition
     (identifier)
     (braced_parameter_list
-      (parameter
-        (identifier) (type (builtin_type))))))
+      (typed_parameter
+        (parameter (identifier)) (type (builtin_type))))))

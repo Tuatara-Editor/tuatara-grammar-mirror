@@ -1,0 +1,10 @@
+================
+comment
+================
+// abc
+
+---
+
+(source_file
+    (line_comment)
+)

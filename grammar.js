@@ -16,18 +16,21 @@ function sep(rule, separator, trailing) {
 module.exports = grammar({
     name: "spade",
 
+    extras: $ => [/\s/, $.line_comment],
+
     rules: {
         source_file: $ => repeat($._item),
 
         _item: $ => choice(
             $.unit_definition,
-            $.struct_definition
+            $.struct_definition,
+            $.use,
         ),
 
         unit_definition: $ => seq(
             choice(
-                $._fn_start,
-                $._entity_start,
+                'fn',
+                'entity',
                 $._pipeline_start
             ),
             $.identifier,
@@ -57,6 +60,12 @@ module.exports = grammar({
             $.braced_parameter_list,
         ),
 
+        use: $ => seq(
+            'use',
+            $.path,
+            ';'
+        ),
+
         _body_or_builtin: $ => choice(
             $.builtin_marker,
             $.block
@@ -70,18 +79,19 @@ module.exports = grammar({
         ),
 
         _statement: $ => choice (
-            $.let_binding,
-            $.reg_statement,
-            $.pipeline_reg_marker,
+            seq($.let_binding, ';'),
+            seq($.reg_statement, ';'),
+            seq($.pipeline_reg_marker, ';'),
+            seq($.assert_statement, ';'),
+            seq($.pipeline_stage_name),
         ),
 
         let_binding: $ => seq (
             'let',
-            $.identifier,
+            $._pattern,
             optional(seq(':', $.type)),
             '=',
             $._expression,
-            ';'
         ),
 
         reg_statement: $ => seq (
@@ -93,10 +103,12 @@ module.exports = grammar({
             optional($.reg_reset),
             '=',
             $._expression,
-            ';'
         ),
 
-        pipeline_reg_marker: $ => 'reg;',
+        pipeline_reg_marker: $ => 'reg',
+        pipeline_stage_name: $ => seq('\'', $.identifier),
+
+        assert_statement: $ => seq('assert', $._expression),
 
         reg_reset: $ => seq (
             'reset',
@@ -110,7 +122,7 @@ module.exports = grammar({
         _expression: $ => choice (
             $._base_expression,
             $.binary_expression,
-            $.unary_expression
+            $.unary_expression,
         ),
 
         op_add: $ => '+',
@@ -156,12 +168,86 @@ module.exports = grammar({
             choice (
                 seq($.op_sub, $._expression),
                 seq('!', $._expression),
+                seq('*', $._expression)
             )
         ),
 
+        if_expression: $ => seq(
+            'if',
+            $._expression,
+            $.block,
+            'else',
+            $.block
+        ),
+
+        match_expression: $ => seq(
+            'match',
+            $._expression,
+            $.match_block
+        ),
+
+        match_block: $ => seq(
+            '{',
+            optional(seq(
+              repeat($.match_arm),
+              alias($.last_match_arm, $.match_arm)
+            )),
+            '}'
+        ),
+
+        match_arm: $ => seq(
+            $._pattern,
+            '=>',
+            choice(
+                seq($._expression, ','),
+            )
+        ),
+
+        last_match_arm: $ => seq(
+            field('pattern', $._pattern),
+            '=>',
+            field('value', $._expression),
+            optional(',')
+        ),
+
         _base_expression: $ => choice(
+            $._simple_base_expression,
+            $.field_access
+        ),
+
+
+        _simple_base_expression: $ => choice(
             $.bool_literal,
-            $.int_literal
+            $.int_literal,
+            $.array_literal,
+            $.tuple_literal,
+            $.identifier,
+            $.match_expression,
+            $.function_call,
+            $.entity_instance,
+            $.pipeline_instance,
+            $.stage_reference,
+            $.if_expression,
+            $.paren_expression,
+        ),
+
+        field_access: $ => seq($._simple_base_expression, '.', $.identifier),
+
+        array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
+        tuple_literal: $ => seq('(', $._expression, ',', sep($._expression, ',', true), ')'),
+
+        paren_expression: $ => seq('(', $._expression, ')'),
+
+        function_call: $ => seq($._path_or_ident, $.argument_list),
+        entity_instance: $ => seq('inst', $._path_or_ident, $.argument_list),
+        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', $._path_or_ident, $.argument_list),
+
+        stage_reference: $ => seq(
+            'stage',
+            '(',
+            choice($.identifier, seq(optional(choice('-', '+')), $.int_literal)),
+            ').',
+            $.identifier
         ),
 
         bool_literal: $ => choice(
@@ -171,22 +257,68 @@ module.exports = grammar({
 
         builtin_marker: $ => choice('__builtin__'),
 
+        argument_list: $ => choice(
+            $._positional_argument_list,
+            $._named_argument_list
+        ),
+
+        _named_argument_list: $ => seq(
+            '$(',
+            sep($._named_argument, ',', true),
+            ')'
+        ),
+
+        _named_argument: $ => choice (
+            $.parameter,
+            seq($.parameter, ':', $._expression)
+        ),
+
+        _positional_argument_list: $ => seq(
+            '(',
+            sep(seq($._expression), ',', true),
+            ')'
+        ),
+
         parameter_list: $ => seq(
             '(',
-            sep($.parameter, ',', true),
+            sep($.typed_parameter, ',', true),
             ')',
         ),
 
         braced_parameter_list: $ => seq(
             '{',
-            sep($.parameter, ',', true),
+            sep($.typed_parameter, ',', true),
             '}',
         ),
 
-        parameter: $ => seq(
-            $.identifier,
+        typed_parameter: $ => seq(
+            $.parameter,
             ':',
             $.type
+        ),
+
+        parameter: $ => $.identifier,
+
+        _pattern: $ => choice(
+            $.identifier,
+            $.path,
+            $.int_literal,
+            $.bool_literal,
+            $.tuple_pattern,
+            $.named_unpack,
+            $.positional_unpack
+        ),
+
+        tuple_pattern: $ => seq('(', sep($._pattern, ',', true) ,')'),
+        named_unpack: $ => seq($._path_or_ident, $._named_pattern_list),
+        positional_unpack: $ => seq($._path_or_ident, $._positional_pattern_list),
+
+        _named_pattern_list: $ => seq('$(', sep($.named_pattern_param, ',', true), ')'),
+        _positional_pattern_list: $ => seq('(', sep($._pattern, ',', true), ')'),
+
+        named_pattern_param: $ => choice(
+            $.parameter,
+            seq($.parameter, ':', $._pattern)
         ),
 
         type: $ => choice(
@@ -233,10 +365,21 @@ module.exports = grammar({
         // TODO: Same regex as spade
         identifier: $ => /[\p{XID_Start}_]\p{XID_Continue}*/u,
 
+        path: $ => seq($.identifier, '::', optional(sep1($.identifier, "::", false))),
+        _path_or_ident: $ => choice($.path, $.identifier),
+
         int_literal: $ => choice(
             /[0-9][0-9_]*/,
             /0x[0-9A-Fa-f][0-9_A-Fa-f]*/,
             /0b[0-1][0-1_]*/
-        )
+        ),
+
+        comment: $ => choice(
+          $.line_comment,
+        ),
+
+        line_comment: $ => token(seq(
+          '//', /.*/
+        )),
     }
 })

@@ -12,14 +12,14 @@ fn x(
   (unit_definition
     (identifier)
     (parameter_list
-      (parameter
-        (identifier)
+      (typed_parameter
+        (parameter (identifier))
         (type
           (tuple_type
             (type (builtin_type))
             (type (builtin_type)))))
-      (parameter
-        (identifier)
+      (typed_parameter
+        (parameter (identifier))
         (type
           (array_type
             (type (builtin_type))

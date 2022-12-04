@@ -1,0 +1,11 @@
+===
+Simple use statement
+===
+use a::b;
+---
+
+(source_file
+  (use
+    (path 
+      (identifier)
+      (identifier))))
