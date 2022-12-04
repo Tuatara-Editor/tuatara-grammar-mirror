@@ -93,6 +93,7 @@ module.exports = grammar({
 
         _statement: $ => choice (
             seq($.let_binding, ';'),
+            seq($.set_statement, ';'),
             seq($.reg_statement, ';'),
             seq($.pipeline_reg_marker, ';'),
             seq($.assert_statement, ';'),
@@ -116,6 +117,13 @@ module.exports = grammar({
             optional($.reg_reset),
             '=',
             $._expression,
+        ),
+
+        set_statement: $ => seq (
+            'set',
+            $._expression,
+            '=',
+            $._expression
         ),
 
         pipeline_reg_marker: $ => 'reg',
@@ -258,7 +266,7 @@ module.exports = grammar({
         stage_reference: $ => seq(
             'stage',
             '(',
-            choice($.identifier, seq(optional(choice('-', '+')), $.int_literal)),
+            choice(field('stage', $.identifier), seq(optional(choice('-', '+')), $.int_literal)),
             ').',
             $.identifier
         ),
