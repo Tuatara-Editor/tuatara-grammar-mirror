@@ -75,7 +75,7 @@ module.exports = grammar({
 
         use: $ => seq(
             'use',
-            $.path,
+            $.scoped_identifier,
             ';'
         ),
 
@@ -251,9 +251,9 @@ module.exports = grammar({
 
         paren_expression: $ => seq('(', $._expression, ')'),
 
-        function_call: $ => seq($._path_or_ident, $.argument_list),
-        entity_instance: $ => seq('inst', $._path_or_ident, $.argument_list),
-        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', $._path_or_ident, $.argument_list),
+        function_call: $ => seq($._scoped_or_raw_ident, $.argument_list),
+        entity_instance: $ => seq('inst', $._scoped_or_raw_ident, $.argument_list),
+        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', $._scoped_or_raw_ident, $.argument_list),
 
         stage_reference: $ => seq(
             'stage',
@@ -313,8 +313,7 @@ module.exports = grammar({
         parameter: $ => $.identifier,
 
         _pattern: $ => choice(
-            $.identifier,
-            $.path,
+            $._scoped_or_raw_ident,
             $.int_literal,
             $.bool_literal,
             $.tuple_pattern,
@@ -323,8 +322,8 @@ module.exports = grammar({
         ),
 
         tuple_pattern: $ => seq('(', sep($._pattern, ',', true) ,')'),
-        named_unpack: $ => seq($._path_or_ident, $._named_pattern_list),
-        positional_unpack: $ => seq($._path_or_ident, $._positional_pattern_list),
+        named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),
+        positional_unpack: $ => seq($._scoped_or_raw_ident, $._positional_pattern_list),
 
         _named_pattern_list: $ => seq('$(', sep($.named_pattern_param, ',', true), ')'),
         _positional_pattern_list: $ => seq('(', sep($._pattern, ',', true), ')'),
@@ -383,8 +382,16 @@ module.exports = grammar({
         // TODO: Same regex as spade
         identifier: $ => /[\p{XID_Start}_]\p{XID_Continue}*/u,
 
-        path: $ => seq($.identifier, '::', optional(sep1($.identifier, "::", false))),
-        _path_or_ident: $ => choice($.path, $.identifier),
+        scoped_identifier: $ => seq(
+          field('path', optional(choice(
+            $._path,
+          ))),
+          '::',
+          field('name', $.identifier)
+        ),
+
+        _path: $ => choice($.scoped_identifier, $.identifier),
+        _scoped_or_raw_ident: $ => choice($.scoped_identifier, $.identifier),
 
         int_literal: $ => choice(
             /[0-9][0-9_]*/,

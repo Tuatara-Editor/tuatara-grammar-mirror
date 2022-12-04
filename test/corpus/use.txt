@@ -6,6 +6,6 @@ use a::b;
 
 (source_file
   (use
-    (path 
+    (scoped_identifier 
       (identifier)
       (identifier))))
