@@ -211,3 +211,21 @@ fn a() {
     (parameter_list)
     (block
       (field_access (identifier) (identifier)))))
+
+
+===
+Self
+===
+
+fn a() {
+  self
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (self))))

@@ -26,6 +26,7 @@ module.exports = grammar({
             $.struct_definition,
             $.enum_definition,
             $.use,
+            $.impl,
         ),
 
         unit_definition: $ => seq(
@@ -67,6 +68,14 @@ module.exports = grammar({
             $.identifier,
             optional($.generic_parameters),
             $.enum_body,
+        ),
+
+        impl: $ => seq(
+            'impl',
+            $._scoped_or_raw_ident,
+            '{',
+            repeat($.unit_definition),
+            '}'
         ),
 
         enum_body: $ => seq('{', sep($.enum_member, ',', true), '}'),
@@ -198,7 +207,7 @@ module.exports = grammar({
             $._expression,
             $.block,
             'else',
-            $.block
+            choice($.if_expression, $.block)
         ),
 
         match_expression: $ => seq(
@@ -250,6 +259,7 @@ module.exports = grammar({
             $.stage_reference,
             $.if_expression,
             $.paren_expression,
+            $.self
         ),
 
         field_access: $ => seq($._simple_base_expression, '.', $.identifier),
@@ -302,6 +312,7 @@ module.exports = grammar({
 
         parameter_list: $ => seq(
             '(',
+            optional(seq($.self, optional(','))),
             sep($.typed_parameter, ',', true),
             ')',
         ),
@@ -319,6 +330,7 @@ module.exports = grammar({
         ),
 
         parameter: $ => $.identifier,
+        self: $ => 'self',
 
         _pattern: $ => choice(
             $._scoped_or_raw_ident,
