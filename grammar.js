@@ -27,6 +27,7 @@ module.exports = grammar({
             $.enum_definition,
             $.use,
             $.impl,
+            $.comptime_config,
         ),
 
         unit_definition: $ => seq(
@@ -88,6 +89,8 @@ module.exports = grammar({
             ';'
         ),
 
+        comptime_config: $ => seq('$config', $.identifier, '=', $.int_literal),
+
         _body_or_builtin: $ => choice(
             $.builtin_marker,
             $.block
@@ -107,6 +110,7 @@ module.exports = grammar({
             seq($.pipeline_reg_marker, ';'),
             seq($.assert_statement, ';'),
             seq($.pipeline_stage_name),
+            seq($.comptime_if),
         ),
 
         let_binding: $ => seq (
@@ -135,8 +139,28 @@ module.exports = grammar({
             $._expression
         ),
 
-        pipeline_reg_marker: $ => 'reg',
+        pipeline_reg_marker: $ => seq('reg', optional(seq('*', $.int_literal))),
         pipeline_stage_name: $ => seq('\'', $.identifier),
+
+        _comptime_operator: $ => choice($.op_lt, $.op_gt, $.op_le, $.op_ge, $.op_equals),
+        comptime_if: $ => seq(
+            '$if',
+            $.identifier,
+            $._comptime_operator,
+            $.int_literal,
+            '{',
+            repeat(
+                $._statement,
+            ),
+            '}',
+            optional($.comptime_else)
+        ),
+        comptime_else: $ => seq(
+            '$else',
+            '{',
+            repeat($._statement),
+            '}'
+        ),
 
         assert_statement: $ => seq('assert', $._expression),
 

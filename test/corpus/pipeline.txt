@@ -115,3 +115,24 @@ pipeline(10) x() -> bool {
       (pipeline_reg_marker)
       (stage_reference (int_literal) (identifier)))))
 
+
+================
+reg with multiplier
+================
+
+pipeline(10) x() {
+    reg*10;
+        true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (int_literal)
+    (identifier)
+    (parameter_list)
+    (block
+      (pipeline_reg_marker (int_literal))
+      (bool_literal)))
+)
