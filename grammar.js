@@ -37,6 +37,7 @@ module.exports = grammar({
                 $._pipeline_start
             ),
             $.identifier,
+            optional($.generic_parameters),
             $.parameter_list,
             optional(
                 seq(

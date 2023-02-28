@@ -71,3 +71,36 @@ fn x(
         (type
           (wire (type (builtin_type))))))
     (builtin_marker)))
+
+===
+Generic type argument
+===
+
+fn x<T>() __builtin__
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (generic_parameters
+      (identifier))
+    (parameter_list)
+    (builtin_marker)))
+
+
+===
+Generic integer type argument
+===
+
+fn x<#T>() __builtin__
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (generic_parameters
+      (identifier))
+    (parameter_list)
+    (builtin_marker)))
