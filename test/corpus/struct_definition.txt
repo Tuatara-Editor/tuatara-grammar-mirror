@@ -28,3 +28,16 @@ struct X{a: bool}
     (braced_parameter_list
       (typed_parameter
         (parameter (identifier)) (type (builtin_type))))))
+
+================
+struct port definition
+================
+
+struct port X{}
+
+---
+
+(source_file
+  (struct_definition
+    (identifier)
+    (braced_parameter_list)))

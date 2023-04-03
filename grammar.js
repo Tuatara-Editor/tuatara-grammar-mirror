@@ -59,6 +59,7 @@ module.exports = grammar({
 
         struct_definition: $ => seq(
             'struct',
+            optional('port'),
             $.identifier,
             optional($.generic_parameters),
             $.braced_parameter_list,
@@ -110,6 +111,7 @@ module.exports = grammar({
             seq($.reg_statement, ';'),
             seq($.pipeline_reg_marker, ';'),
             seq($.assert_statement, ';'),
+            seq($.decl_statement, ';'),
             seq($.pipeline_stage_name),
             seq($.comptime_if),
         ),
@@ -139,6 +141,8 @@ module.exports = grammar({
             '=',
             $._expression
         ),
+
+        decl_statement: $ => seq('decl', sep1($.identifier, ',', true)),
 
         pipeline_reg_marker: $ => seq('reg', optional(seq('*', $.int_literal))),
         pipeline_stage_name: $ => seq('\'', $.identifier),
