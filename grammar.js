@@ -1,472 +1,277 @@
+const name = /[a-zA-Z_]\w*/;
+const exponent = /[eE][+-]?[0-9]+/;
+
+let cur = 1;
 const PREC = {
-  ASSIGNMENT: 0, 
-  LOGICAL_XOR: 1, 
-  LOGICAL_OR: 2, 
-  LOGICAL_AND: 3, 
-  BITWISE_OR: 4, 
-  BITWISE_XOR: 5, 
-  BITWISE_AND: 6, 
-  EQUALITY: 7, 
-  COMPARISON: 8, 
-  SHIFT: 9, 
-  ADD: 10, 
-  MULTIPLY: 11, 
-  CAST: 12,
-  UNARY: 13, 
-}
+  ASSIGN: cur++,
+  LOR: cur++,
+  LXOR: cur++,
+  LAND: cur++,
+  EQUALITY: cur++,
+  COMPARISON: cur++,
+  BOR: cur++,
+  BXOR: cur++,
+  BAND: cur++,
+  SHIFT: cur++,
+  ADD: cur++,
+  MULTIPLY: cur++,
+  CAST: cur++,
+  UNARY: cur++,
+  POSTFIX: cur++,
+};
 
 module.exports = grammar ({
-
-  name: 'hare', 
+  name: 'hare',
 
   extras:  $ => [
-    /\s|\\\r?\n/,
-    $.comment, 
+    /\s/,
+    $.comment,
   ],
-  
-  conflicts: $ => [
-    [$.integer_constant, $.floating_constant],
-    [$.identifier], // enum
-    [$.bindings], // parenthesized expressions in array/slice specifiers
-    [$.for_predicate, $.expression], // second/third production rules in for predicate. 
-    [$.if_expression]
-  ],
+
+  word: $ => $.keyword,
 
   rules: {
-
-    // The Translation Unit. 
-    unit: $ => seq(
-      optional($.imports), 
+    sub_unit: $ => seq(
+      optional($.imports),
       optional($.declarations),
     ),
-    
-    // Imports.  
-    imports: $ => repeat1($.use_statement),
 
-    use_statement: $ => seq(
-      'use', 
-      choice(
-        seq($.identifier, ';'), 
-        seq($.name, '=', $.identifier, ';'),
-        seq($.identifier, '::', '{', $.name_list, '}', ';')
-      ),
-    ),
+    keyword: $ => token(choice(
+      'abort', 'align', 'alloc', 'append', 'as', 'assert', 'bool', 'break',
+      'case', 'char', 'const', 'continue', 'def', 'defer', 'delete', 'else',
+      'enum', 'export', 'f32', 'f64', 'false', 'fn', 'for', 'free', 'i16',
+      'i32', 'i64', 'i8', 'if', 'insert', 'int', 'is', 'len', 'let', 'match',
+      'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
+      'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8', 'uint',
+      'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart', 'void',
+      'yield', '_',
+    )),
 
-    name_list: $ => choice(
-      seq($.name, optional(',')),
-      seq($.name,',', $.name_list)
-    ), 
+    name: $ => /[a-zA-Z_]\w*/,
 
-    // Declarations. 
-    declarations: $ => repeat1(seq(optional('export'), $.declaration, ';')), 
-    
-    declaration: $ => choice(
-      $.global_declaration, 
-      $.constant_declaration, 
-      $.type_declaration, 
-      $.function_declaration
-    ),
-    
-    global_declaration: $ => choice(
-      seq('let', $.global_bindings),
-      seq('const', $.global_bindings)
-    ),
+    identifier: $ => token(seq(name, repeat(seq('::', name)))),
 
-    global_bindings: $ => 
-      seq($.global_binding, optional(seq(',', $.global_bindings))),
-    
-    global_binding: $ => seq(
-      optional($.decl_attr), 
-      $.identifier, ':', $.type, optional(seq('=', $.expression))
-    ),
+    comment: $ => /\/\/.*\n/,
 
-    decl_attr: $ => seq(
-      '@symbol', '(', $.string_constant, ')'
-    ),
+    // Types (§6.5)
+    type: $ => seq(optional('const'), optional('!'), $._storage_class),
 
-    constant_declaration: $ => seq('def', $.constant_bindings), 
-    
-    constant_bindings: $ => 
-      seq($.constant_binding, optional(seq(',', $.constant_bindings))),
-
-    constant_binding: $ => seq(
-      $.identifier, ':', $.type, '=', $.expression
-    ),
-    
-
-    type_declaration: $ => seq('type', $.type_bindings),
-    
-    type_bindings: $ => choice(
-      seq($.identifier, '=', $.type, optional(',')),
-      seq($.identifier, '=', $.type, ',', $.type_bindings)
-    ),
-    
-    function_declaration: $ => 
-      seq(optional($.fndec_attrs), 'fn', 
-        field('name', $.identifier), field('type', $.prototype), 
-        optional(seq('=', field('body', $.expression)))
-      ),
-    
-    fndec_attrs: $ => repeat1($.fndec_attr), 
-
-    fndec_attr: $ => choice(
-      '@fini',
-      '@init',
-      '@test',
-      $.fntype_attr, 
-      $.decl_attr
-    ),
-    
-    fntype_attr: $ => choice(
-      '@noreturn',
-    ),
-
-    // Types. 
-    type: $ => seq($._inner_type, optional('!')),
-
-    _inner_type: $ => seq( optional('const'), $.storage_class),
-
-    storage_class: $ => choice(
-      $.scalar_type,
-      $.struct_type,
-      $.union_type,
+    _storage_class: $ => choice(
+      $._scalar_type,
+      $.struct_union_type,
       $.tuple_type,
       $.tagged_union_type,
       $.slice_array_type,
       $.function_type,
       $.alias_type,
       $.unwrapped_alias,
-    ),
-    
-    scalar_type: $ => choice(
-      $.integer_type, 
-      $.floating_type, 
-      $.enum_type, 
-      $.pointer_type, 
-      'rune', 
-      'str',
-      'bool', 
-      'void'
-    ),
-    
-    integer_type: $ => choice(
-      'i8',
-      'i16',
-      'i32',
-      'i64',
-      'u8',
-      'u16',
-      'u32',
-      'u64',
-      'int',
-      'uint',
-      'size',
-      'uintptr',
-      'char',
-    ),
-    
-    floating_type: $ => choice(
-      'f32', 
-      'f64',
-    ),
-    
-    enum_type: $ => choice(
-      seq('enum', '{', $.enum_values, '}'), 
-      seq('enum', $.integer_type, '{', $.enum_values, '}'),
-    ),
-    
-    enum_values: $ => choice(
-      seq($.enum_value, optional(',')), 
-      seq($.enum_value, ',', $.enum_values), 
+      $._string_type,
     ),
 
-    enum_value: $ => choice(
-      $.name, 
-      seq($.name, '=', $.expression)
+    _scalar_type: $ => choice(
+      $._integer_type,
+      $._floating_type,
+      $.pointer_type,
+      'rune',
+      'bool',
+      'valist',
+      'void',
     ),
-    
+
+    _integer_type: $ => choice(
+      'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64', 'int', 'uint',
+      'size', 'uintptr', 'char',
+    ),
+
+    _floating_type: $ => choice(
+      'f32', 'f64',
+    ),
+
     pointer_type: $ => choice(
-      seq('*', $._inner_type), 
-      seq('nullable', '*', $._inner_type)
+      seq('*', $.type),
+      seq('nullable', '*', $.type),
     ),
-    
-    struct_type: $ =>seq('struct', '{', $.struct_union_fields, '}'),
-    union_type: $ =>seq('union', '{', $.struct_union_fields, '}'),
-    
-    struct_union_fields: $ => choice(
-      seq($.struct_union_field, optional(',')),
-      seq($.struct_union_field, ',', $.struct_union_fields)
+
+    struct_union_type: $ => choice(
+      seq('struct', optional('@packed'), '{', $._struct_union_fields, '}'),
+      seq('union', '{', $._struct_union_fields, '}'),
     ),
-    
+
+    _struct_union_fields: $ => seq(
+      $.struct_union_field,
+      repeat(seq(',', $.struct_union_field)),
+      optional(','),
+    ),
+
     struct_union_field: $ => seq(
-      optional($.offset_specifier), 
+      optional($.offset_specifier),
       choice(
-        seq($.name, ':', $.type), 
-        $.struct_type, 
-        $.union_type, 
-        $.identifier
+        seq($.name, ':', $.type),
+        $.struct_union_type,
+        $.identifier,
       )
     ),
-    
+
     offset_specifier: $ => seq('@offset', '(', $.expression, ')'),
 
-    tuple_type: $ => seq('(', $.tuple_types, ')'), 
+    tuple_type: $ =>
+      seq('(', $.type, repeat1(seq(',', $.type)), optional(','), ')'),
 
-    tuple_types: $ => choice(
-      seq($.type, ',', $.type, optional(',')), 
-      seq($.type, ',', $.tuple_types), 
-    ),
-    
-    tagged_union_type: $ => seq('(', $.tagged_types, ')'),
+    tagged_union_type: $ =>
+      seq('(', $.type, repeat1(seq('|', $.type)), optional('|'), ')'),
 
-    tagged_types: $ => seq($.type, '|', $.type, repeat(seq('|', $.type))),
-    
     slice_array_type: $ => choice(
-      seq('[',']', $._inner_type), 
-      seq('[', $.logical_or_expression, ']', $._inner_type), 
-      seq('[', '*', ']', $._inner_type), 
-      seq('[', '_', ']', $._inner_type)
-    ),
-    
-    function_type: $ => seq(optional($.fntype_attr), 'fn', $.prototype),
-    
-    prototype: $ => seq('(', optional($.parameter_list), ')', $._inner_type), 
-    
-    parameter_list: $ => choice(
-      seq($.parameters, optional(',')), 
-      seq($.parameters, '...', optional(',')),
-      seq($.parameters, ',', '...', optional(',')),
-    ),
-    
-    parameters: $ => choice(
-      $.parameter, 
-      seq($.parameters, ',', $.parameter)
-    ),
-    
-    parameter: $ => choice(
-      seq($.name, ':', $.type), 
-      seq('_', ':', $.type)
+      seq('[',']', $.type),
+      seq('[', $.expression, ']', $.type),
+      seq('[', '*', ']', $.type),
+      seq('[', '_', ']', $.type),
     ),
 
+    _string_type: $ => 'str',
+
+    function_type: $ => seq(optional($.fntype_attr), 'fn', $._prototype),
+
+    _prototype: $ => seq(
+      '(',
+      optional(seq(
+        $.parameter,
+        repeat(seq(',', $.parameter)),
+        optional(seq(optional(','), '...')),
+        optional(','),
+      )),
+      ')',
+      $.type
+    ),
+
+    fntype_attr: $ => choice(
+      '@noreturn',
+    ),
+
+    parameter: $ => choice(
+      seq($.name, ':', $.type),
+      seq('_', ':', $.type),
+    ),
 
     alias_type: $ => $.identifier,
 
     unwrapped_alias: $ => seq('...', $.identifier),
 
-
-    // Expressions. 
+    // Expressions (§6.6)
     constant: $ => choice(
-      $.integer_constant, 
-      $.floating_constant, 
-      $.rune_constant, 
-      $.string_constant, 
-      'true', 
-      'false', 
-      'null', 
-      'void'
+      $.integer_constant,
+      $.floating_constant,
+      $.rune_constant,
+      $.string_constant,
+      'true',
+      'false',
+      'null',
+      'void',
     ),
 
-    integer_constant: $ => choice(
-      seq('0x', $.hex_digits, optional($.integer_suffix)), 
-      seq('0o', $.octal_digits, optional($.integer_suffix)), 
-      seq('0b', $.binary_digits, optional($.integer_suffix)), 
-      seq($.decimal_digits, optional($.exponent), optional($.integer_suffix)), 
-    ),
-    
-    hex_digits: $ =>  repeat1($.hex_digit),
+    floating_constant: $ => token(choice(
+      seq(/[0-9]+.[0-9]+/, optional(exponent)),
+      seq(/[0-9]+/, optional(exponent), choice('f32', 'f64')),
+    )),
 
-    hex_digit: $ => choice(
-      '0',
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '7',
-      '8',
-      '9',
-      'A',
-      'B',
-      'C',
-      'D',
-      'E',
-      'F',
-      'a',
-      'b',
-      'c',
-      'd',
-      'e',
-      'f'
-    ),
-  
-    octal_digits: $ => repeat1($.octal_digit),
-    octal_digit: $ => choice(
-      '0',
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '7',
-    ),
-
-    binary_digits: $ => repeat1($.binary_digit), 
-    binary_digit: $ => choice('0', '1'),
-
-    decimal_digits: $ => repeat1($.decimal_digit), 
-    decimal_digit: $ => choice('0','1', '2', '3', '4', '5', '6', '7', '8', '9'),
-    
-    integer_suffix: $ => choice(
-      'i',
-      'u',
-      'z',
-      'i8',
-      'i16',
-      'i32',
-      'i64',
-      'u8',
-      'u16',
-      'u32',
-      'u64',
-    ),
-
-    floating_constant: $ => choice(
-      seq($.decimal_digits, '.', $.decimal_digits, optional($.exponent), optional($.floating_suffix)),
-      seq($.decimal_digits, optional($.exponent), $.floating_suffix),
-    ),
-    
-    exponent: $ => seq('e', $.decimal_digits), 
-
-    floating_suffix: $ => choice(
-      'f32', 
-      'f64'
-    ),
-    
-    rune_constant: $ => seq("'", $.rune, "'"),
-
-    rune: $ => choice(
-      token.immediate(/[^\']/), 
-      $.escape_sequence
-    ),
-
-    escape_sequence: $ => choice(
-      $.named_escape, 
-      seq(
-        "\\", 
-        token.immediate(
-          choice(
-            /x[0-9a-fA-F]{2}/,
-            /u[0-9a-fA-F]{4}/,
-            /U[0-9a-fA-F]{8}/
-          )
-        )
-      )
-    ),
-
-    named_escape: $ => seq( 
-      '\\', 
-      token.immediate(
+    integer_constant: $ => token(seq(
       choice(
-        '0', 
-        'n', 
-        'r',
-        't', 
-        'b', 
-        'f',
-        'a', 
-        'v',
-        '\\',
-        '\'',
-        '\"',
-      ))
-    ),
-    
-    string_constant: $ => repeat1(seq('"', optional($.string_chars), '"')),
-    
-    string_chars: $ => repeat1($.string_char),
-    string_char: $ => choice(
-      token.immediate(/[^\n"]/), 
-      $.escape_sequence
-    ),
-    
-    array_literal: $ => seq('[', optional($.array_members), ']'), 
-    array_members: $ => choice(
-      seq($.expression, optional(',')), 
-      seq($.expression, '...', optional(',')), 
-      seq($.expression, ',', $.array_members), 
+        /0x[0-9A-Fa-f]+/,
+        /0o[0-8]+/,
+        /0b[01]+/,
+        /[0-9]+/,
+      ),
+      optional(choice(
+        'i', 'u', 'z', 'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64',
+      )),
+    )),
+
+    rune_constant: $ => seq(
+      "'",
+      choice($.escape_sequence, token.immediate(prec(1, /[^\\']/))),
+      token.immediate("'"),
     ),
 
-    enum_literal: $ => seq($.identifier, '::', $.name), 
-    
-    struct_literal: $ => choice(
-      seq('struct', '{', seq($.field_values, optional(',')), '}'),
-      seq($.identifier, '{', $.struct_initializer, '}'),
+    escape_sequence: $ => token.immediate(choice(
+      /\\[0abfnrtv\\'"]/,
+      /\\x[0-9A-Fa-f]{2}/,
+      /\\u[0-9A-Fa-f]{4}/,
+      /\\U[0-9A-Fa-f]{8}/,
+    )),
+
+    string_constant: $ => seq(
+      '"',
+      repeat(choice($.escape_sequence, token.immediate(prec(1, /[^\\"]+/)))),
+      token.immediate('"'),
     ),
-    
-    struct_initializer: $ => choice(
-      '...',
-      seq($.field_values, optional(seq(',', optional('...')))),
+
+    array_literal: $ => seq(
+      '[',
+      optional(seq(
+        $.expression,
+        repeat(seq(',', $.expression)),
+        optional('...'),
+        optional(','),
+      )),
+      ']'
     ),
-    
-    field_values: $ => choice(
-      $.field_value, 
-      seq($.field_values, ',', $.field_value),
+
+    struct_literal: $ => seq(
+      choice('struct', $.identifier),
+      '{',
+      optional(seq(
+        $.field_value,
+        repeat(seq(',', $.field_value)),
+        optional(',')
+      )),
+      '}',
     ),
-    
+
     field_value: $ => choice(
-      seq($.name, '=', $.expression), 
-      seq($.name, ':', $.type, '=', $.expression), 
-      $.struct_literal
-    ),
-    
-    plain_expression: $ => choice(
-      $.identifier, 
-      $.constant, 
-      $.array_literal, 
-      $.enum_literal, 
+      seq($.name, '=', $.expression),
+      seq($.name, ':', $.type, '=', $.expression),
       $.struct_literal,
+      '...',
+    ),
+
+    tuple_literal: $ => seq(
+      '(',
+      $.expression,
+      repeat1(seq(',', $.expression)),
+      optional(','),
+      ')'
+    ),
+
+    _plain_expression: $ => choice(
+      $.identifier,
+      $.constant,
+      $.array_literal,
+      $.struct_literal,
+      $.tuple_literal,
     ),
 
     nested_expression: $ => choice(
-      $.plain_expression, 
-      seq('(', $.expression, ')'), 
-      seq('(', $.tuple_items, ')'), 
+      $._plain_expression,
+      seq('(', $.expression, ')'),
     ),
 
-    tuple_items: $ => choice(
-      seq($.expression, ',', $.expression, optional(',')), 
-      seq($.expression, ',', $.tuple_items), 
+    allocation_expression: $ => choice(
+      seq('alloc', '(', $.expression, ')'),
+      seq('alloc', '(', $.expression, '...', ')'),
+      seq('alloc', '(', $.expression, ',', $.expression, ')'),
+      seq('free', '(', $.expression, ')'),
     ),
     
-    allocation_expression: $ => choice(
-      seq('alloc','(', $.expression, ')'),
-      seq('alloc','(', $.expression, ',', $.expression, ')'),
-      seq('append', '(', $.object_selector, ',', $.append_values, ')'),
-      seq('append','(', '*', $.unary_expression, ',', $.append_values,')'),
-      seq('free', '(', $.expression, ')'),
-      seq('delete', '(', $.slicing_expression, ')'),
-      seq('delete', '(', $.indexing_expression, ')')
-    ),
-
-    append_values: $ => choice(
-      seq($.expression, optional(',')),
-      seq('...', $.expression, optional(',')),
-      seq($.expression, ',', $.append_values)
-    ),
-
-
-    assertion_expression: $ => choice(
-      seq('assert', '(', $.expression, ')'),
-      seq('assert', '(', $.expression, ',', $.string_constant, ')'),
-      seq('static', 'assert', '(', $.expression, ')'),
-      seq('static', 'assert', '(', $.expression ,',', $.string_constant, ')'),
-      seq('abort',  '(', optional($.string_constant), ')'),
+    assertion_expression: $ => seq(
+      optional('static'),
+      choice(
+        seq('assert', '(', $.expression, ')'),
+        seq('assert', '(', $.expression, ',', $.string_constant, ')'),
+        seq('abort',  '(', optional($.string_constant), ')'),
+      ),
     ),
 
     call_expression: $ => seq($.postfix_expression, '(', optional($.argument_list), ')'),
-    
+
     argument_list: $ => choice(
       seq($.expression, optional(',')),
       seq($.expression, '...', optional(',')),
@@ -474,39 +279,64 @@ module.exports = grammar ({
     ),
 
     measurement_expression: $ => choice(
-      $.size_expression, 
-      $.length_expression, 
-      $.offset_expression
+      $.align_expression,
+      $.size_expression,
+      $.length_expression,
+      $.offset_expression,
     ),
 
+    align_expression: $ => seq('align', '(', $.type, ')'),
+
     size_expression: $ => seq('size', '(', $.type, ')'),
-    
+
     length_expression: $ => seq('len', '(', $.expression, ')'),
-    
+
     offset_expression: $ => seq('offset', '(', $.field_access_expression, ')'),
 
     field_access_expression: $ => choice(
-      seq($.postfix_expression, field('selector', seq('.', $.name))), 
+      seq($.postfix_expression, field('selector', seq('.', $.name))),
       seq($.postfix_expression, field('selector', seq('.', $.integer_constant)))
     ),
-    
+
     indexing_expression: $ => seq($.postfix_expression, '[', $.expression, ']'),
 
     slicing_expression: $ => seq(
-      $.postfix_expression, '[', optional($.expression), 
-        '..',  optional($.expression), ']'
+      $.postfix_expression, '[', optional($.expression),
+        '..',  optional($.expression), ']',
     ),
-    
-    error_propagation: $ => seq($.postfix_expression, '?'),
+
+    slice_mutation_expression: $ =>
+      choice($.append_expression, $.insert_expression, $.delete_expression),
+
+    append_expression: $ => seq(
+      optional('static'),
+      choice(
+        seq('append', '(', $.expression, ',', $.expression, ')'),
+        seq('append', '(', $.expression, ',', $.expression, '...', ')'),
+        seq('append', '(', $.expression, ',', $.expression, ',', $.expression, ')'),
+      ),
+    ),
+
+    insert_expression: $ => seq(
+      optional('static'), 'insert', '(',
+      $.indexing_expression, ',', $.expression, optional('...'), ')',
+    ),
+
+    delete_expression: $ => seq(
+      optional('static'),
+      choice(
+        seq('delete', '(', $.slicing_expression, ')'),
+        seq('delete', '(', $.indexing_expression, ')'),
+      ),
+    ),
+
+    error_propagation: $ => seq($.postfix_expression, choice('?', '!')),
 
     postfix_expression: $ => choice(
       $.nested_expression,
-      $.allocation_expression,
-      $.assertion_expression,
       $.call_expression,
       $.field_access_expression,
       $.indexing_expression,
-      $.measurement_expression,
       $.slicing_expression,
       $.error_propagation,
     ),
@@ -514,122 +344,91 @@ module.exports = grammar ({
     object_selector: $ => choice(
       $.identifier,
       $.indexing_expression,
-      $.field_access_expression
-    ),
-    
-    unary_expression: $ => choice(
-      $.postfix_expression, 
-      prec.right(PREC.UNARY, 
-        seq(
-          field('operator', choice('+', '-', '~', '!', '*')),
-          field('argument', $.unary_expression)
-        )
-      ),
-      prec.right(PREC.UNARY, 
-        seq(
-          field('address', '&'), 
-          field('argument', $.object_selector)
-        )
-      )
-    ),
-    
-    cast_expression: $ => choice(
-      $.unary_expression, 
-      prec.left(PREC.CAST, field('type_cast', seq( $.cast_expression, ':', $.type))),
-      prec.left(PREC.CAST, field('as_cast', seq( $.cast_expression, 'as', $.type))),
-      prec.left(PREC.CAST, field('is_cast', seq( $.cast_expression, 'is', $.type)))
+      $.field_access_expression,
     ),
 
-    multiplicative_expression: $ => choice(
-      $.cast_expression, 
-      prec.left(PREC.MULTIPLY, seq($.multiplicative_expression, '*', $.cast_expression)),
-      prec.left(PREC.MULTIPLY, seq($.multiplicative_expression, '/', $.cast_expression)),
-      prec.left(PREC.MULTIPLY, seq($.multiplicative_expression, '%', $.cast_expression))
+    variadic_expression: $ => choice(
+      seq('vastart', '(', ')'),
+      seq('vaarg', '(', $.expression, ')'),
+      seq('vaend', '(', $.expression, ')'),
     ),
 
-    additive_expression: $ => choice(
-      $.multiplicative_expression, 
-      prec.left(PREC.ADD, seq($.additive_expression, '+', $.multiplicative_expression)),
-      prec.left(PREC.ADD, seq($.additive_expression, '-', $.multiplicative_expression))
-    ),
-    
-    shift_expression: $ => choice(
-      $.additive_expression, 
-      prec.left(PREC.SHIFT, seq($.multiplicative_expression, '<<', $.cast_expression)),
-      prec.left(PREC.SHIFT, seq($.multiplicative_expression, '>>', $.cast_expression))
-    ),
-    
-    and_expression: $ => choice(
-      $.shift_expression, 
-      prec.left(PREC.BITWISE_AND, seq($.and_expression, '&', $.shift_expression)), 
-    ),
-    
-    exclusive_or_expression: $ => choice(
-      $.and_expression, 
-      prec.left(PREC.BITWISE_XOR, seq($.exclusive_or_expression, '^', $.and_expression)),
-    ),
-    inclusive_or_expression: $ => choice(
-      $.exclusive_or_expression, 
-      prec.left(PREC.BITWISE_OR, seq($.inclusive_or_expression, '|', $.exclusive_or_expression)),
+    builtin_expression: $ => choice(
+      $.allocation_expression,
+      $.assertion_expression,
+      $.measurement_expression,
+      $.slice_mutation_expression,
+      $.variadic_expression,
     ),
 
-    comparison_expression: $ => choice(
-      $.inclusive_or_expression,
-      prec.left(PREC.COMPARISON, seq($.comparison_expression, '<',  $.inclusive_or_expression)),
-      prec.left(PREC.COMPARISON, seq($.comparison_expression, '>',  $.inclusive_or_expression)),
-      prec.left(PREC.COMPARISON, seq($.comparison_expression, '<=', $.inclusive_or_expression)),
-      prec.left(PREC.COMPARISON, seq($.comparison_expression, '>=', $.inclusive_or_expression))
-    ),
+    unary_expression: $ => prec.left(PREC.UNARY,
+      seq(choice('+', '-', '~', '!', '*', '&'), $.expression)),
 
-    equality_expression: $ => choice(
-      $.comparison_expression,
-      prec.left(PREC.EQUALITY, seq($.equality_expression, '==', $.comparison_expression)),
-      prec.left(PREC.EQUALITY, seq($.equality_expression, '!=', $.comparison_expression)),
-    ),
+    cast_expression: $ => prec.left(PREC.CAST, choice(
+      field('type_cast', seq($.expression, ':', $.type)),
+      field('as_cast', seq($.expression, 'as', $.assertion_target)),
+      field('is_cast', seq($.expression, 'is', $.assertion_target)),
+    )),
 
-    logical_and_expression: $ => choice(
-      $.equality_expression,
-      prec.left(PREC.LOGICAL_AND, seq($.logical_and_expression, '&&', $.equality_expression)),
-    ),
+    assertion_target: $ => choice($.type, 'null'),
 
-    logical_xor_expression: $ => choice(
-      $.logical_and_expression,
-      prec.left(PREC.LOGICAL_XOR, seq($.logical_xor_expression, '^^', $.logical_and_expression)),
-    ),
-    
-    logical_or_expression: $ => choice(
-      $.logical_xor_expression,
-      prec.left(PREC.LOGICAL_OR, seq($.logical_or_expression, '||', $.logical_xor_expression)),
-    ),
+    multiplicative_expression: $ => prec.left(PREC.MULTIPLY,
+      seq($.expression, choice('*', '/', '%'), $.expression)),
 
-    if_expression: $ => choice(
+    additive_expression: $ => prec.left(PREC.ADD,
+      seq($.expression, choice('+', '-'), $.expression)),
+
+    shift_expression: $ => prec.left(PREC.SHIFT,
+      seq($.expression, choice('<<', '>>'), $.expression)),
+
+    and_expression: $ => prec.left(PREC.BAND,
+      seq($.expression, '&', $.expression)),
+
+    exclusive_or_expression: $ => prec.left(PREC.BXOR,
+      seq($.expression, '^', $.expression)),
+
+    inclusive_or_expression: $ => prec.left(PREC.BOR,
+      seq($.expression, '|', $.expression)),
+
+    comparison_expression: $ => prec.left(PREC.COMPARISON,
+      seq($.expression, choice('<', '>', '<=', '>='), $.expression)),
+
+    equality_expression: $ => prec.left(PREC.EQUALITY,
+      seq($.expression, choice('==', '!='), $.expression)),
+
+    logical_and_expression: $ => prec.left(PREC.LAND,
+      seq($.expression, '&&', $.expression)),
+
+    logical_xor_expression: $ => prec.left(PREC.LXOR,
+      seq($.expression, '^^', $.expression)),
+
+    logical_or_expression: $ => prec.left(PREC.LOR,
+      seq($.expression, '||', $.expression)),
+
+    if_expression: $ => prec.right(choice(
       seq('if', $.conditional_branch),
-      seq('if', $.conditional_branch, 'else', $.expression)
-    ),
-  
+      seq('if', $.conditional_branch, 'else', $.expression),
+    )),
+
     conditional_branch: $ => seq('(' , $.expression, ')',  $.expression),
-    
+
     for_loop: $ => seq(
       optional($.label),
-      'for', '(', $.for_predicate, ')', $.expression
+      'for', '(', $.for_predicate, ')', $.expression,
     ),
 
     for_predicate: $ => choice(
       $.expression,
-      seq(field('binding', $.binding_list), ';', $.expression),
-      seq($.expression, ';', field('afterthought', $.expression)),
-      seq($.binding_list, ';', $.expression, ';', $.expression),
+      seq(field('binding', $.binding_list), ';', field('afterthought', $.expression)),
+      seq(field('condition', $.expression), ';', field('afterthought', $.expression)),
+      seq(field('binding', $.binding_list), ';', field('condition', $.expression), ';', field('afterthought', $.expression)),
     ),
-    
-    label: $ => seq(':', $.name),
 
     switch_expression: $ => seq(
-      'switch', '(', $.expression, ')', '{', $.switch_cases, '}'
+      'switch', '(', $.expression, ')', '{', $.switch_cases, '}',
     ),
 
-    switch_cases: $ => choice(
-      seq($.switch_case, optional($.switch_cases))
-    ),
+    switch_cases: $ => repeat1($.switch_case),
 
     switch_case: $ => choice(
      seq('case', $.case_options, '=>', $.expression_list),
@@ -638,88 +437,209 @@ module.exports = grammar ({
 
     case_options: $ => choice(
       seq($.expression, optional(',')),
-      seq($.expression, ',',  $.case_options)
+      seq($.expression, ',',  $.case_options),
     ),
 
-    match_expression: $ => 
+    match_expression: $ =>
       seq('match', '(', $.expression, ')', '{', $.match_cases, '}'),
-    
-    match_cases: $ => choice(
-      seq($.match_case, optional($.match_cases))
-    ),
-        
+
+    match_cases: $ => repeat1($.match_case),
+
     match_case: $ => choice(
       seq('case', 'let', $.name, ':', $.type, '=>', $.expression_list),
       seq('case', 'let', '(', $.binding_names, ')', ':', $.type, '=>', $.expression_list),
       seq('case', $.type, '=>', $.expression_list),
-      seq('case', '=>', $.expression_list)
+      seq('case', '=>', $.expression_list),
     ),
 
-    assignment: $ => prec.left(PREC.ASSIGNMENT, 
-    choice(
-      seq($.object_selector, $.assignment_op, $.expression),
-      seq('*', $.unary_expression, $.assignment_op, $.expression),
-      seq($.slicing_expression, '=', $.expression)
+    assignment: $ => prec.right(PREC.ASSIGN, choice(
+      seq($.expression, $.assignment_op, $.expression),
+      seq('(', $.binding_names, ')', '=', $.expression),
     )),
 
     assignment_op: $ => choice(
-      '=', '+=', '-=', '*=', '/=', '%=', '<<=', '>>=', '&=', '|=', '^='
+      '=', '+=', '-=', '*=', '/=', '%=', '<<=', '>>=',
+      '&=', '|=', '^=', '&&=', '||=', '^^=',
     ),
 
     binding_list: $ => choice(
       seq(optional('static'), 'let', $.bindings),
       seq(optional('static'), 'const', $.bindings),
     ),
-    
-    bindings: $ => seq($.binding, optional(seq(',', $.bindings))),
-    
+
+    bindings: $ => choice(
+      seq($.binding, optional(',')),
+      seq($.binding, ',', $.bindings),
+    ),
+
     binding: $ => choice(
       seq($.name, '=', $.expression),
       seq($.name, ':', $.type, '=',  $.expression),
-      seq($.binding_names, '=', $.expression),
-      seq($.binding_names, ':', $.type, '=', $.expression),
+      seq('(', $.binding_names, ')', '=', $.expression),
+      seq('(', $.binding_names, ')', ':', $.type, '=', $.expression),
     ),
 
     binding_names: $ => choice(
       seq($.name, ',', $.name),
-      seq($.name, ',', $.binding_names)
+      seq($.name, ',', $.binding_names),
     ),
 
-    deferred_expression: $ => seq('defer', $.expression),
+    defer_expression: $ => seq('defer', $.expression),
 
     expression_list: $ => choice(
-      seq($.expression, ';'),
-      seq($.expression, ';', $.expression_list)
+      seq($.expression, ';', optional($.expression_list)),
+      seq($.binding_list, ';', optional($.expression_list)),
+      seq($.defer_expression, ';', optional($.expression_list)),
     ),
 
-    control_statement: $ => choice(
+    compound_expression: $ => seq(optional($.label), '{', $.expression_list, '}'),
+
+    label: $ => seq(':', $.name),
+
+    control_expression: $ => prec.right(0, choice(
       seq('break', optional($.label)),
       seq('continue', optional($.label)),
       seq('return', optional($.expression)),
       seq('yield', optional($.expression)),
-    ),
+      seq('yield', $.label, optional(seq(', ', $.expression))),
+    )),
 
     expression: $ => choice(
       $.assignment,
-      $.binding_list,
-      $.deferred_expression,
       $.logical_or_expression,
+      $.logical_xor_expression,
+      $.logical_and_expression,
+      $.equality_expression,
+      $.comparison_expression,
+      $.inclusive_or_expression,
+      $.exclusive_or_expression,
+      $.and_expression,
+      $.shift_expression,
+      $.additive_expression,
+      $.multiplicative_expression,
+      $.cast_expression,
+      $.unary_expression,
+      $.postfix_expression,
+      $.builtin_expression,
+      $.compound_expression,
+      $.match_expression,
+      $.switch_expression,
       $.if_expression,
       $.for_loop,
-      $.switch_expression,
-      $.match_expression,
-      $.control_statement,
-      $.compound_expression,
+      $.control_expression,
     ),
-    
-    compound_expression: $ => seq('{', $.expression_list, '}'),
 
-    identifier: $ =>
-      seq($.name, optional(seq('::', $.identifier))),
+    // Declarations (§6.11)
+    declarations: $ => repeat1(seq(optional('export'), $.declaration, ';')),
 
-    name: $ => /[a-zA-Z_]\w*/,
+    declaration: $ => choice(
+      $.global_declaration,
+      $.constant_declaration,
+      $.type_declaration,
+      $.function_declaration,
+    ),
 
-    comment: $ => token(seq('//', /(\\(.|\r?\n)|[^\\\n])*/)),
+    global_declaration: $ => choice(
+      seq('let', $.global_bindings),
+      seq('const', $.global_bindings),
+    ),
 
-  }
+    global_bindings: $ => choice(
+      seq($.global_binding, optional(',')),
+      seq($.global_binding, ',', $.global_bindings),
+    ),
+
+    global_binding: $ => seq(
+      optional($.decl_attr),
+      optional('@threadlocal'),
+      $.identifier,
+      choice(
+        seq('=', $.expression),
+        seq(':', $.type, optional(seq('=', $.expression))),
+      ),
+    ),
+
+    decl_attr: $ => seq(
+      '@symbol', '(', $.string_constant, ')',
+    ),
+
+    constant_declaration: $ => seq('def', $.constant_bindings),
+
+    constant_bindings: $ => choice(
+      seq($.constant_binding, optional(',')),
+      seq($.constant_binding, ',', $.constant_bindings),
+    ),
+
+    constant_binding: $ => seq(
+      $.identifier,
+      optional(seq(':', $.type)),
+      '=',
+      $.expression,
+    ),
+
+    type_declaration: $ => seq('type', $.type_bindings),
+
+    type_bindings: $ => choice(
+      seq($.type_binding, optional(',')),
+      seq($.type_binding, ',', $.type_bindings),
+    ),
+
+    type_binding: $ => seq($.identifier, '=', $.type),
+
+    enum_type: $ => seq('enum', optional($.enum_storage), '{', $.enum_values, '}'),
+
+    enum_values: $ => choice(
+      seq($.enum_value, optional(',')),
+      seq($.enum_value, ',', $.enum_values),
+    ),
+
+    enum_value: $ => choice(
+      $.name,
+      seq($.name, '=', $.expression),
+    ),
+
+    enum_storage: $ => choice($._integer_type, 'rune'),
+
+    function_declaration: $ =>
+      seq(optional($.fndec_attrs), 'fn',
+        field('name', $.identifier), field('type', $._prototype),
+        optional(seq('=', field('body', $.expression))),
+      ),
+
+    fndec_attrs: $ => repeat1($.fndec_attr),
+
+    fndec_attr: $ => choice(
+      '@fini',
+      '@init',
+      '@test',
+      $.fntype_attr,
+      $.decl_attr,
+    ),
+
+    // Units (§6.12)
+    imports: $ => repeat1($.use_statement),
+
+    use_statement: $ => seq(
+      'use',
+      choice(
+        seq($.identifier, '::', '='),
+        seq(
+          optional(seq($.name, '=')),
+          $.identifier,
+          optional(seq('::', '{', $.member_list, '}')),
+        ),
+      ),
+      ';',
+    ),
+
+    member_list: $ => choice(
+      seq($.member, optional(',')),
+      seq($.member, ',', $.member_list),
+    ),
+
+    member: $ => choice(
+      $.name,
+      seq($.name, '=', $.name),
+    ),
+  },
 })

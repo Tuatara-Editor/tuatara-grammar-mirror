@@ -5,6 +5,7 @@
 "assert" @keyword
 "bool" @keyword
 "break" @keyword
+"case" @keyword
 "char" @keyword
 "const" @keyword
 "continue" @keyword
