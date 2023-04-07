@@ -38,3 +38,25 @@ fn x() {
         (identifier)
         (identifier))
       (bool_literal))))
+
+===
+Set statement
+===
+
+
+fn a() {
+  set x = y;
+  a
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (set_statement
+        (identifier)
+        (identifier))
+    (identifier))))

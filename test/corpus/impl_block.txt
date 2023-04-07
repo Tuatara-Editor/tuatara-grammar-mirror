@@ -1,0 +1,25 @@
+===
+2 member anonymous impl block
+===
+
+impl X {
+    fn a(self) -> bool {true}
+    fn b() -> bool {true}
+}
+---
+
+(source_file
+  (impl
+    (identifier)
+    (unit_definition
+      (identifier)
+      (parameter_list (self))
+      (type
+        (builtin_type))
+      (block (bool_literal)))
+    (unit_definition
+      (identifier)
+      (parameter_list)
+      (type
+        (builtin_type))
+      (block (bool_literal)))))
