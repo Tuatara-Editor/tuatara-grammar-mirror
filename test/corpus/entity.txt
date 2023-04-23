@@ -16,3 +16,25 @@ entity x() -> bool {
     (block
       (bool_literal)))
 )
+
+================
+entity with attributes
+================
+
+#[no_mangle]
+#[owo]
+entity x() -> bool {
+    true
+}
+
+---
+
+(source_file
+  (attribute (identifier))
+  (attribute (identifier))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (bool_literal))))

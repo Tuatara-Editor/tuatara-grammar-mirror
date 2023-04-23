@@ -21,13 +21,18 @@ module.exports = grammar({
     rules: {
         source_file: $ => repeat($._item),
 
-        _item: $ => choice(
-            $.unit_definition,
-            $.struct_definition,
-            $.enum_definition,
-            $.use,
-            $.impl,
-            $.comptime_config,
+        attribute: $ => seq('#', '[', $.identifier, ']'),
+
+        _item: $ => seq(
+            optional(repeat($.attribute)),
+            choice(
+                $.unit_definition,
+                $.struct_definition,
+                $.enum_definition,
+                $.use,
+                $.impl,
+                $.comptime_config,
+            )
         ),
 
         unit_definition: $ => seq(
@@ -271,7 +276,8 @@ module.exports = grammar({
 
         _base_expression: $ => choice(
             $._simple_base_expression,
-            $.field_access
+            $.field_access,
+            $.method_call
         ),
 
 
@@ -292,6 +298,13 @@ module.exports = grammar({
         ),
 
         field_access: $ => seq($._simple_base_expression, '.', $.identifier),
+        method_call: $ => seq(
+            $._simple_base_expression,
+            '.',
+            optional('inst'),
+            $.identifier,
+            $.argument_list
+        ),
 
         array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
         tuple_literal: $ => seq('(', $._expression, ',', sep($._expression, ',', true), ')'),
@@ -353,6 +366,7 @@ module.exports = grammar({
         ),
 
         typed_parameter: $ => seq(
+            optional(repeat($.attribute)),
             $.parameter,
             ':',
             $.type

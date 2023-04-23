@@ -214,6 +214,68 @@ fn a() {
 
 
 ===
+Method call (positional)
+===
+
+fn a() {
+  a.b(x)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        (identifier)
+        (identifier)
+        (argument_list (identifier))))))
+
+===
+Method call (positional)
+===
+
+fn a() {
+  a.b$(x: y)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        (identifier)
+        (identifier)
+        (argument_list
+          (parameter (identifier))
+          (identifier))))))
+
+===
+Entity method call (positional)
+===
+
+fn a() {
+  a.inst b(x)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        (identifier)
+        (identifier)
+        (argument_list (identifier))))))
+
+===
 Self
 ===
 
