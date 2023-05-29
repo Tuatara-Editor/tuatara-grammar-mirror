@@ -198,10 +198,13 @@ module.exports = grammar ({
       /\\U[0-9A-Fa-f]{8}/,
     )),
 
-    string_constant: $ => seq(
-      '"',
-      repeat(choice($.escape_sequence, token.immediate(prec(1, /[^\\"]+/)))),
-      token.immediate('"'),
+    string_constant: $ => choice(
+      /`[^`]+`/,
+      seq(
+        '"',
+        repeat(choice($.escape_sequence, token.immediate(prec(1, /[^\\"]+/)))),
+        token.immediate('"'),
+      )
     ),
 
     array_literal: $ => seq(
