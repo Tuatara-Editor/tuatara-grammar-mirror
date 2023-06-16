@@ -1,5 +1,5 @@
 [
- (struct_union_fields)
+ (struct_union_field)
  (expression_list)
 ] @indent
 

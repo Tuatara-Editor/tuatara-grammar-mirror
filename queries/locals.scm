@@ -1,4 +1,4 @@
-(unit) @local.scope
+(sub_unit) @local.scope
 
 (function_declaration) @local.scope
 
@@ -6,14 +6,10 @@
   (identifier) @local.definition)
 (constant_binding 
   (identifier) @local.definition)
-(type_bindings
+(type_binding
   (identifier) @local.definition)
 
-(function_declaration
-  (prototype
-    (parameter_list
-      (parameters
-        (parameter
-          (name) @local.definition)))))
+(function_declaration (parameter (name) @local.definition))
 
 (identifier) @local.reference
+
