@@ -1,3 +1,3 @@
-lol i can't be bothered to write a proper readme and the old one was kinda not
-right anymore, it's a tree-sitter grammar for hare. barely maintained, but
-should work because i remembered how to compile this
+tree-sitter grammar for hare. not very well maintained, may be out of date
+relative to current hare - if that's the case, feel free to poke me at
+<ecs@d2evs.net> and i'll fix it
