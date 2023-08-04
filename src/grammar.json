@@ -70,6 +70,10 @@
           },
           {
             "type": "STRING",
+            "value": "cap"
+          },
+          {
+            "type": "STRING",
             "value": "case"
           },
           {
