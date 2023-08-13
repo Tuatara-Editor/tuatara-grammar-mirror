@@ -37,3 +37,26 @@ fn x() {
         (int_literal))
         (bool_literal)))
 )
+
+
+================
+With type signature
+================
+fn x() {
+  reg(clk) x: bool = 0;
+  true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (reg_statement
+        (identifier)
+        (identifier)
+        (type (builtin_type))
+        (int_literal))
+        (bool_literal))))
