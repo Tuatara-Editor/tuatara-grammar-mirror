@@ -275,6 +275,7 @@ module.exports = grammar({
         ),
 
         _base_expression: $ => choice(
+            $.block,
             $._simple_base_expression,
             $.field_access,
             $.method_call
