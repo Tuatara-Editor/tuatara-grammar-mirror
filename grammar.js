@@ -38,13 +38,13 @@ module.exports = grammar ({
 
     keyword: $ => token(choice(
       'abort', 'align', 'alloc', 'append', 'as', 'assert', 'bool', 'break',
-      'cap', 'case', 'char', 'const', 'continue', 'def', 'defer', 'delete',
-      'else', 'enum', 'export', 'f32', 'f64', 'false', 'fn', 'for', 'free',
-      'i16', 'i32', 'i64', 'i8', 'if', 'insert', 'int', 'is', 'len', 'let',
-      'match', 'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static',
-      'str', 'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8',
-      'uint', 'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart',
-      'void', 'yield', '_',
+      'case', 'char', 'const', 'continue', 'def', 'defer', 'delete', 'else',
+      'enum', 'export', 'f32', 'f64', 'false', 'fn', 'for', 'free', 'i16',
+      'i32', 'i64', 'i8', 'if', 'insert', 'int', 'is', 'len', 'let', 'match',
+      'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
+      'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8', 'uint',
+      'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart', 'void',
+      'yield', '_',
     )),
 
     name: $ => /[a-zA-Z_]\w*/,
