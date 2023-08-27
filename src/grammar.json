@@ -278,6 +278,10 @@
           },
           {
             "type": "STRING",
+            "value": "opaque"
+          },
+          {
+            "type": "STRING",
             "value": "yield"
           },
           {
@@ -427,6 +431,10 @@
         {
           "type": "STRING",
           "value": "void"
+        },
+        {
+          "type": "STRING",
+          "value": "opaque"
         }
       ]
     },

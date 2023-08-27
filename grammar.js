@@ -44,7 +44,7 @@ module.exports = grammar ({
       'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
       'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8', 'uint',
       'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart', 'void',
-      'yield', '_',
+      'opaque', 'yield', '_',
     )),
 
     name: $ => /[a-zA-Z_]\w*/,
@@ -76,6 +76,7 @@ module.exports = grammar ({
       'bool',
       'valist',
       'void',
+      'opaque',
     ),
 
     _integer_type: $ => choice(

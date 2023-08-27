@@ -2467,6 +2467,10 @@
     "named": false
   },
   {
+    "type": "opaque",
+    "named": false
+  },
+  {
     "type": "return",
     "named": false
   },
