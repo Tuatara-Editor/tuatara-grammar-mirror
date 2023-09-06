@@ -74,10 +74,6 @@
           },
           {
             "type": "STRING",
-            "value": "char"
-          },
-          {
-            "type": "STRING",
             "value": "const"
           },
           {
@@ -496,10 +492,6 @@
         {
           "type": "STRING",
           "value": "uintptr"
-        },
-        {
-          "type": "STRING",
-          "value": "char"
         }
       ]
     },

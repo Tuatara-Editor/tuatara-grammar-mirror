@@ -38,7 +38,7 @@ module.exports = grammar ({
 
     keyword: $ => token(choice(
       'abort', 'align', 'alloc', 'append', 'as', 'assert', 'bool', 'break',
-      'case', 'char', 'const', 'continue', 'def', 'defer', 'delete', 'else',
+      'case', 'const', 'continue', 'def', 'defer', 'delete', 'else',
       'enum', 'export', 'f32', 'f64', 'false', 'fn', 'for', 'free', 'i16',
       'i32', 'i64', 'i8', 'if', 'insert', 'int', 'is', 'len', 'let', 'match',
       'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
@@ -82,7 +82,7 @@ module.exports = grammar ({
 
     _integer_type: $ => choice(
       'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64', 'int', 'uint',
-      'size', 'uintptr', 'char',
+      'size', 'uintptr',
     ),
 
     _floating_type: $ => choice(
