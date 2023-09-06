@@ -287,6 +287,10 @@
           {
             "type": "STRING",
             "value": "_"
+          },
+          {
+            "type": "STRING",
+            "value": "never"
           }
         ]
       }
@@ -435,6 +439,10 @@
         {
           "type": "STRING",
           "value": "opaque"
+        },
+        {
+          "type": "STRING",
+          "value": "never"
         }
       ]
     },
@@ -890,18 +898,6 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "fntype_attr"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "STRING",
           "value": "fn"
         },
@@ -999,15 +995,6 @@
         {
           "type": "SYMBOL",
           "name": "type"
-        }
-      ]
-    },
-    "fntype_attr": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "@noreturn"
         }
       ]
     },
@@ -4790,10 +4777,6 @@
         {
           "type": "STRING",
           "value": "@test"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "fntype_attr"
         },
         {
           "type": "SYMBOL",

@@ -44,7 +44,7 @@ module.exports = grammar ({
       'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
       'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8', 'uint',
       'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart', 'void',
-      'opaque', 'yield', '_',
+      'opaque', 'yield', '_', 'never'
     )),
 
     name: $ => /[a-zA-Z_]\w*/,
@@ -77,6 +77,7 @@ module.exports = grammar ({
       'valist',
       'void',
       'opaque',
+      'never',
     ),
 
     _integer_type: $ => choice(
@@ -130,7 +131,7 @@ module.exports = grammar ({
 
     _string_type: $ => 'str',
 
-    function_type: $ => seq(optional($.fntype_attr), 'fn', $._prototype),
+    function_type: $ => seq('fn', $._prototype),
 
     _prototype: $ => seq(
       '(',
@@ -142,10 +143,6 @@ module.exports = grammar ({
       )),
       ')',
       $.type
-    ),
-
-    fntype_attr: $ => choice(
-      '@noreturn',
     ),
 
     parameter: $ => choice(
@@ -616,7 +613,6 @@ module.exports = grammar ({
       '@fini',
       '@init',
       '@test',
-      $.fntype_attr,
       $.decl_attr,
     ),
 

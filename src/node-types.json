@@ -923,10 +923,6 @@
         {
           "type": "decl_attr",
           "named": true
-        },
-        {
-          "type": "fntype_attr",
-          "named": true
         }
       ]
     }
@@ -945,11 +941,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "fntype_attr",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "for_loop",
@@ -1094,10 +1085,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "fntype_attr",
-          "named": true
-        },
         {
           "type": "parameter",
           "named": true
@@ -2239,10 +2226,6 @@
     "named": false
   },
   {
-    "type": "@noreturn",
-    "named": false
-  },
-  {
     "type": "@offset",
     "named": false
   },
@@ -2453,6 +2436,10 @@
   {
     "type": "name",
     "named": true
+  },
+  {
+    "type": "never",
+    "named": false
   },
   {
     "type": "null",
