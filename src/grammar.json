@@ -1093,7 +1093,41 @@
             "members": [
               {
                 "type": "PATTERN",
-                "value": "[0-9]+.[0-9]+"
+                "value": "0x[0-9a-fA-F]+(\\.[0-9a-fA-F]+)?"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[pP][+-]?[0-9]+"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "f32"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "f64"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[0-9]+\\.[0-9]+"
               },
               {
                 "type": "CHOICE",
@@ -2336,11 +2370,29 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "..."
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "..."
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                }
+              ]
             }
           ]
         },
@@ -2462,23 +2514,6 @@
         {
           "type": "SYMBOL",
           "name": "error_propagation"
-        }
-      ]
-    },
-    "object_selector": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "indexing_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "field_access_expression"
         }
       ]
     },
@@ -3628,6 +3663,19 @@
             {
               "type": "SYMBOL",
               "name": "bindings"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "def"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "binding"
             }
           ]
         }

@@ -1,5 +1,6 @@
 const name = /[a-zA-Z_]\w*/;
 const exponent = /[eE][+-]?[0-9]+/;
+const binary_exponent = /[pP][+-]?[0-9]+/;
 
 let cur = 1;
 const PREC = {
@@ -167,7 +168,8 @@ module.exports = grammar ({
     ),
 
     floating_constant: $ => token(choice(
-      seq(/[0-9]+.[0-9]+/, optional(exponent)),
+      seq(/0x[0-9a-fA-F]+(\.[0-9a-fA-F]+)?/, binary_exponent, optional(choice('f32', 'f64'))),
+      seq(/[0-9]+\.[0-9]+/, optional(exponent)),
       seq(/[0-9]+/, optional(exponent), choice('f32', 'f64')),
     )),
 
@@ -320,7 +322,7 @@ module.exports = grammar ({
 
     insert_expression: $ => seq(
       optional('static'), 'insert', '(',
-      $.indexing_expression, ',', $.expression, optional('...'), ')',
+      $.indexing_expression, ',', $.expression, choice(optional('...'), seq(',', $.expression)), ')',
     ),
 
     delete_expression: $ => seq(
@@ -340,12 +342,6 @@ module.exports = grammar ({
       $.indexing_expression,
       $.slicing_expression,
       $.error_propagation,
-    ),
-
-    object_selector: $ => choice(
-      $.identifier,
-      $.indexing_expression,
-      $.field_access_expression,
     ),
 
     variadic_expression: $ => choice(
@@ -466,6 +462,7 @@ module.exports = grammar ({
     binding_list: $ => choice(
       seq(optional('static'), 'let', $.bindings),
       seq(optional('static'), 'const', $.bindings),
+      seq('def', $.binding),
     ),
 
     bindings: $ => choice(
