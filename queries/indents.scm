@@ -1,14 +1,8 @@
 [
- (struct_union_field)
+ (declaration)
  (expression_list)
 ] @indent
 
-
 [
-  "{"
   "}"
-] @branch
-
-[
-  (comment)
-] @ignore
+] @outdent

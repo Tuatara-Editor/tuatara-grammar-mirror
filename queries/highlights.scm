@@ -34,7 +34,6 @@
   "as"
   "bool"
   "case"
-  "char"
   "const"
   "def"
   "defer"
