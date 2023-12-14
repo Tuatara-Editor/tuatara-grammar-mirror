@@ -4614,8 +4614,17 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "type"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "enum_type"
+            }
+          ]
         }
       ]
     },

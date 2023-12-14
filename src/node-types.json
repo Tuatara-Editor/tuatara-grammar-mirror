@@ -647,6 +647,25 @@
     "fields": {}
   },
   {
+    "type": "enum_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "enum_storage",
+          "named": true
+        },
+        {
+          "type": "enum_values",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "enum_value",
     "named": true,
     "fields": {},
@@ -1948,6 +1967,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "enum_type",
+          "named": true
+        },
         {
           "type": "identifier",
           "named": true

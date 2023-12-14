@@ -582,7 +582,7 @@ module.exports = grammar ({
       seq($.type_binding, ',', $.type_bindings),
     ),
 
-    type_binding: $ => seq($.identifier, '=', $.type),
+    type_binding: $ => seq($.identifier, '=', choice($.type, $.enum_type)),
 
     enum_type: $ => seq('enum', optional($.enum_storage), '{', $.enum_values, '}'),
 
