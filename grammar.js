@@ -1,6 +1,8 @@
 const name = /[a-zA-Z_]\w*/;
 const exponent = /[eE][+-]?[0-9]+/;
+const positive_exponent = /[eE]+?[0-9]+/;
 const binary_exponent = /[pP][+-]?[0-9]+/;
+const nonzero_decimal_digits = /0|([1-9][0-9]*)/
 
 let cur = 1;
 const PREC = {
@@ -45,20 +47,20 @@ module.exports = grammar ({
       'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
       'struct', 'switch', 'true', 'type', 'u16', 'u32', 'u64', 'u8', 'uint',
       'uintptr', 'union', 'use', 'vaarg', 'vaend', 'valist', 'vastart', 'void',
-      'opaque', 'yield', '_', 'never'
+      'opaque', 'yield', '_', 'never',
     )),
 
     name: $ => /[a-zA-Z_]\w*/,
 
     identifier: $ => token(seq(name, repeat(seq('::', name)))),
 
-    comment: $ => /\/\/.*\n/,
+    comment: $ => /\/\/[^\n]*/,
 
     // Types (§6.5)
     type: $ => seq(optional('const'), optional('!'), $._storage_class),
 
     _storage_class: $ => choice(
-      $._scalar_type,
+      $._primitive_type,
       $.struct_union_type,
       $.tuple_type,
       $.tagged_union_type,
@@ -69,7 +71,7 @@ module.exports = grammar ({
       $._string_type,
     ),
 
-    _scalar_type: $ => choice(
+    _primitive_type: $ => choice(
       $._integer_type,
       $._floating_type,
       $.pointer_type,
@@ -156,36 +158,39 @@ module.exports = grammar ({
     unwrapped_alias: $ => seq('...', $.identifier),
 
     // Expressions (§6.6)
-    constant: $ => choice(
-      $.integer_constant,
-      $.floating_constant,
-      $.rune_constant,
-      $.string_constant,
+    literal: $ => choice(
+      $.integer_literal,
+      $.floating_literal,
+      $.rune_literal,
+      $.string_literal,
+      $.array_literal,
+      $.struct_literal,
+      $.tuple_literal,
       'true',
       'false',
       'null',
       'void',
     ),
 
-    floating_constant: $ => token(choice(
+    floating_literal: $ => token(choice(
       seq(/0x[0-9a-fA-F]+(\.[0-9a-fA-F]+)?/, binary_exponent, optional(choice('f32', 'f64'))),
-      seq(/[0-9]+\.[0-9]+/, optional(exponent)),
-      seq(/[0-9]+/, optional(exponent), choice('f32', 'f64')),
+      seq(nonzero_decimal_digits, /\.[0-9]+/, optional(exponent)),
+      seq(nonzero_decimal_digits, optional(exponent), choice('f32', 'f64')),
     )),
 
-    integer_constant: $ => token(seq(
+    integer_literal: $ => token(seq(
       choice(
         /0x[0-9A-Fa-f]+/,
         /0o[0-8]+/,
         /0b[01]+/,
-        /[0-9]+/,
+        seq(nonzero_decimal_digits, optional(positive_exponent)),
       ),
       optional(choice(
         'i', 'u', 'z', 'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64',
       )),
     )),
 
-    rune_constant: $ => seq(
+    rune_literal: $ => seq(
       "'",
       choice($.escape_sequence, token.immediate(prec(1, /[^\\']/))),
       token.immediate("'"),
@@ -198,7 +203,7 @@ module.exports = grammar ({
       /\\U[0-9A-Fa-f]{8}/,
     )),
 
-    string_constant: $ => choice(
+    string_literal: $ => choice(
       /`[^`]+`/,
       seq(
         '"',
@@ -246,10 +251,7 @@ module.exports = grammar ({
 
     _plain_expression: $ => choice(
       $.identifier,
-      $.constant,
-      $.array_literal,
-      $.struct_literal,
-      $.tuple_literal,
+      $.literal,
     ),
 
     nested_expression: $ => choice(
@@ -268,8 +270,8 @@ module.exports = grammar ({
       optional('static'),
       choice(
         seq('assert', '(', $.expression, ')'),
-        seq('assert', '(', $.expression, ',', $.string_constant, ')'),
-        seq('abort',  '(', optional($.string_constant), ')'),
+        seq('assert', '(', $.expression, ',', $.string_literal, ')'),
+        seq('abort',  '(', optional($.string_literal), ')'),
       ),
     ),
 
@@ -298,7 +300,7 @@ module.exports = grammar ({
 
     field_access_expression: $ => choice(
       seq($.postfix_expression, field('selector', seq('.', $.name))),
-      seq($.postfix_expression, field('selector', seq('.', $.integer_constant)))
+      seq($.postfix_expression, field('selector', seq('.', $.integer_literal)))
     ),
 
     indexing_expression: $ => seq($.postfix_expression, '[', $.expression, ']'),
@@ -410,8 +412,7 @@ module.exports = grammar ({
     conditional_branch: $ => seq('(' , $.expression, ')',  $.expression),
 
     for_loop: $ => seq(
-      optional($.label),
-      'for', '(', $.for_predicate, ')', $.expression,
+      'for', optional($.label), '(', $.for_predicate, ')', $.expression,
     ),
 
     for_predicate: $ => choice(
@@ -422,7 +423,7 @@ module.exports = grammar ({
     ),
 
     switch_expression: $ => seq(
-      'switch', '(', $.expression, ')', '{', $.switch_cases, '}',
+      'switch', optional($.label), '(', $.expression, ')', '{', $.switch_cases, '}',
     ),
 
     switch_cases: $ => repeat1($.switch_case),
@@ -438,7 +439,7 @@ module.exports = grammar ({
     ),
 
     match_expression: $ =>
-      seq('match', '(', $.expression, ')', '{', $.match_cases, '}'),
+      seq('match', optional($.label), '(', $.expression, ')', '{', $.match_cases, '}'),
 
     match_cases: $ => repeat1($.match_case),
 
@@ -558,7 +559,7 @@ module.exports = grammar ({
     ),
 
     decl_attr: $ => seq(
-      '@symbol', '(', $.string_constant, ')',
+      '@symbol', '(', $.string_literal, ')',
     ),
 
     constant_declaration: $ => seq('def', $.constant_bindings),
@@ -614,17 +615,15 @@ module.exports = grammar ({
     ),
 
     // Units (§6.12)
-    imports: $ => repeat1($.use_statement),
+    imports: $ => repeat1($.use_directive),
 
-    use_statement: $ => seq(
+    use_directive: $ => seq(
       'use',
       choice(
-        seq($.identifier, '::', '='),
-        seq(
-          optional(seq($.name, '=')),
-          $.identifier,
-          optional(seq('::', '{', $.member_list, '}')),
-        ),
+	$.identifier,
+      	seq($.name, '=', $.identifier),
+	seq($.identifier, '::', '*'),
+	seq($.identifier, '::', '{', $.member_list, '}'),
       ),
       ';',
     ),
