@@ -115,7 +115,7 @@ module.exports = grammar({
         block: $ => seq (
             '{',
             repeat($._statement),
-            $._expression,
+            optional($._expression),
             '}'
         ),
 

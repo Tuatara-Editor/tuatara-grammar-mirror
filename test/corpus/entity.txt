@@ -38,3 +38,20 @@ entity x() -> bool {
     (type (builtin_type))
     (block
       (bool_literal))))
+
+
+================
+entity without return
+================
+
+entity x() {
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block))
+)
