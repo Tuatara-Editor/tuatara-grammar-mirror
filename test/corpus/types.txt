@@ -72,6 +72,27 @@ fn x(
           (wire (type (builtin_type))))))
     (builtin_marker)))
 
+
+===
+inverted type
+===
+
+
+fn x(
+  b: ~T,
+) __builtin__
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter (identifier))
+        (type
+          (inverted_port (type (identifier))))))
+    (builtin_marker)))
+
 ===
 Generic type argument
 ===

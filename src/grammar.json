@@ -73,6 +73,10 @@
             {
               "type": "SYMBOL",
               "name": "comptime_config"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "mod"
             }
           ]
         }
@@ -365,6 +369,34 @@
         {
           "type": "STRING",
           "value": ";"
+        }
+      ]
+    },
+    "mod": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "mod"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_item"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },
@@ -2528,6 +2560,10 @@
         {
           "type": "SYMBOL",
           "name": "wire"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "inverted_port"
         }
       ]
     },
@@ -2637,6 +2673,19 @@
         {
           "type": "STRING",
           "value": "&"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
+        }
+      ]
+    },
+    "inverted_port": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "~"
         },
         {
           "type": "SYMBOL",
@@ -2801,7 +2850,8 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[\\p{XID_Start}_]\\p{XID_Continue}*"
+      "value": "[\\p{XID_Start}_]\\p{XID_Continue}*",
+      "flags": "u"
     },
     "scoped_identifier": {
       "type": "SEQ",
@@ -2890,6 +2940,10 @@
         {
           "type": "SYMBOL",
           "name": "line_comment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "block_comment"
         }
       ]
     },
@@ -2908,6 +2962,31 @@
           }
         ]
       }
+    },
+    "block_comment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "/*"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": ".|\\n|\\r"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "*/"
+        }
+      ]
     }
   },
   "extras": [
@@ -2918,6 +2997,10 @@
     {
       "type": "SYMBOL",
       "name": "line_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "block_comment"
     }
   ],
   "conflicts": [],
@@ -2926,4 +3009,3 @@
   "inline": [],
   "supertypes": []
 }
-
