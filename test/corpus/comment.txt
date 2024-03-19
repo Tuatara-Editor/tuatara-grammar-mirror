@@ -8,3 +8,25 @@ comment
 (source_file
     (line_comment)
 )
+
+================
+block comment
+================
+/* abc */
+
+---
+
+(source_file
+    (block_comment))
+
+
+================
+nested block comment
+================
+/* abc /* def */ */
+
+---
+
+(source_file
+    (block_comment
+        (block_comment)))

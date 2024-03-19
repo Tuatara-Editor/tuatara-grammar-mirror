@@ -16,7 +16,7 @@ function sep(rule, separator, trailing) {
 module.exports = grammar({
     name: "spade",
 
-    extras: $ => [/\s/, $.line_comment],
+    extras: $ => [/\s/, $.line_comment, $.block_comment],
 
     rules: {
         source_file: $ => repeat($._item),
@@ -32,6 +32,7 @@ module.exports = grammar({
                 $.use,
                 $.impl,
                 $.comptime_config,
+                $.mod
             )
         ),
 
@@ -94,6 +95,14 @@ module.exports = grammar({
             'use',
             $.scoped_identifier,
             ';'
+        ),
+
+        mod: $ => seq(
+          'mod',
+          $.identifier,
+          '{',
+          repeat($._item),
+          '}'
         ),
 
         comptime_config: $ => seq('$config', $.identifier, '=', $.int_literal),
@@ -466,10 +475,18 @@ module.exports = grammar({
 
         comment: $ => choice(
           $.line_comment,
+          $.block_comment,
         ),
 
         line_comment: $ => token(seq(
           '//', /.*/
         )),
+
+        // https://github.com/tree-sitter/tree-sitter/discussions/2094#discussioncomment-5082953
+        block_comment: $ => seq(
+          "/*",
+          repeat(choice(/.|\n|\r/)),
+          "*/"
+        ),
     }
 })
