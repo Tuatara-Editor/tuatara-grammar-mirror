@@ -2,7 +2,7 @@ const name = /[a-zA-Z_]\w*/;
 const exponent = /[eE][+-]?[0-9]+/;
 const positive_exponent = /[eE]+?[0-9]+/;
 const binary_exponent = /[pP][+-]?[0-9]+/;
-const nonzero_decimal_digits = /0|([1-9][0-9]*)/
+const nonzero_decimal_digits = /0|([1-9][0-9_]*)/
 
 let cur = 1;
 const PREC = {
@@ -41,7 +41,7 @@ module.exports = grammar ({
 
     keyword: $ => token(choice(
       'abort', 'align', 'alloc', 'append', 'as', 'assert', 'bool', 'break',
-      'case', 'const', 'continue', 'def', 'defer', 'delete', 'else',
+      'case', 'const', 'continue', 'def', 'defer', 'delete', 'done', 'else',
       'enum', 'export', 'f32', 'f64', 'false', 'fn', 'for', 'free', 'i16',
       'i32', 'i64', 'i8', 'if', 'insert', 'int', 'is', 'len', 'let', 'match',
       'null', 'nullable', 'offset', 'return', 'rune', 'size', 'static', 'str',
@@ -80,6 +80,7 @@ module.exports = grammar ({
       'valist',
       'void',
       'opaque',
+      'done',
       'never',
     ),
 
@@ -98,24 +99,29 @@ module.exports = grammar ({
     ),
 
     struct_union_type: $ => choice(
-      seq('struct', optional('@packed'), '{', $._struct_union_fields, '}'),
-      seq('union', '{', $._struct_union_fields, '}'),
+      seq('struct', optional('@packed'), '{', $.struct_fields, '}'),
+      seq('union', '{', $.struct_union_fields, '}'),
     ),
 
-    _struct_union_fields: $ => seq(
+    struct_union_fields: $ => seq(
       $.struct_union_field,
       repeat(seq(',', $.struct_union_field)),
       optional(','),
     ),
 
-    struct_union_field: $ => seq(
-      optional($.offset_specifier),
-      choice(
-        seq($.name, ':', $.type),
-        $.struct_union_type,
-        $.identifier,
-      )
+    struct_union_field: $ => choice(
+      seq($.name, ':', $.type),
+      $.struct_union_type,
+      $.identifier,
     ),
+
+    struct_fields: $ => seq(
+      $.struct_field,
+      repeat(seq(',', $.struct_field)),
+      optional(','),
+    ),
+
+    struct_field: $ => seq(optional($.offset_specifier), $.struct_union_field),
 
     offset_specifier: $ => seq('@offset', '(', $.expression, ')'),
 
@@ -138,19 +144,17 @@ module.exports = grammar ({
 
     _prototype: $ => seq(
       '(',
-      optional(seq(
-        $.parameter,
-        repeat(seq(',', $.parameter)),
-        optional(seq(optional(','), '...')),
-        optional(','),
-      )),
+       optional(seq($.parameter, repeat(seq(',', $.parameter)))),
+       optional(','),
+       optional('...'),
       ')',
       $.type
     ),
 
-    parameter: $ => choice(
-      seq($.name, ':', $.type),
-      seq('_', ':', $.type),
+    parameter: $ => seq(
+      optional(seq($.name, ':')),
+      $.type,
+      optional(seq('=', $.expression)),
     ),
 
     alias_type: $ => $.identifier,
@@ -180,9 +184,9 @@ module.exports = grammar ({
 
     integer_literal: $ => token(seq(
       choice(
-        /0x[0-9A-Fa-f]+/,
-        /0o[0-8]+/,
-        /0b[01]+/,
+        /0x[0-9A-Fa-f_]+/,
+        /0o[0-8_]+/,
+        /0b[01_]+/,
         seq(nonzero_decimal_digits, optional(positive_exponent)),
       ),
       optional(choice(
@@ -365,11 +369,11 @@ module.exports = grammar ({
 
     cast_expression: $ => prec.left(PREC.CAST, choice(
       field('type_cast', seq($.expression, ':', $.type)),
-      field('as_cast', seq($.expression, 'as', $.assertion_target)),
-      field('is_cast', seq($.expression, 'is', $.assertion_target)),
+      field('as_cast', seq($.expression, 'as', $.nullable_type)),
+      field('is_cast', seq($.expression, 'is', $.nullable_type)),
     )),
 
-    assertion_target: $ => choice($.type, 'null'),
+    nullable_type: $ => choice($.type, 'null'),
 
     multiplicative_expression: $ => prec.left(PREC.MULTIPLY,
       seq($.expression, choice('*', '/', '%'), $.expression)),
@@ -416,10 +420,19 @@ module.exports = grammar ({
     ),
 
     for_predicate: $ => choice(
+      $.iterable_binding,
       $.expression,
       seq(field('binding', $.binding_list), ';', field('afterthought', $.expression)),
       seq(field('condition', $.expression), ';', field('afterthought', $.expression)),
       seq(field('binding', $.binding_list), ';', field('condition', $.expression), ';', field('afterthought', $.expression)),
+    ),
+
+    iterable_binding: $ => seq(
+      choice('const', 'let'),
+      $.binding_name,
+      optional(seq(':', $.type)),
+      choice('..', '&..', '=>'),
+      $.expression,
     ),
 
     switch_expression: $ => seq(
@@ -445,14 +458,13 @@ module.exports = grammar ({
 
     match_case: $ => choice(
       seq('case', 'let', $.name, ':', $.type, '=>', $.expression_list),
-      seq('case', 'let', '(', $.binding_names, ')', ':', $.type, '=>', $.expression_list),
-      seq('case', $.type, '=>', $.expression_list),
+      seq('case', $.nullable_type, '=>', $.expression_list),
       seq('case', '=>', $.expression_list),
     ),
 
     assignment: $ => prec.right(PREC.ASSIGN, choice(
       seq($.expression, $.assignment_op, $.expression),
-      seq('(', $.binding_names, ')', '=', $.expression),
+      seq('(', $.tuple_binding_names, ')', '=', $.expression),
     )),
 
     assignment_op: $ => choice(
@@ -472,16 +484,18 @@ module.exports = grammar ({
     ),
 
     binding: $ => choice(
-      seq($.name, '=', $.expression),
-      seq($.name, ':', $.type, '=',  $.expression),
-      seq('(', $.binding_names, ')', '=', $.expression),
-      seq('(', $.binding_names, ')', ':', $.type, '=', $.expression),
+      seq($.binding_name, '=', $.expression),
+      seq($.binding_name, ':', $.type, '=', $.expression),
     ),
 
-    binding_names: $ => choice(
-      seq($.name, ',', $.name),
-      seq($.name, ',', $.binding_names),
+    binding_name: $ => choice($.name, seq('(', $.tuple_binding_names, ')')),
+
+    tuple_binding_names: $ => choice(
+      seq($.tuple_binding_name, ',', $.tuple_binding_name),
+      seq($.tuple_binding_name, ',', $.tuple_binding_names),
     ),
+
+    tuple_binding_name: $ => choice($.name, '_'),
 
     defer_expression: $ => seq('defer', $.expression),
 
