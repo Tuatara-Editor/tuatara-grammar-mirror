@@ -750,6 +750,10 @@
         {
           "type": "scoped_identifier",
           "named": true
+        },
+        {
+          "type": "turbofish",
+          "named": true
         }
       ]
     }
@@ -892,6 +896,10 @@
         },
         {
           "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "turbofish",
           "named": true
         }
       ]
@@ -1835,6 +1843,10 @@
         {
           "type": "scoped_identifier",
           "named": true
+        },
+        {
+          "type": "turbofish",
+          "named": true
         }
       ]
     }
@@ -2445,6 +2457,21 @@
     }
   },
   {
+    "type": "turbofish",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "type",
     "named": true,
     "fields": {},
@@ -2752,6 +2779,10 @@
   },
   {
     "type": "::",
+    "named": false
+  },
+  {
+    "type": "::<",
     "named": false
   },
   {

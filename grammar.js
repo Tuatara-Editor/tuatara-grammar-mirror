@@ -322,9 +322,11 @@ module.exports = grammar({
 
         paren_expression: $ => seq('(', $._expression, ')'),
 
-        function_call: $ => seq($._scoped_or_raw_ident, $.argument_list),
-        entity_instance: $ => seq('inst', $._scoped_or_raw_ident, $.argument_list),
-        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', $._scoped_or_raw_ident, $.argument_list),
+        function_call: $ => seq($._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
+        entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish),  $.argument_list),
+        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
+
+        turbofish: $ => seq('::<', sep($.type, ',', true), '>'),
 
         stage_reference: $ => seq(
             'stage',
