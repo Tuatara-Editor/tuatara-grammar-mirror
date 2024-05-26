@@ -313,3 +313,21 @@ fn a() {
     (parameter_list)
     (block
       (self))))
+
+
+===
+Index
+===
+
+fn a() {
+  x[1]
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (index (identifier) (int_literal)))))

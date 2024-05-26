@@ -288,6 +288,7 @@ module.exports = grammar({
             $.block,
             $._simple_base_expression,
             $.field_access,
+            $.index,
             $.method_call
         ),
 
@@ -315,6 +316,12 @@ module.exports = grammar({
             optional('inst'),
             $.identifier,
             $.argument_list
+        ),
+        index: $ => seq(
+          $._simple_base_expression,
+          "[",
+          $._expression,
+          "]"
         ),
 
         array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
