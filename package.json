@@ -42,9 +42,9 @@
   },
   "tree-sitter": [
     {
-      "scope": "source.ha",
+      "scope": "source.hare",
       "file-types": [
-        "he"
+        "ha"
       ]
     }
   ]
