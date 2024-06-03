@@ -116,6 +116,7 @@
   "null"
   "true"
 ] @literal.builtin
+(literal "done") @literal.builtin
 (literal "void") @literal.builtin
 
 (string_literal) @string

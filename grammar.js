@@ -1,4 +1,3 @@
-const name = /[a-zA-Z_]\w*/;
 const exponent = /[eE][+-]?[0-9]+/;
 const positive_exponent = /[eE]+?[0-9]+/;
 const binary_exponent = /[pP][+-]?[0-9]+/;
@@ -52,7 +51,10 @@ module.exports = grammar ({
 
     name: $ => /[a-zA-Z_]\w*/,
 
-    identifier: $ => token(seq(name, repeat(seq('::', name)))),
+    identifier: $ => choice(
+      $.name,
+      seq($.identifier, '::', $.name),
+    ),
 
     comment: $ => /\/\/[^\n]*/,
 
@@ -174,12 +176,15 @@ module.exports = grammar ({
       'false',
       'null',
       'void',
+      'done',
     ),
 
-    floating_literal: $ => token(choice(
-      seq(/0x[0-9a-fA-F]+(\.[0-9a-fA-F]+)?/, binary_exponent, optional(choice('f32', 'f64'))),
-      seq(nonzero_decimal_digits, /\.[0-9]+/, optional(exponent)),
-      seq(nonzero_decimal_digits, optional(exponent), choice('f32', 'f64')),
+    floating_literal: $ => token(seq(
+      choice(
+        seq(/0x[0-9a-fA-F]+(\.[0-9a-fA-F]+)?/, binary_exponent),
+        seq(nonzero_decimal_digits, optional(/\.[0-9]+/), optional(exponent)),
+      ),
+      optional(choice('f32', 'f64')),
     )),
 
     integer_literal: $ => token(seq(
@@ -207,14 +212,14 @@ module.exports = grammar ({
       /\\U[0-9A-Fa-f]{8}/,
     )),
 
-    string_literal: $ => choice(
-      /`[^`]+`/,
+    string_literal: $ => repeat1(choice(
+      /`[^`]*`/,
       seq(
         '"',
         repeat(choice($.escape_sequence, token.immediate(prec(1, /[^\\"]+/)))),
         token.immediate('"'),
       )
-    ),
+    )),
 
     array_literal: $ => seq(
       '[',
@@ -273,8 +278,7 @@ module.exports = grammar ({
     assertion_expression: $ => seq(
       optional('static'),
       choice(
-        seq('assert', '(', $.expression, ')'),
-        seq('assert', '(', $.expression, ',', $.string_literal, ')'),
+        seq('assert', '(', $.expression, optional(seq(',', $.expression)), ')'),
         seq('abort',  '(', optional($.string_literal), ')'),
       ),
     ),
@@ -462,10 +466,7 @@ module.exports = grammar ({
       seq('case', '=>', $.expression_list),
     ),
 
-    assignment: $ => prec.right(PREC.ASSIGN, choice(
-      seq($.expression, $.assignment_op, $.expression),
-      seq('(', $.tuple_binding_names, ')', '=', $.expression),
-    )),
+    assignment: $ => prec.right(PREC.ASSIGN, seq($.expression, $.assignment_op, $.expression)),
 
     assignment_op: $ => choice(
       '=', '+=', '-=', '*=', '/=', '%=', '<<=', '>>=',
@@ -483,9 +484,11 @@ module.exports = grammar ({
       seq($.binding, ',', $.bindings),
     ),
 
-    binding: $ => choice(
-      seq($.binding_name, '=', $.expression),
-      seq($.binding_name, ':', $.type, '=', $.expression),
+    binding: $ => seq(
+      $.binding_name,
+      optional(seq(':', $.type)),
+      '=',
+      $.expression,
     ),
 
     binding_name: $ => choice($.name, seq('(', $.tuple_binding_names, ')')),
@@ -553,6 +556,7 @@ module.exports = grammar ({
       $.constant_declaration,
       $.type_declaration,
       $.function_declaration,
+      $.assertion_declaration,
     ),
 
     global_declaration: $ => choice(
@@ -601,6 +605,14 @@ module.exports = grammar ({
     ),
 
     type_binding: $ => seq($.identifier, '=', choice($.type, $.enum_type)),
+
+    assertion_declaration: $ => seq(
+      'static',
+      choice(
+        seq('abort', '(', optional($.expression), ')'),
+        seq('assert', '(', $.expression, optional(seq(',', $.expression)), ')'),
+      ),
+    ),
 
     enum_type: $ => seq('enum', optional($.enum_storage), '{', $.enum_values, '}'),
 

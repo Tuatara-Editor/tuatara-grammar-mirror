@@ -124,6 +124,21 @@
     }
   },
   {
+    "type": "assertion_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "assertion_expression",
     "named": true,
     "fields": {},
@@ -156,10 +171,6 @@
         },
         {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "tuple_binding_names",
           "named": true
         }
       ]
@@ -527,6 +538,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "assertion_declaration",
+          "named": true
+        },
         {
           "type": "constant_declaration",
           "named": true
@@ -1133,6 +1148,25 @@
       "types": [
         {
           "type": "global_bindings",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "name",
           "named": true
         }
       ]
@@ -2537,10 +2571,6 @@
   {
     "type": "i8",
     "named": false
-  },
-  {
-    "type": "identifier",
-    "named": true
   },
   {
     "type": "if",

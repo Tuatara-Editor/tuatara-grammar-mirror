@@ -6,7 +6,7 @@
 (global_binding (identifier) @local.definition)
 (constant_binding (identifier) @local.definition)
 (type_binding (identifier) @local.definition)
-(binding (name) @local.definition)
+(binding_name (name) @local.definition)
 
 (function_declaration (identifier) @local.definition)
 (function_declaration (parameter (name) @local.definition))
