@@ -55,3 +55,24 @@ entity x() {
     (parameter_list)
     (block))
 )
+
+
+================
+entity with where clause
+================
+entity x()
+where N: 1,
+      M: N
+{}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (where_clause
+        (identifier) (int_literal)
+        (identifier) (identifier))
+    (block))
+)

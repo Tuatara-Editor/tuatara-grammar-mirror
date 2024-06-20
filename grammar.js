@@ -51,6 +51,7 @@ module.exports = grammar({
                     $.type,
                 )
             ),
+            optional($.where_clause),
             $._body_or_builtin
         ),
 
@@ -61,6 +62,14 @@ module.exports = grammar({
             '(',
             $.int_literal,
             ')',
+        ),
+
+        where_clause: $ => seq(
+          'where',
+          sep(
+            seq($.identifier, ':', $._expression),
+            ','
+          )
         ),
 
         struct_definition: $ => seq(
