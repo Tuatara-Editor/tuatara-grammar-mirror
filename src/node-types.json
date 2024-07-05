@@ -375,6 +375,10 @@
           "named": true
         },
         {
+          "type": "op_div",
+          "named": true
+        },
+        {
           "type": "op_equals",
           "named": true
         },
@@ -407,7 +411,15 @@
           "named": true
         },
         {
+          "type": "op_mod",
+          "named": true
+        },
+        {
           "type": "op_mul",
+          "named": true
+        },
+        {
+          "type": "op_ne",
           "named": true
         },
         {
@@ -3148,6 +3160,10 @@
     "named": true
   },
   {
+    "type": "op_div",
+    "named": true
+  },
+  {
     "type": "op_equals",
     "named": true
   },
@@ -3169,6 +3185,14 @@
   },
   {
     "type": "op_lshift",
+    "named": true
+  },
+  {
+    "type": "op_mod",
+    "named": true
+  },
+  {
+    "type": "op_ne",
     "named": true
   },
   {

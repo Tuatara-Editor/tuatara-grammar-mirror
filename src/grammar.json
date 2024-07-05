@@ -1033,9 +1033,21 @@
       "type": "STRING",
       "value": "*"
     },
+    "op_div": {
+      "type": "STRING",
+      "value": "/"
+    },
+    "op_mod": {
+      "type": "STRING",
+      "value": "%"
+    },
     "op_equals": {
       "type": "STRING",
       "value": "=="
+    },
+    "op_ne": {
+      "type": "STRING",
+      "value": "!="
     },
     "op_lt": {
       "type": "STRING",
@@ -1081,6 +1093,23 @@
       "type": "STRING",
       "value": "||"
     },
+    "_op_mul_like": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "op_mul"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "op_div"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "op_mod"
+        }
+      ]
+    },
     "_op_add_like": {
       "type": "CHOICE",
       "members": [
@@ -1112,6 +1141,19 @@
         {
           "type": "SYMBOL",
           "name": "op_ge"
+        }
+      ]
+    },
+    "_op_eq_like": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "op_equals"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "op_ne"
         }
       ]
     },
@@ -1160,7 +1202,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "op_mul"
+                "name": "_op_mul_like"
               },
               {
                 "type": "SYMBOL",
@@ -1223,7 +1265,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "op_equals"
+                "name": "_op_eq_like"
               },
               {
                 "type": "SYMBOL",
@@ -3129,15 +3171,15 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "[0-9][0-9_]*"
+          "value": "[0-9][0-9_]*([ui][0-9]+)?"
         },
         {
           "type": "PATTERN",
-          "value": "0x[0-9A-Fa-f][0-9_A-Fa-f]*"
+          "value": "0x[0-9A-Fa-f][0-9_A-Fa-f]*([ui][0-9]+)?"
         },
         {
           "type": "PATTERN",
-          "value": "0b[0-1][0-1_]*"
+          "value": "0b[0-1][0-1_]*([ui][0-9]+)?"
         }
       ]
     },

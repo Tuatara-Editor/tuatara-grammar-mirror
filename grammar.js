@@ -211,7 +211,10 @@ module.exports = grammar({
         op_add: $ => '+',
         op_sub: $ => '-',
         op_mul: $ => '*',
+        op_div: $ => '/',
+        op_mod: $ => '%',
         op_equals: $ => '==',
+        op_ne: $ => '!=',
         op_lt: $ => '<',
         op_gt: $ => '>',
         op_le: $ => '<=',
@@ -225,18 +228,20 @@ module.exports = grammar({
         op_logical_or: $ => '||',
 
         // Combined parsers for operators which have the same precedence
+        _op_mul_like: $ => choice($.op_mul, $.op_div, $.op_mod),
         _op_add_like: $ => choice($.op_add, $.op_sub),
         _op_relational: $ => choice($.op_lt, $.op_gt, $.op_le, $.op_ge),
+        _op_eq_like: $ => choice($.op_equals, $.op_ne),
         _op_shifty: $ => choice($.op_lshift, $.op_rshift),
         _op_shifty: $ => choice($.op_lshift, $.op_rshift),
 
         op_custom_infix: $ => seq('`', $.identifier, '`'),
 
         binary_expression: $ => choice (
-            prec.left(-1, seq($._expression, $.op_mul, $._expression)),
+            prec.left(-1, seq($._expression, $._op_mul_like, $._expression)),
             prec.left(-2, seq($._expression, $._op_add_like, $._expression)),
             prec.left(-3, seq($._expression, $._op_shifty, $._expression)),
-            prec.left(-4, seq($._expression, $.op_equals, $._expression)),
+            prec.left(-4, seq($._expression, $._op_eq_like, $._expression)),
             prec.left(-5, seq($._expression, $._op_relational, $._expression)),
             prec.left(-6, seq($._expression, $.op_bitwise_and, $._expression)),
             prec.left(-7, seq($._expression, $.op_bitwise_xor, $._expression)),
@@ -488,9 +493,9 @@ module.exports = grammar({
         _scoped_or_raw_ident: $ => choice($.scoped_identifier, $.identifier),
 
         int_literal: $ => choice(
-            /[0-9][0-9_]*/,
-            /0x[0-9A-Fa-f][0-9_A-Fa-f]*/,
-            /0b[0-1][0-1_]*/
+            /[0-9][0-9_]*([ui][0-9]+)?/,
+            /0x[0-9A-Fa-f][0-9_A-Fa-f]*([ui][0-9]+)?/,
+            /0b[0-1][0-1_]*([ui][0-9]+)?/
         ),
 
         comment: $ => choice(

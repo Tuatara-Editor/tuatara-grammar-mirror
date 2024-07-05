@@ -331,3 +331,130 @@ fn a() {
     (parameter_list)
     (block
       (index (identifier) (int_literal)))))
+
+===
+Sized uint literals
+===
+
+fn a() {
+  1u111
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+===
+Sized int literals
+===
+
+fn a() {
+  1i111
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+
+
+===
+Sized hex literals
+===
+
+fn a() {
+  0x1i111
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+
+===
+Sized bin literals
+===
+
+fn a() {
+  0b1i111
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+===
+Division operator
+===
+
+fn a() {
+  1 / 2
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_div) (int_literal)))))
+
+
+===
+Mod operator
+===
+
+fn a() {
+  1 % 2
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_mod) (int_literal)))))
+
+
+===
+neq operator
+===
+
+fn a() {
+  1 != 2
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_ne) (int_literal)))))
