@@ -16,7 +16,7 @@ function sep(rule, separator, trailing) {
 module.exports = grammar({
     name: "spade",
 
-    extras: $ => [/\s/, $.line_comment, $.block_comment],
+    extras: $ => [/\s/, $.doc_comment, $.line_comment, $.block_comment],
 
     rules: {
         source_file: $ => repeat($._item),
@@ -498,6 +498,10 @@ module.exports = grammar({
             /0x[0-9A-Fa-f][0-9_A-Fa-f]*([ui][0-9]+)?/,
             /0b[0-1][0-1_]*([ui][0-9]+)?/
         ),
+
+        doc_comment: $ => token(seq(
+          '///', /.*/
+        )),
 
         comment: $ => choice(
           $.line_comment,
