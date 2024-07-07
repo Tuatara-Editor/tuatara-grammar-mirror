@@ -23,3 +23,14 @@ impl X {
       (type
         (builtin_type))
       (block (bool_literal)))))
+
+===
+Generic impl block
+===
+impl<#N, T> A {
+}
+---
+(source_file
+  (impl
+    (generic_parameters (identifier) (identifier))
+    (identifier)))

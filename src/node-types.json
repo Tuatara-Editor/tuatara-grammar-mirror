@@ -1048,6 +1048,10 @@
       "required": true,
       "types": [
         {
+          "type": "generic_parameters",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },

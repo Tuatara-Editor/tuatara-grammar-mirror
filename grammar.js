@@ -90,6 +90,7 @@ module.exports = grammar({
 
         impl: $ => seq(
             'impl',
+            optional($.generic_parameters),
             $._scoped_or_raw_ident,
             '{',
             repeat($.unit_definition),
