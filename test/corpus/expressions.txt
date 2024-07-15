@@ -458,3 +458,20 @@ fn a() {
     (block
       (binary_expression
         (int_literal) (op_ne) (int_literal)))))
+
+===
+reference operator
+===
+
+fn a() {
+  &x
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (unary_expression (identifier)))))

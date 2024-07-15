@@ -257,7 +257,8 @@ module.exports = grammar({
             choice (
                 seq($.op_sub, $._expression),
                 seq('!', $._expression),
-                seq('*', $._expression)
+                seq('*', $._expression),
+                seq('&', $._expression)
             )
         ),
 
