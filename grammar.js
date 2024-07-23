@@ -269,7 +269,7 @@ module.exports = grammar ({
       seq('alloc', '(', $.expression, ',', $.expression, ')'),
       seq('free', '(', $.expression, ')'),
     ),
-    
+
     assertion_expression: $ => seq(
       optional('static'),
       choice(
@@ -431,7 +431,7 @@ module.exports = grammar ({
       choice('const', 'let'),
       $.binding_name,
       optional(seq(':', $.type)),
-      choice('..', '&..', '=>'),
+      choice('..', '&', '..', '=>'),
       $.expression,
     ),
 
@@ -490,9 +490,10 @@ module.exports = grammar ({
 
     binding_name: $ => choice($.name, seq('(', $.tuple_binding_names, ')')),
 
-    tuple_binding_names: $ => choice(
-      seq($.tuple_binding_name, ',', $.tuple_binding_name),
-      seq($.tuple_binding_name, ',', $.tuple_binding_names),
+    tuple_binding_names: $ => seq(
+      $.tuple_binding_name,
+      repeat1(seq(',', $.tuple_binding_name)),
+      optional(',')
     ),
 
     tuple_binding_name: $ => choice($.name, '_'),

@@ -3337,7 +3337,11 @@
             },
             {
               "type": "STRING",
-              "value": "&.."
+              "value": "&"
+            },
+            {
+              "type": "STRING",
+              "value": ".."
             },
             {
               "type": "STRING",
@@ -3914,39 +3918,37 @@
       ]
     },
     "tuple_binding_names": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "tuple_binding_name"
-            },
-            {
-              "type": "STRING",
-              "value": ","
-            },
-            {
-              "type": "SYMBOL",
-              "name": "tuple_binding_name"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "tuple_binding_name"
         },
         {
-          "type": "SEQ",
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "tuple_binding_name"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
           "members": [
-            {
-              "type": "SYMBOL",
-              "name": "tuple_binding_name"
-            },
             {
               "type": "STRING",
               "value": ","
             },
             {
-              "type": "SYMBOL",
-              "name": "tuple_binding_names"
+              "type": "BLANK"
             }
           ]
         }
