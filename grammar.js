@@ -435,7 +435,10 @@ module.exports = grammar ({
       choice('const', 'let'),
       $.binding_name,
       optional(seq(':', $.type)),
-      choice('..', '&', '..', '=>'),
+      choice(
+        seq(optional('&'), '..'),
+        '=>',
+      ),
       $.expression,
     ),
 
