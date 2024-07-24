@@ -506,7 +506,9 @@ module.exports = grammar ({
       seq($.defer_expression, ';', optional($.expression_list)),
     ),
 
-    compound_expression: $ => seq(optional($.label), '{', $.expression_list, '}'),
+    // nb: not optional in the spec, making it optional here improves
+    // indentation
+    compound_expression: $ => seq(optional($.label), '{', optional($.expression_list), '}'),
 
     label: $ => seq(':', $.name),
 
