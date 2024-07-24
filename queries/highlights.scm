@@ -114,15 +114,15 @@
   "false"
   "null"
   "true"
-] @literal.builtin
-(literal "done") @literal.builtin
-(literal "void") @literal.builtin
+] @constant
+(literal "done") @constant
+(literal "void") @constant
 
 (string_literal) @string
-(escape_sequence) @literal.character.escape
+(escape_sequence) @constant.character.escape
 (rune_literal) @string
-(integer_literal) @literal.numeric.integer 
-(floating_literal) @literal.numeric.float
+(integer_literal) @number.integer
+(floating_literal) @number.float
 
 (call_expression
   (postfix_expression) @function)
