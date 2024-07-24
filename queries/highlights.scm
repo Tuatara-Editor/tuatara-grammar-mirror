@@ -32,7 +32,6 @@
   "alloc"
   "append"
   "as"
-  "bool"
   "case"
   "const"
   "def"
