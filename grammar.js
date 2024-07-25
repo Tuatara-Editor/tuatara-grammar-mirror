@@ -479,7 +479,7 @@ module.exports = grammar ({
     binding_list: $ => choice(
       seq(optional('static'), 'let', $.bindings),
       seq(optional('static'), 'const', $.bindings),
-      seq('def', $.binding),
+      seq('def', $.bindings),
     ),
 
     bindings: $ => choice(

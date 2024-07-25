@@ -209,10 +209,6 @@
       "required": true,
       "types": [
         {
-          "type": "binding",
-          "named": true
-        },
-        {
           "type": "bindings",
           "named": true
         }
