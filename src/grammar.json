@@ -1253,7 +1253,7 @@
                     "members": [
                       {
                         "type": "PATTERN",
-                        "value": "[eE]+?[0-9]+"
+                        "value": "[eE]\\+?[0-9]+"
                       },
                       {
                         "type": "BLANK"

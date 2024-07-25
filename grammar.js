@@ -1,5 +1,5 @@
 const exponent = /[eE][+-]?[0-9]+/;
-const positive_exponent = /[eE]+?[0-9]+/;
+const positive_exponent = /[eE]\+?[0-9]+/;
 const binary_exponent = /[pP][+-]?[0-9]+/;
 const nonzero_decimal_digits = /0|([1-9][0-9_]*)/
 
