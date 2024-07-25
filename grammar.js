@@ -324,15 +324,22 @@ module.exports = grammar ({
         '..',  optional($.expression), ']',
     ),
 
+    object_selector: $ => prec(PREC.PARENTHESIS, choice(
+      $.identifier,
+      $.indexing_expression,
+      $.field_access_expression,
+      seq('(', $.object_selector, ')'),
+    )),
+
     slice_mutation_expression: $ =>
       choice($.append_expression, $.insert_expression, $.delete_expression),
 
     append_expression: $ => seq(
       optional('static'),
       choice(
-        seq('append', '(', $.expression, ',', $.expression, ')'),
-        seq('append', '(', $.expression, ',', $.expression, '...', ')'),
-        seq('append', '(', $.expression, ',', $.expression, ',', $.expression, ')'),
+        seq('append', '(', $.object_selector, ',', $.expression, ')'),
+        seq('append', '(', $.object_selector, ',', $.expression, '...', ')'),
+        seq('append', '(', $.object_selector, ',', $.expression, ',', $.expression, ')'),
       ),
     ),
 
@@ -370,8 +377,8 @@ module.exports = grammar ({
 
     variadic_expression: $ => choice(
       seq('vastart', '(', ')'),
-      seq('vaarg', '(', $.expression, ')'),
-      seq('vaend', '(', $.expression, ')'),
+      seq('vaarg', '(', $.object_selector, ')'),
+      seq('vaend', '(', $.object_selector, ')'),
     ),
 
     builtin_expression: $ => choice(

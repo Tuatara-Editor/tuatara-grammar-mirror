@@ -2264,6 +2264,44 @@
         }
       ]
     },
+    "object_selector": {
+      "type": "PREC",
+      "value": 16,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "indexing_expression"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "field_access_expression"
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "("
+              },
+              {
+                "type": "SYMBOL",
+                "name": "object_selector"
+              },
+              {
+                "type": "STRING",
+                "value": ")"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "slice_mutation_expression": {
       "type": "CHOICE",
       "members": [
@@ -2312,7 +2350,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "object_selector"
                 },
                 {
                   "type": "STRING",
@@ -2341,7 +2379,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "object_selector"
                 },
                 {
                   "type": "STRING",
@@ -2374,7 +2412,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "object_selector"
                 },
                 {
                   "type": "STRING",
@@ -2654,7 +2692,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "object_selector"
             },
             {
               "type": "STRING",
@@ -2675,7 +2713,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "object_selector"
             },
             {
               "type": "STRING",
