@@ -1174,7 +1174,7 @@
                     "members": [
                       {
                         "type": "PATTERN",
-                        "value": "\\.[0-9]+"
+                        "value": "\\.[0-9_]+"
                       },
                       {
                         "type": "BLANK"

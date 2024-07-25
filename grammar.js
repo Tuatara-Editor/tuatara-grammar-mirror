@@ -182,7 +182,7 @@ module.exports = grammar ({
     floating_literal: $ => token(seq(
       choice(
         seq(/0x[0-9a-fA-F]+(\.[0-9a-fA-F]+)?/, binary_exponent),
-        seq(nonzero_decimal_digits, optional(/\.[0-9]+/), optional(exponent)),
+        seq(nonzero_decimal_digits, optional(/\.[0-9_]+/), optional(exponent)),
       ),
       optional(choice('f32', 'f64')),
     )),
