@@ -592,6 +592,25 @@
       "required": true,
       "types": [
         {
+          "type": "delete_operand",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "delete_operand",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "delete_operand",
+          "named": true
+        },
+        {
           "type": "indexing_expression",
           "named": true
         },
@@ -1245,7 +1264,26 @@
           "named": true
         },
         {
+          "type": "insert_operand",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "insert_operand",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
           "type": "indexing_expression",
+          "named": true
+        },
+        {
+          "type": "insert_operand",
           "named": true
         }
       ]
@@ -1576,7 +1614,26 @@
       "required": true,
       "types": [
         {
+          "type": "offset_operand",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "offset_operand",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
           "type": "field_access_expression",
+          "named": true
+        },
+        {
+          "type": "offset_operand",
           "named": true
         }
       ]

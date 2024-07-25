@@ -20,6 +20,7 @@ const PREC = {
   CAST: cur++,
   UNARY: cur++,
   POSTFIX: cur++,
+  PARENTHESIS: cur++,
 };
 
 module.exports = grammar ({
@@ -304,7 +305,12 @@ module.exports = grammar ({
 
     length_expression: $ => seq('len', '(', $.expression, ')'),
 
-    offset_expression: $ => seq('offset', '(', $.field_access_expression, ')'),
+    offset_expression: $ => seq('offset', '(', $.offset_operand, ')'),
+
+    offset_operand: $ => prec(PREC.PARENTHESIS, choice(
+      $.field_access_expression,
+      seq('(', $.offset_operand, ')'),
+    )),
 
     field_access_expression: $ => choice(
       seq($.postfix_expression, field('selector', seq('.', $.name))),
@@ -332,16 +338,24 @@ module.exports = grammar ({
 
     insert_expression: $ => seq(
       optional('static'), 'insert', '(',
-      $.indexing_expression, ',', $.expression, choice(optional('...'), seq(',', $.expression)), ')',
+      $.insert_operand, ',', $.expression, choice(optional('...'), seq(',', $.expression)), ')',
     ),
+
+    insert_operand: $ => prec(PREC.PARENTHESIS, choice(
+      $.indexing_expression,
+      seq('(', $.insert_operand, ')'),
+    )),
 
     delete_expression: $ => seq(
       optional('static'),
-      choice(
-        seq('delete', '(', $.slicing_expression, ')'),
-        seq('delete', '(', $.indexing_expression, ')'),
-      ),
+      'delete', '(', $.delete_operand, ')',
     ),
+
+    delete_operand: $ => prec(PREC.PARENTHESIS, choice(
+      $.indexing_expression,
+      $.slicing_expression,
+      seq('(', $.delete_operand, ')'),
+    )),
 
     error_propagation: $ => seq($.postfix_expression, choice('?', '!')),
 
