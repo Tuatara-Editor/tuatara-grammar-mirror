@@ -279,7 +279,7 @@ module.exports = grammar ({
       optional('static'),
       choice(
         seq('assert', '(', $.expression, optional(seq(',', $.expression)), ')'),
-        seq('abort',  '(', optional($.string_literal), ')'),
+        seq('abort',  '(', optional($.expression), ')'),
       ),
     ),
 

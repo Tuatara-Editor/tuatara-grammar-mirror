@@ -149,10 +149,6 @@
         {
           "type": "expression",
           "named": true
-        },
-        {
-          "type": "string_literal",
-          "named": true
         }
       ]
     }
