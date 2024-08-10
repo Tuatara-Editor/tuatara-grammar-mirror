@@ -60,7 +60,7 @@ module.exports = grammar({
         _pipeline_start: $ => seq(
             'pipeline',
             '(',
-            $.int_literal,
+            $.type,
             ')',
         ),
 
@@ -169,7 +169,7 @@ module.exports = grammar({
 
         decl_statement: $ => seq('decl', sep1($.identifier, ',', true)),
 
-        pipeline_reg_marker: $ => seq('reg', optional(seq('*', $.int_literal))),
+        pipeline_reg_marker: $ => seq('reg', optional(seq('*', $.type))),
         pipeline_stage_name: $ => seq('\'', $.identifier),
 
         _comptime_operator: $ => choice($.op_lt, $.op_gt, $.op_le, $.op_ge, $.op_equals),
@@ -349,7 +349,7 @@ module.exports = grammar({
 
         function_call: $ => seq($._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
         entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish),  $.argument_list),
-        pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
+        pipeline_instance: $ => seq('inst', '(', $.type,')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
 
         turbofish: $ => choice(
             seq('::<', sep($.type, ',', true), '>'),
@@ -361,7 +361,7 @@ module.exports = grammar({
         stage_reference: $ => seq(
             'stage',
             '(',
-            choice(field('stage', $.identifier), seq(optional(choice('-', '+')), $.int_literal)),
+            choice(field('stage', $.identifier), seq(choice('-', '+'), $.type)),
             ').',
             $.identifier
         ),
@@ -449,7 +449,8 @@ module.exports = grammar({
             $.array_type,
             $.mut_wire,
             $.wire,
-            $.inverted_port
+            $.inverted_port,
+            seq('{', $._expression, '}')
         ),
 
         tuple_type: $ => seq('(', sep($.type, ',', true), ')'),

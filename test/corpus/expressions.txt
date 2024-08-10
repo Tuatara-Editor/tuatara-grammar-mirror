@@ -176,7 +176,7 @@ fn a() {
     (parameter_list)
     (block
       (pipeline_instance
-        (int_literal)
+        (type (int_literal))
         (identifier)
         (argument_list (parameter (identifier)) (identifier))))))
 

@@ -2054,15 +2054,15 @@
           "named": true
         },
         {
-          "type": "int_literal",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
         {
           "type": "turbofish",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         }
       ]
@@ -2077,7 +2077,7 @@
       "required": false,
       "types": [
         {
-          "type": "int_literal",
+          "type": "type",
           "named": true
         }
       ]
@@ -2519,7 +2519,7 @@
           "named": true
         },
         {
-          "type": "int_literal",
+          "type": "type",
           "named": true
         }
       ]
@@ -2717,7 +2717,23 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
           "named": true
         },
         {
@@ -2725,7 +2741,27 @@
           "named": true
         },
         {
+          "type": "entity_instance",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index",
           "named": true
         },
         {
@@ -2737,7 +2773,35 @@
           "named": true
         },
         {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
           "type": "mut_wire",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        },
+        {
+          "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
           "named": true
         },
         {
@@ -2746,6 +2810,10 @@
         },
         {
           "type": "type",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
           "named": true
         },
         {
@@ -2891,10 +2959,6 @@
         },
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "int_literal",
           "named": true
         },
         {

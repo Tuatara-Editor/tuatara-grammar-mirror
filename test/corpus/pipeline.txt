@@ -12,7 +12,7 @@ pipeline(10) x(clk: clk) -> bool {
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list
       (typed_parameter
@@ -34,20 +34,20 @@ pipeline with stage reference
 
 pipeline(10) x() -> bool {
     reg;
-        stage(1).x
+        stage(+1).x
 }
 
 ---
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list)
     (type (builtin_type))
     (block
       (pipeline_reg_marker)
-      (stage_reference (int_literal) (identifier)))))
+      (stage_reference (type (int_literal)) (identifier)))))
 
 
 ================
@@ -63,7 +63,7 @@ pipeline(10) x() -> bool {
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list)
     (type (builtin_type))
@@ -85,13 +85,13 @@ pipeline(10) x() -> bool {
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list)
     (type (builtin_type))
     (block
       (pipeline_reg_marker)
-      (stage_reference (int_literal) (identifier)))))
+      (stage_reference (type (int_literal)) (identifier)))))
 
 
 ================
@@ -107,13 +107,13 @@ pipeline(10) x() -> bool {
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list)
     (type (builtin_type))
     (block
       (pipeline_reg_marker)
-      (stage_reference (int_literal) (identifier)))))
+      (stage_reference (type (int_literal)) (identifier)))))
 
 
 ================
@@ -129,10 +129,10 @@ pipeline(10) x() {
 
 (source_file
   (unit_definition
-    (int_literal)
+    (type (int_literal))
     (identifier)
     (parameter_list)
     (block
-      (pipeline_reg_marker (int_literal))
+      (pipeline_reg_marker (type (int_literal)))
       (bool_literal)))
 )

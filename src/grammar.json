@@ -182,7 +182,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "int_literal"
+          "name": "type"
         },
         {
           "type": "STRING",
@@ -853,7 +853,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "int_literal"
+                  "name": "type"
                 }
               ]
             },
@@ -2051,7 +2051,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "int_literal"
+          "name": "type"
         },
         {
           "type": "STRING",
@@ -2255,26 +2255,18 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "-"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "+"
-                        }
-                      ]
+                      "type": "STRING",
+                      "value": "-"
                     },
                     {
-                      "type": "BLANK"
+                      "type": "STRING",
+                      "value": "+"
                     }
                   ]
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "int_literal"
+                  "name": "type"
                 }
               ]
             }
@@ -2960,6 +2952,23 @@
         {
           "type": "SYMBOL",
           "name": "inverted_port"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "{"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "STRING",
+              "value": "}"
+            }
+          ]
         }
       ]
     },
