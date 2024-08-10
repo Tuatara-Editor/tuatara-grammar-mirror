@@ -328,10 +328,11 @@ module.exports = grammar({
 
         field_access: $ => seq($._simple_base_expression, '.', $.identifier),
         method_call: $ => seq(
-            $._simple_base_expression,
+            field('base', $._simple_base_expression),
             '.',
             optional('inst'),
-            $.identifier,
+            field('name', $.identifier),
+            optional($.turbofish),
             $.argument_list
         ),
         index: $ => seq(
@@ -350,8 +351,13 @@ module.exports = grammar({
         entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish),  $.argument_list),
         pipeline_instance: $ => seq('inst', '(', $.int_literal ,')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
 
-        turbofish: $ => seq('::<', sep($.type, ',', true), '>'),
+        turbofish: $ => choice(
+            seq('::<', sep($.type, ',', true), '>'),
+            seq('::$<', sep($.named_turbofish_arg, ',', true), '>')
+        ),
 
+        named_turbofish_arg: $ =>  choice($.identifier, seq($.identifier, ':', $.type)),
+            
         stage_reference: $ => seq(
             'stage',
             '(',

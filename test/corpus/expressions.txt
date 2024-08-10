@@ -255,8 +255,54 @@ fn a() {
         (identifier)
         (argument_list (identifier))))))
 
+
 ===
-Method call (positional)
+Method call with turbofish
+===
+
+fn a() {
+  a.b::<T>(x)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        base: (identifier)
+        name: (identifier)
+        (turbofish (type (identifier)))
+        (argument_list (identifier))))))
+
+        
+===
+Method call with named turbofish
+===
+
+fn a() {
+  a.b::$<T, T2: X>(x)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        base: (identifier)
+        name: (identifier)
+        (turbofish
+          (named_turbofish_arg (identifier))
+          (named_turbofish_arg (identifier) (type (identifier))))
+        (argument_list (identifier))))))
+
+===
+Method call (named)
 ===
 
 fn a() {
