@@ -105,7 +105,7 @@ fn x<T>() __builtin__
   (unit_definition
     (identifier)
     (generic_parameters
-      (identifier))
+      (generic_param (identifier)))
     (parameter_list)
     (builtin_marker)))
 
@@ -114,7 +114,7 @@ fn x<T>() __builtin__
 Generic integer type argument
 ===
 
-fn x<#T>() __builtin__
+fn x<#uint T>() __builtin__
 
 ---
 
@@ -122,6 +122,8 @@ fn x<#T>() __builtin__
   (unit_definition
     (identifier)
     (generic_parameters
-      (identifier))
+      (generic_param
+        meta: (identifier)
+        (identifier)))
     (parameter_list)
     (builtin_marker)))

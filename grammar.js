@@ -460,12 +460,12 @@ module.exports = grammar({
 
         generic_parameters: $ => seq (
             '<',
-            sep1($._generic_param, ',', true),
+            sep1($.generic_param, ',', true),
             '>'
         ),
 
-        _generic_param: $ => seq(
-            optional('#'),
+        generic_param: $ => seq(
+            field('meta', optional(seq('#', $.identifier))),
             $.identifier
         ),
 

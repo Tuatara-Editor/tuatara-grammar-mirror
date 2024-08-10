@@ -7,7 +7,7 @@ enum X {
   OneArg{x: bool, y: bool}
 }
 
-enum X<T, #T>{}
+enum X<T, S>{}
 
 
 ---
@@ -31,7 +31,7 @@ enum X<T, #T>{}
   (enum_definition
     (identifier)
     (generic_parameters
-      (identifier)
-      (identifier))
+      (generic_param (identifier))
+      (generic_param (identifier)))
     (enum_body)))
 

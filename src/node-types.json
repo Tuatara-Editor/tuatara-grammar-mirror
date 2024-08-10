@@ -938,6 +938,36 @@
     }
   },
   {
+    "type": "generic_param",
+    "named": true,
+    "fields": {
+      "meta": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "#",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "generic_parameters",
     "named": true,
     "fields": {},
@@ -946,7 +976,7 @@
       "required": true,
       "types": [
         {
-          "type": "identifier",
+          "type": "generic_param",
           "named": true
         }
       ]

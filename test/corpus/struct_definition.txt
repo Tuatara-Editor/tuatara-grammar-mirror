@@ -4,7 +4,7 @@ struct definition
 
 struct X{}
 
-struct X<T, #T>{}
+struct X<T, #uint T>{}
 
 struct X{a: bool}
 
@@ -19,8 +19,11 @@ struct X{a: bool}
   (struct_definition
     (identifier)
     (generic_parameters
-      (identifier)
-      (identifier))
+      (generic_param
+        (identifier))
+      (generic_param
+        meta: (identifier)
+        (identifier)))
     (braced_parameter_list))
 
   (struct_definition

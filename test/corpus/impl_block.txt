@@ -27,10 +27,14 @@ impl X {
 ===
 Generic impl block
 ===
-impl<#N, T> A {
+impl<#uint N, T> A {
 }
 ---
 (source_file
   (impl
-    (generic_parameters (identifier) (identifier))
+    (generic_parameters
+      (generic_param
+        meta: (identifier)
+        (identifier))
+      (generic_param (identifier)))
     (identifier)))
