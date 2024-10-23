@@ -37,7 +37,7 @@ Mut wire
 
 
 fn x(
-  b: &mut bool,
+  b: inv &bool,
 ) __builtin__
 ---
 
@@ -48,7 +48,7 @@ fn x(
       (typed_parameter
         (parameter (identifier))
         (type
-          (mut_wire (type (builtin_type))))))
+          (inverted (type (wire (type (builtin_type))))))))
     (builtin_marker)))
 
 
@@ -79,7 +79,7 @@ inverted type
 
 
 fn x(
-  b: ~T,
+  b: inv T,
 ) __builtin__
 ---
 
@@ -90,7 +90,7 @@ fn x(
       (typed_parameter
         (parameter (identifier))
         (type
-          (inverted_port (type (identifier))))))
+          (inverted (type (identifier))))))
     (builtin_marker)))
 
 ===

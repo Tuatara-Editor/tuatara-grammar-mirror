@@ -447,17 +447,15 @@ module.exports = grammar({
             ),
             $.tuple_type,
             $.array_type,
-            $.mut_wire,
             $.wire,
-            $.inverted_port,
+            $.inverted,
             seq('{', $._expression, '}')
         ),
 
         tuple_type: $ => seq('(', sep($.type, ',', true), ')'),
         array_type: $ => seq('[', $.type, ';', $.type, ']'),
-        mut_wire: $ => seq('&', 'mut', $.type),
         wire: $ => seq('&', $.type),
-        inverted_port: $ => seq('~', $.type),
+        inverted: $ => seq('inv', $.type),
 
         _generic_list: $ => seq (
             '<',

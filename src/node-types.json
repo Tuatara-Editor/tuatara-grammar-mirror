@@ -1189,7 +1189,7 @@
     "fields": {}
   },
   {
-    "type": "inverted_port",
+    "type": "inverted",
     "named": true,
     "fields": {},
     "children": {
@@ -1766,21 +1766,6 @@
         },
         {
           "type": "use",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "mut_wire",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "type",
           "named": true
         }
       ]
@@ -2455,6 +2440,7 @@
   {
     "type": "source_file",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -2769,7 +2755,7 @@
           "named": true
         },
         {
-          "type": "inverted_port",
+          "type": "inverted",
           "named": true
         },
         {
@@ -2778,10 +2764,6 @@
         },
         {
           "type": "method_call",
-          "named": true
-        },
-        {
-          "type": "mut_wire",
           "named": true
         },
         {
@@ -3282,6 +3264,10 @@
     "named": false
   },
   {
+    "type": "inv",
+    "named": false
+  },
+  {
     "type": "let",
     "named": false
   },
@@ -3295,10 +3281,6 @@
   },
   {
     "type": "mod",
-    "named": false
-  },
-  {
-    "type": "mut",
     "named": false
   },
   {
