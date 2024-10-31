@@ -176,7 +176,7 @@ module.exports = grammar({
             ')',
             $._pattern,
             optional(seq(':', $.type)),
-            optional($.reg_reset),
+            repeat(choice($.reg_reset, $.reg_initial)),
             '=',
             $._expression,
         ),
@@ -218,8 +218,15 @@ module.exports = grammar({
         reg_reset: $ => seq (
             'reset',
             '(',
-            $.identifier,
+            $._expression,
             ':',
+            $._expression,
+            ')',
+        ),
+
+        reg_initial: $ => seq (
+            'initial',
+            '(',
             $._expression,
             ')',
         ),
@@ -336,7 +343,7 @@ module.exports = grammar({
             $.int_literal,
             $.array_literal,
             $.tuple_literal,
-            $.identifier,
+            $._scoped_or_raw_ident,
             $.match_expression,
             $.function_call,
             $.entity_instance,
@@ -480,7 +487,7 @@ module.exports = grammar({
 
         _generic_list: $ => seq (
             '<',
-            sep1($.type, ',', true),
+            sep($.type, ',', true),
             '>'
         ),
 

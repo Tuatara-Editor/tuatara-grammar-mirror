@@ -59,4 +59,49 @@ fn x() {
         (identifier)
         (type (builtin_type))
         (int_literal))
-        (bool_literal))))
+      (bool_literal))))
+
+        
+===
+Reg regression
+===
+
+fn a() {
+  reg(clk) state reset(rst: LoweringState::Idle) = true;
+}
+
+---
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (reg_statement
+        (identifier)
+        (identifier)
+        (reg_reset
+          (identifier)
+          (scoped_identifier (identifier) (identifier)))
+        (bool_literal)))))
+
+        
+===
+Reg initial
+===
+
+fn a() {
+  reg(clk) state initial(LoweringState::Idle) = true;
+}
+
+---
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (reg_statement
+        (identifier)
+        (identifier)
+        (reg_initial
+          (scoped_identifier (identifier) (identifier)))
+        (bool_literal)))))

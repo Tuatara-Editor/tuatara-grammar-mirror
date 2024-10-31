@@ -72,6 +72,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -156,6 +160,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -258,6 +266,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -439,6 +451,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -551,6 +567,10 @@
         },
         {
           "type": "reg_statement",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -896,6 +916,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -1051,6 +1075,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -1185,6 +1213,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -1436,6 +1468,10 @@
             "named": true
           },
           {
+            "type": "scoped_identifier",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -1641,6 +1677,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -1705,6 +1745,10 @@
           },
           {
             "type": "pipeline_instance",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
             "named": true
           },
           {
@@ -2031,6 +2075,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -2150,6 +2198,97 @@
     }
   },
   {
+    "type": "reg_initial",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "entity_instance",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        },
+        {
+          "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "reg_reset",
     "named": true,
     "fields": {},
@@ -2215,6 +2354,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -2310,6 +2453,10 @@
         },
         {
           "type": "positional_unpack",
+          "named": true
+        },
+        {
+          "type": "reg_initial",
           "named": true
         },
         {
@@ -2443,6 +2590,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -2661,6 +2812,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -2833,6 +2988,10 @@
           "named": true
         },
         {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -2956,6 +3115,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -3136,6 +3299,10 @@
         },
         {
           "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
           "named": true
         },
         {
@@ -3354,6 +3521,10 @@
   },
   {
     "type": "impl",
+    "named": false
+  },
+  {
+    "type": "initial",
     "named": false
   },
   {
