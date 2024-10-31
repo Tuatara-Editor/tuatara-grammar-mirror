@@ -77,6 +77,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "trait"
+            },
+            {
+              "type": "SYMBOL",
               "name": "mod"
             }
           ]
@@ -84,6 +88,41 @@
       ]
     },
     "unit_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_unit_head"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_body_or_builtin"
+        }
+      ]
+    },
+    "unit_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_unit_head"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_body_or_builtin"
+            },
+            {
+              "type": "STRING",
+              "value": ";"
+            }
+          ]
+        }
+      ]
+    },
+    "_unit_head": {
       "type": "SEQ",
       "members": [
         {
@@ -155,10 +194,6 @@
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_body_or_builtin"
         }
       ]
     },
@@ -361,6 +396,46 @@
           "content": {
             "type": "SYMBOL",
             "name": "unit_definition"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "trait": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "trait"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_scoped_or_raw_ident"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "generic_parameters"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "unit_declaration"
           }
         },
         {

@@ -32,11 +32,22 @@ module.exports = grammar({
                 $.use,
                 $.impl,
                 $.comptime_config,
+                $.trait,
                 $.mod
             )
         ),
 
         unit_definition: $ => seq(
+            $._unit_head,
+            $._body_or_builtin
+        ),
+
+        unit_declaration: $ => seq(
+            $._unit_head,
+            choice($._body_or_builtin, ";")
+        ),
+
+        _unit_head: $ => seq(
             choice(
                 'fn',
                 'entity',
@@ -52,7 +63,6 @@ module.exports = grammar({
                 )
             ),
             optional($.where_clause),
-            $._body_or_builtin
         ),
 
         _fn_start: $ => 'fn',
@@ -94,6 +104,15 @@ module.exports = grammar({
             $._scoped_or_raw_ident,
             '{',
             repeat($.unit_definition),
+            '}'
+        ),
+
+        trait: $ => seq(
+            'trait',
+            $._scoped_or_raw_ident,
+            optional($.generic_parameters),
+            '{',
+            repeat($.unit_declaration),
             '}'
         ),
 
