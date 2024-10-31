@@ -539,3 +539,29 @@ fn a() {
     (parameter_list)
     (block
       (unary_expression (identifier)))))
+
+===
+Field access regression
+===
+
+fn a() {
+  (*self.headers.data).is_some()
+}
+
+---
+
+(source_file
+      (unit_definition
+        (identifier)
+        (parameter_list)
+        (block
+          (method_call
+            (paren_expression
+              (unary_expression
+                (field_access
+                  (field_access
+                    (self)
+                    (identifier))
+                  (identifier))))
+            (identifier)
+            (argument_list)))))

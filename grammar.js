@@ -330,11 +330,7 @@ module.exports = grammar({
         ),
 
         _base_expression: $ => choice(
-            $.block,
             $._simple_base_expression,
-            $.field_access,
-            $.index,
-            $.method_call
         ),
 
 
@@ -351,6 +347,10 @@ module.exports = grammar({
             $.stage_reference,
             $.if_expression,
             $.paren_expression,
+            $.field_access,
+            $.method_call,
+            $.index,
+            $.block,
             $.self
         ),
 
