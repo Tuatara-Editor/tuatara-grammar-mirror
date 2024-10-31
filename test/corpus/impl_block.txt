@@ -38,3 +38,45 @@ impl<#uint N, T> A {
         (identifier))
       (generic_param (identifier)))
     (identifier)))
+
+===
+Generic impl block regression
+===
+
+impl<InnerHeader> HeaderPayloadStream<InnerHeader> { }
+
+---
+(source_file
+  (impl
+    (generic_parameters
+      (generic_param (identifier)))
+      (identifier)
+      (generic_parameters (generic_param (identifier)))))
+
+===
+Impl block with for
+===
+
+impl Trait for HeaderPayloadStream { }
+
+---
+(source_file
+  (impl
+    (identifier)
+    for: (identifier)))
+
+===
+Generic impl block with for
+===
+
+impl<InnerHeader> Trait<T> for HeaderPayloadStream<InnerHeader> { }
+
+---
+(source_file
+  (impl
+    (generic_parameters
+      (generic_param (identifier)))
+      (identifier)
+      (generic_parameters (generic_param (identifier)))
+      for: (identifier)
+      for: (generic_parameters (generic_param (identifier)))))

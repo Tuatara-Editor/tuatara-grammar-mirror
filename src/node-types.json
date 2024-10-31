@@ -973,7 +973,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "generic_param",
@@ -1072,7 +1072,30 @@
   {
     "type": "impl",
     "named": true,
-    "fields": {},
+    "fields": {
+      "for": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "for",
+            "named": false
+          },
+          {
+            "type": "generic_parameters",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -3315,6 +3338,10 @@
   },
   {
     "type": "fn",
+    "named": false
+  },
+  {
+    "type": "for",
     "named": false
   },
   {

@@ -102,6 +102,8 @@ module.exports = grammar({
             'impl',
             optional($.generic_parameters),
             $._scoped_or_raw_ident,
+            optional($.generic_parameters),
+            field('for', optional(seq('for', $._scoped_or_raw_ident, optional($.generic_parameters)))),
             '{',
             repeat($.unit_definition),
             '}'
@@ -484,7 +486,7 @@ module.exports = grammar({
 
         generic_parameters: $ => seq (
             '<',
-            sep1($.generic_param, ',', true),
+            sep($.generic_param, ',', true),
             '>'
         ),
 
