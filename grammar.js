@@ -31,7 +31,6 @@ module.exports = grammar({
                 $.enum_definition,
                 $.use,
                 $.impl,
-                $.comptime_config,
                 $.trait,
                 $.mod
             )
@@ -136,8 +135,6 @@ module.exports = grammar({
           '}'
         ),
 
-        comptime_config: $ => seq('$config', $.identifier, '=', $.int_literal),
-
         _body_or_builtin: $ => choice(
             $.builtin_marker,
             $.block
@@ -158,7 +155,6 @@ module.exports = grammar({
             seq($.assert_statement, ';'),
             seq($.decl_statement, ';'),
             seq($.pipeline_stage_name),
-            seq($.comptime_if),
         ),
 
         let_binding: $ => seq (
@@ -192,26 +188,6 @@ module.exports = grammar({
 
         pipeline_reg_marker: $ => seq('reg', optional(seq('*', $.type))),
         pipeline_stage_name: $ => seq('\'', $.identifier),
-
-        _comptime_operator: $ => choice($.op_lt, $.op_gt, $.op_le, $.op_ge, $.op_equals),
-        comptime_if: $ => seq(
-            '$if',
-            $.identifier,
-            $._comptime_operator,
-            $.int_literal,
-            '{',
-            repeat(
-                $._statement,
-            ),
-            '}',
-            optional($.comptime_else)
-        ),
-        comptime_else: $ => seq(
-            '$else',
-            '{',
-            repeat($._statement),
-            '}'
-        ),
 
         assert_statement: $ => seq('assert', $._expression),
 
@@ -299,6 +275,23 @@ module.exports = grammar({
             choice($.if_expression, $.block)
         ),
 
+        gen_if_expression: $ => seq(
+            'gen',
+            'if',
+            $._expression,
+            $.block,
+            'else',
+            choice($.naked_gen_if_expression, $.gen_if_expression, $.block)
+        ),
+
+        naked_gen_if_expression: $ => seq(
+            'if',
+            $._expression,
+            $.block,
+            'else',
+            choice($.naked_gen_if_expression, $.gen_if_expression, $.block)
+        ),
+
         match_expression: $ => seq(
             'match',
             $._expression,
@@ -346,6 +339,7 @@ module.exports = grammar({
             $.pipeline_instance,
             $.stage_reference,
             $.if_expression,
+            $.gen_if_expression,
             $.paren_expression,
             $.field_access,
             $.method_call,

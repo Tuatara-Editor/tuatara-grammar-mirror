@@ -36,6 +36,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -128,6 +132,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -237,6 +245,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -340,6 +352,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -519,6 +535,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -900,6 +920,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -972,6 +996,105 @@
         },
         {
           "type": "turbofish",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "gen_if_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "entity_instance",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
+          "type": "naked_gen_if_expression",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        },
+        {
+          "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
           "named": true
         }
       ]
@@ -1056,6 +1179,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -1200,6 +1327,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1308,6 +1439,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -1452,6 +1587,10 @@
             "named": true
           },
           {
+            "type": "gen_if_expression",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -1536,6 +1675,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -1657,6 +1800,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1745,6 +1892,10 @@
           },
           {
             "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "gen_if_expression",
             "named": true
           },
           {
@@ -1869,6 +2020,105 @@
         },
         {
           "type": "use",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "naked_gen_if_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "entity_instance",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
+          "type": "naked_gen_if_expression",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        },
+        {
+          "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
           "named": true
         }
       ]
@@ -2075,6 +2325,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2266,6 +2520,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2357,6 +2615,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2445,6 +2707,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -2590,6 +2856,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -2812,6 +3082,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2984,6 +3258,10 @@
           "named": true
         },
         {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -3111,6 +3389,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -3299,6 +3581,10 @@
         },
         {
           "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
           "named": true
         },
         {
@@ -3541,6 +3827,10 @@
   },
   {
     "type": "for",
+    "named": false
+  },
+  {
+    "type": "gen",
     "named": false
   },
   {
