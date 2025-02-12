@@ -2,19 +2,17 @@
 udt generic type
 ================
 
-fn x() -> X<int<8>> __builtin__
+extern fn x() -> X<int<8>>;
 
 ---
 
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list)
     (type
       (identifier)
       (type
         (builtin_type)
-        (type (int_literal))))
-    (builtin_marker)))
-
-
+        (type
+          (int_literal))))))

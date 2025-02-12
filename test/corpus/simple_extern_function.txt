@@ -2,14 +2,13 @@
 Simple builtin function
 ================
 
-fn x() -> bool __builtin__
+extern fn x() -> bool;
 
 ---
 
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list)
-    (type (builtin_type))
-    (builtin_marker)))
-
+    (type
+      (builtin_type))))

@@ -2,12 +2,12 @@
 generic_with_multi_args
 ================
 
-fn x() -> X<1, 2> __builtin__
+extern fn x() -> X<1, 2>;
 
 ---
 
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list)
     (type
@@ -15,7 +15,4 @@ fn x() -> X<1, 2> __builtin__
       (type
         (int_literal))
       (type
-        (int_literal)))
-    (builtin_marker)))
-
-
+        (int_literal)))))

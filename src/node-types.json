@@ -518,10 +518,6 @@
           "named": true
         },
         {
-          "type": "comptime_if",
-          "named": true
-        },
-        {
           "type": "decl_statement",
           "named": true
         },
@@ -642,151 +638,9 @@
     }
   },
   {
-    "type": "builtin_marker",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "builtin_type",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "comptime_config",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "int_literal",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "comptime_else",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "assert_statement",
-          "named": true
-        },
-        {
-          "type": "comptime_if",
-          "named": true
-        },
-        {
-          "type": "decl_statement",
-          "named": true
-        },
-        {
-          "type": "let_binding",
-          "named": true
-        },
-        {
-          "type": "pipeline_reg_marker",
-          "named": true
-        },
-        {
-          "type": "pipeline_stage_name",
-          "named": true
-        },
-        {
-          "type": "reg_statement",
-          "named": true
-        },
-        {
-          "type": "set_statement",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "comptime_if",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "assert_statement",
-          "named": true
-        },
-        {
-          "type": "comptime_else",
-          "named": true
-        },
-        {
-          "type": "comptime_if",
-          "named": true
-        },
-        {
-          "type": "decl_statement",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "int_literal",
-          "named": true
-        },
-        {
-          "type": "let_binding",
-          "named": true
-        },
-        {
-          "type": "op_equals",
-          "named": true
-        },
-        {
-          "type": "op_ge",
-          "named": true
-        },
-        {
-          "type": "op_gt",
-          "named": true
-        },
-        {
-          "type": "op_le",
-          "named": true
-        },
-        {
-          "type": "op_lt",
-          "named": true
-        },
-        {
-          "type": "pipeline_reg_marker",
-          "named": true
-        },
-        {
-          "type": "pipeline_stage_name",
-          "named": true
-        },
-        {
-          "type": "reg_statement",
-          "named": true
-        },
-        {
-          "type": "set_statement",
-          "named": true
-        }
-      ]
-    }
   },
   {
     "type": "decl_statement",
@@ -882,6 +736,37 @@
         },
         {
           "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "extern_unit_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "generic_parameters",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "where_clause",
           "named": true
         }
       ]
@@ -1987,11 +1872,11 @@
           "named": true
         },
         {
-          "type": "comptime_config",
+          "type": "enum_definition",
           "named": true
         },
         {
-          "type": "enum_definition",
+          "type": "extern_unit_declaration",
           "named": true
         },
         {
@@ -2931,11 +2816,11 @@
           "named": true
         },
         {
-          "type": "comptime_config",
+          "type": "enum_definition",
           "named": true
         },
         {
-          "type": "enum_definition",
+          "type": "extern_unit_declaration",
           "named": true
         },
         {
@@ -3463,14 +3348,6 @@
       "required": true,
       "types": [
         {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "builtin_marker",
-          "named": true
-        },
-        {
           "type": "generic_parameters",
           "named": true
         },
@@ -3503,10 +3380,6 @@
       "types": [
         {
           "type": "block",
-          "named": true
-        },
-        {
-          "type": "builtin_marker",
           "named": true
         },
         {
@@ -3670,18 +3543,6 @@
     "named": false
   },
   {
-    "type": "$config",
-    "named": false
-  },
-  {
-    "type": "$else",
-    "named": false
-  },
-  {
-    "type": "$if",
-    "named": false
-  },
-  {
     "type": "&",
     "named": false
   },
@@ -3778,10 +3639,6 @@
     "named": false
   },
   {
-    "type": "__builtin__",
-    "named": false
-  },
-  {
     "type": "`",
     "named": false
   },
@@ -3815,6 +3672,10 @@
   },
   {
     "type": "enum",
+    "named": false
+  },
+  {
+    "type": "extern",
     "named": false
   },
   {
