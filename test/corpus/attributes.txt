@@ -1,0 +1,87 @@
+===
+attributes
+===
+
+#[no_mangle]
+#[no_mangle(all)]
+#[optimize(pass1, pass2)]
+#[wal_trace(clk = foo, rst = bar)]
+#[wal_trace(clk = foo, rst = 1,)]
+extern fn a(
+    #[no_mangle]
+    #[no_mangle(all)]
+    #[optimize(pass1, pass2)]
+    #[wal_trace(clk = foo, rst = bar)]
+    #[wal_trace(clk = foo, rst = 1,)]
+    arg: int<4>
+);
+
+---
+
+(source_file
+  (attribute
+    (identifier))
+  (attribute
+    (identifier)
+    (attribute_argument
+      (identifier)))
+  (attribute
+    (identifier)
+    (attribute_argument
+      (identifier))
+    (attribute_argument
+      (identifier)))
+  (attribute
+    (identifier)
+    (attribute_argument
+      (identifier)
+      (identifier))
+    (attribute_argument
+      (identifier)
+      (identifier)))
+  (attribute
+    (identifier)
+    (attribute_argument
+      (identifier)
+      (identifier))
+    (attribute_argument
+      (identifier)
+      (int_literal)))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (attribute
+          (identifier))
+        (attribute
+          (identifier)
+          (attribute_argument
+            (identifier)))
+        (attribute
+          (identifier)
+          (attribute_argument
+            (identifier))
+          (attribute_argument
+            (identifier)))
+        (attribute
+          (identifier)
+          (attribute_argument
+            (identifier)
+            (identifier))
+          (attribute_argument
+            (identifier)
+            (identifier)))
+        (attribute
+          (identifier)
+          (attribute_argument
+            (identifier)
+            (identifier))
+          (attribute_argument
+            (identifier)
+            (int_literal)))
+        (parameter
+          (identifier))
+        (type
+          (builtin_type)
+          (type
+            (int_literal)))))))

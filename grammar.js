@@ -21,7 +21,20 @@ module.exports = grammar({
     rules: {
         source_file: $ => repeat($._item),
 
-        attribute: $ => seq('#', '[', $.identifier, ']'),
+        attribute: $ => seq(
+            '#', '[', $.identifier,
+            optional(seq(
+                '(',
+                sep($.attribute_argument, ',', true),
+                ')'
+            )),
+            ']'
+        ),
+
+        attribute_argument: $ => choice(
+            $.identifier,
+            seq($.identifier, '=', $._expression)
+        ),
 
         _item: $ => seq(
             optional(repeat($.attribute)),
