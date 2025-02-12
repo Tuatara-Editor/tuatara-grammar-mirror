@@ -1,0 +1,13 @@
+===
+old builtin syntax
+===
+
+fn foo() __builtin__
+
+---
+
+(source_file
+  (ERROR
+    (identifier)
+    (parameter_list)
+    (UNEXPECTED '_')))

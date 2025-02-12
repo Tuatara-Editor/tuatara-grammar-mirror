@@ -2,60 +2,58 @@
 parameter list
 ================
 
-fn x(a: bool, b: int) __builtin__
+extern fn x(a: bool, b: int);
 
 ---
 
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list
       (typed_parameter
         (parameter
           (identifier))
-        (type (builtin_type)))
+        (type
+          (builtin_type)))
       (typed_parameter
-        (parameter (identifier))
-        (type (builtin_type))))
-    (builtin_marker)))
-
+        (parameter
+          (identifier))
+        (type
+          (builtin_type))))))
 
 ================
-parameter list with trailing comma 
+parameter list with trailing comma
 ================
-fn x(b: int,) __builtin__
+extern fn x(b: int,);
 
 ---
 
-
-
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list
       (typed_parameter
         (parameter
-            (identifier))
-        (type (builtin_type))))
-    (builtin_marker)))
+          (identifier))
+        (type
+          (builtin_type))))))
 
 ================
 parameter list with attributes
 ================
 
-fn x(#[no_mangle] b: int) __builtin__
+extern fn x(#[no_mangle] b: int);
 
 ---
 
-
-
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
     (parameter_list
       (typed_parameter
-        (attribute (identifier))
+        (attribute
+          (identifier))
         (parameter
           (identifier))
-        (type (builtin_type))))
-    (builtin_marker)))
+        (type
+          (builtin_type))))))

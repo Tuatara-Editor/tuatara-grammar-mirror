@@ -33,11 +33,5 @@
     "bindings/node/*",
     "queries/*",
     "src/**"
-  ],
-  "tree-sitter": [
-    {
-      "scope": "source.spade",
-      "injection-regex": "^spade$"
-    }
   ]
 }

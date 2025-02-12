@@ -57,6 +57,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "extern_unit_declaration"
+            },
+            {
+              "type": "SYMBOL",
               "name": "struct_definition"
             },
             {
@@ -70,10 +74,6 @@
             {
               "type": "SYMBOL",
               "name": "impl"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "comptime_config"
             },
             {
               "type": "SYMBOL",
@@ -96,7 +96,24 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_body_or_builtin"
+          "name": "_body"
+        }
+      ]
+    },
+    "extern_unit_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "extern"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_unit_head"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
         }
       ]
     },
@@ -108,17 +125,8 @@
           "name": "_unit_head"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_body_or_builtin"
-            },
-            {
-              "type": "STRING",
-              "value": ";"
-            }
-          ]
+          "type": "STRING",
+          "value": ";"
         }
       ]
     },
@@ -617,34 +625,9 @@
         }
       ]
     },
-    "comptime_config": {
+    "_body": {
       "type": "SEQ",
       "members": [
-        {
-          "type": "STRING",
-          "value": "$config"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "STRING",
-          "value": "="
-        },
-        {
-          "type": "SYMBOL",
-          "name": "int_literal"
-        }
-      ]
-    },
-    "_body_or_builtin": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "builtin_marker"
-        },
         {
           "type": "SYMBOL",
           "name": "block"
@@ -770,15 +753,6 @@
             {
               "type": "SYMBOL",
               "name": "pipeline_stage_name"
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "comptime_if"
             }
           ]
         }
@@ -1003,103 +977,6 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
-        }
-      ]
-    },
-    "_comptime_operator": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "op_lt"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "op_gt"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "op_le"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "op_ge"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "op_equals"
-        }
-      ]
-    },
-    "comptime_if": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "$if"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_comptime_operator"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "int_literal"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_statement"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "comptime_else"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "comptime_else": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "$else"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_statement"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "}"
         }
       ]
     },
@@ -2526,15 +2403,6 @@
         {
           "type": "STRING",
           "value": "false"
-        }
-      ]
-    },
-    "builtin_marker": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "__builtin__"
         }
       ]
     },

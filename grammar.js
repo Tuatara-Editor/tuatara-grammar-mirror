@@ -2,15 +2,15 @@
 // https://github.com/Quaqqer/tree-sitter-sylt/blob/52959acb374576f7e738257e1cf849878fd22e33/grammar.js
 
 function sep1(rule, separator, trailing) {
-  return seq(
-    rule,
-    repeat(seq(separator, rule)),
-    ...(trailing ? [optional(separator)] : [])
-  );
+    return seq(
+        rule,
+        repeat(seq(separator, rule)),
+        ...(trailing ? [optional(separator)] : [])
+    );
 }
 
 function sep(rule, separator, trailing) {
-  return optional(sep1(rule, separator, trailing));
+    return optional(sep1(rule, separator, trailing));
 }
 
 module.exports = grammar({
@@ -27,6 +27,7 @@ module.exports = grammar({
             optional(repeat($.attribute)),
             choice(
                 $.unit_definition,
+                $.extern_unit_declaration,
                 $.struct_definition,
                 $.enum_definition,
                 $.use,
@@ -38,12 +39,18 @@ module.exports = grammar({
 
         unit_definition: $ => seq(
             $._unit_head,
-            $._body_or_builtin
+            $._body
+        ),
+
+        extern_unit_declaration: $ => seq(
+            'extern',
+            $._unit_head,
+            ';'
         ),
 
         unit_declaration: $ => seq(
             $._unit_head,
-            choice($._body_or_builtin, ";")
+            ';'
         ),
 
         _unit_head: $ => seq(
@@ -74,11 +81,11 @@ module.exports = grammar({
         ),
 
         where_clause: $ => seq(
-          'where',
-          sep(
-            seq($.identifier, ':', $._expression),
-            ','
-          )
+            'where',
+            sep(
+                seq($.identifier, ':', $._expression),
+                ','
+            )
         ),
 
         struct_definition: $ => seq(
@@ -128,26 +135,25 @@ module.exports = grammar({
         ),
 
         mod: $ => seq(
-          'mod',
-          $.identifier,
-          '{',
-          repeat($._item),
-          '}'
+            'mod',
+            $.identifier,
+            '{',
+            repeat($._item),
+            '}'
         ),
 
-        _body_or_builtin: $ => choice(
-            $.builtin_marker,
+        _body: $ => seq(
             $.block
         ),
 
-        block: $ => seq (
+        block: $ => seq(
             '{',
             repeat($._statement),
             optional($._expression),
             '}'
         ),
 
-        _statement: $ => choice (
+        _statement: $ => choice(
             seq($.let_binding, ';'),
             seq($.set_statement, ';'),
             seq($.reg_statement, ';'),
@@ -157,7 +163,7 @@ module.exports = grammar({
             seq($.pipeline_stage_name),
         ),
 
-        let_binding: $ => seq (
+        let_binding: $ => seq(
             'let',
             $._pattern,
             optional(seq(':', $.type)),
@@ -165,7 +171,7 @@ module.exports = grammar({
             $._expression,
         ),
 
-        reg_statement: $ => seq (
+        reg_statement: $ => seq(
             'reg',
             '(',
             $.identifier,
@@ -177,7 +183,7 @@ module.exports = grammar({
             $._expression,
         ),
 
-        set_statement: $ => seq (
+        set_statement: $ => seq(
             'set',
             $._expression,
             '=',
@@ -191,7 +197,7 @@ module.exports = grammar({
 
         assert_statement: $ => seq('assert', $._expression),
 
-        reg_reset: $ => seq (
+        reg_reset: $ => seq(
             'reset',
             '(',
             $._expression,
@@ -200,14 +206,14 @@ module.exports = grammar({
             ')',
         ),
 
-        reg_initial: $ => seq (
+        reg_initial: $ => seq(
             'initial',
             '(',
             $._expression,
             ')',
         ),
 
-        _expression: $ => choice (
+        _expression: $ => choice(
             $._base_expression,
             $.binary_expression,
             $.unary_expression,
@@ -242,7 +248,7 @@ module.exports = grammar({
 
         op_custom_infix: $ => seq('`', $.identifier, '`'),
 
-        binary_expression: $ => choice (
+        binary_expression: $ => choice(
             prec.left(-1, seq($._expression, $._op_mul_like, $._expression)),
             prec.left(-2, seq($._expression, $._op_add_like, $._expression)),
             prec.left(-3, seq($._expression, $._op_shifty, $._expression)),
@@ -258,7 +264,7 @@ module.exports = grammar({
 
         unary_expression: $ => prec(
             0,
-            choice (
+            choice(
                 seq($.op_sub, $._expression),
                 seq('!', $._expression),
                 seq('*', $._expression),
@@ -301,8 +307,8 @@ module.exports = grammar({
         match_block: $ => seq(
             '{',
             optional(seq(
-              repeat($.match_arm),
-              alias($.last_match_arm, $.match_arm)
+                repeat($.match_arm),
+                alias($.last_match_arm, $.match_arm)
             )),
             '}'
         ),
@@ -358,10 +364,10 @@ module.exports = grammar({
             $.argument_list
         ),
         index: $ => seq(
-          $._simple_base_expression,
-          "[",
-          $._expression,
-          "]"
+            $._simple_base_expression,
+            "[",
+            $._expression,
+            "]"
         ),
 
         array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
@@ -370,16 +376,16 @@ module.exports = grammar({
         paren_expression: $ => seq('(', $._expression, ')'),
 
         function_call: $ => seq($._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
-        entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish),  $.argument_list),
-        pipeline_instance: $ => seq('inst', '(', $.type,')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
+        entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
+        pipeline_instance: $ => seq('inst', '(', $.type, ')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
 
         turbofish: $ => choice(
             seq('::<', sep($.type, ',', true), '>'),
             seq('::$<', sep($.named_turbofish_arg, ',', true), '>')
         ),
 
-        named_turbofish_arg: $ =>  choice($.identifier, seq($.identifier, ':', $.type)),
-            
+        named_turbofish_arg: $ => choice($.identifier, seq($.identifier, ':', $.type)),
+
         stage_reference: $ => seq(
             'stage',
             '(',
@@ -393,8 +399,6 @@ module.exports = grammar({
             'false'
         ),
 
-        builtin_marker: $ => choice('__builtin__'),
-
         argument_list: $ => choice(
             $._positional_argument_list,
             $._named_argument_list
@@ -406,7 +410,7 @@ module.exports = grammar({
             ')'
         ),
 
-        _named_argument: $ => choice (
+        _named_argument: $ => choice(
             $.parameter,
             seq($.parameter, ':', $._expression)
         ),
@@ -449,7 +453,7 @@ module.exports = grammar({
             $.positional_unpack
         ),
 
-        tuple_pattern: $ => seq('(', sep($._pattern, ',', true) ,')'),
+        tuple_pattern: $ => seq('(', sep($._pattern, ',', true), ')'),
         named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),
         positional_unpack: $ => seq($._scoped_or_raw_ident, $._positional_pattern_list),
 
@@ -479,13 +483,13 @@ module.exports = grammar({
         wire: $ => seq('&', $.type),
         inverted: $ => seq('inv', $.type),
 
-        _generic_list: $ => seq (
+        _generic_list: $ => seq(
             '<',
             sep($.type, ',', true),
             '>'
         ),
 
-        generic_parameters: $ => seq (
+        generic_parameters: $ => seq(
             '<',
             sep($.generic_param, ',', true),
             '>'
@@ -496,13 +500,13 @@ module.exports = grammar({
             $.identifier
         ),
 
-        _base_type: $ => choice (
+        _base_type: $ => choice(
             $.builtin_type,
             $.identifier,
             $.int_literal
         ),
 
-        builtin_type: $ => choice (
+        builtin_type: $ => choice(
             'int',
             'bool',
             'clock'
@@ -512,11 +516,11 @@ module.exports = grammar({
         identifier: $ => /[\p{XID_Start}_]\p{XID_Continue}*/u,
 
         scoped_identifier: $ => seq(
-          field('path', optional(choice(
-            $._path,
-          ))),
-          '::',
-          field('name', $.identifier)
+            field('path', optional(choice(
+                $._path,
+            ))),
+            '::',
+            field('name', $.identifier)
         ),
 
         _path: $ => choice($.scoped_identifier, $.identifier),
@@ -529,23 +533,23 @@ module.exports = grammar({
         ),
 
         doc_comment: $ => token(seq(
-          '///', /.*/
+            '///', /.*/
         )),
 
         comment: $ => choice(
-          $.line_comment,
-          $.block_comment,
+            $.line_comment,
+            $.block_comment,
         ),
 
         line_comment: $ => token(seq(
-          '//', /.*/
+            '//', /.*/
         )),
 
         // https://github.com/tree-sitter/tree-sitter/discussions/2094#discussioncomment-5082953
         block_comment: $ => seq(
-          "/*",
-          repeat(choice(/.|\n|\r/)),
-          "*/"
+            "/*",
+            repeat(choice(/.|\n|\r/)),
+            "*/"
         ),
     }
 })

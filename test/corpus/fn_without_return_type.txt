@@ -2,12 +2,11 @@
 fn without return type
 ================
 
-fn x() __builtin__
+extern fn x();
 
 ---
 
 (source_file
-  (unit_definition
+  (extern_unit_declaration
     (identifier)
-    (parameter_list)
-    (builtin_marker)))
+    (parameter_list)))
