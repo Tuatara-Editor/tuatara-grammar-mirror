@@ -9,20 +9,30 @@ impl X {
 ---
 
 (source_file
-  (impl
-    (identifier)
-    (unit_definition
+  (item
+    (impl
       (identifier)
-      (parameter_list (self))
-      (type
-        (builtin_type))
-      (block (bool_literal)))
-    (unit_definition
-      (identifier)
-      (parameter_list)
-      (type
-        (builtin_type))
-      (block (bool_literal)))))
+      (unit_definition
+        (unit_head
+          (identifier)
+          (parameter_list
+            (self))
+          (type
+            (base_type
+              (builtin_type))))
+        (block
+          (expression
+            (bool_literal))))
+      (unit_definition
+        (unit_head
+          (identifier)
+          (parameter_list)
+          (type
+            (base_type
+              (builtin_type))))
+        (block
+          (expression
+            (bool_literal)))))))
 
 ===
 Generic impl block
@@ -30,14 +40,17 @@ Generic impl block
 impl<#uint N, T> A {
 }
 ---
+
 (source_file
-  (impl
-    (generic_parameters
-      (generic_param
-        meta: (identifier)
-        (identifier))
-      (generic_param (identifier)))
-    (identifier)))
+  (item
+    (impl
+      (generic_parameters
+        (generic_param
+          meta: (identifier)
+          (identifier))
+        (generic_param
+          (identifier)))
+      (identifier))))
 
 ===
 Generic impl block regression
@@ -46,12 +59,17 @@ Generic impl block regression
 impl<InnerHeader> HeaderPayloadStream<InnerHeader> { }
 
 ---
+
 (source_file
-  (impl
-    (generic_parameters
-      (generic_param (identifier)))
+  (item
+    (impl
+      (generic_parameters
+        (generic_param
+          (identifier)))
       (identifier)
-      (generic_parameters (generic_param (identifier)))))
+      (generic_parameters
+        (generic_param
+          (identifier))))))
 
 ===
 Impl block with for
@@ -60,10 +78,12 @@ Impl block with for
 impl Trait for HeaderPayloadStream { }
 
 ---
+
 (source_file
-  (impl
-    (identifier)
-    for: (identifier)))
+  (item
+    (impl
+      (identifier)
+      for: (identifier))))
 
 ===
 Generic impl block with for
@@ -72,11 +92,18 @@ Generic impl block with for
 impl<InnerHeader> Trait<T> for HeaderPayloadStream<InnerHeader> { }
 
 ---
+
 (source_file
-  (impl
-    (generic_parameters
-      (generic_param (identifier)))
+  (item
+    (impl
+      (generic_parameters
+        (generic_param
+          (identifier)))
       (identifier)
-      (generic_parameters (generic_param (identifier)))
+      (generic_parameters
+        (generic_param
+          (identifier)))
       for: (identifier)
-      for: (generic_parameters (generic_param (identifier)))))
+      for: (generic_parameters
+        (generic_param
+          (identifier))))))

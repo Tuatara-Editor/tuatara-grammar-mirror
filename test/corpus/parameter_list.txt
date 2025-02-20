@@ -7,19 +7,23 @@ extern fn x(a: bool, b: int);
 ---
 
 (source_file
-  (extern_unit_declaration
-    (identifier)
-    (parameter_list
-      (typed_parameter
-        (parameter
-          (identifier))
-        (type
-          (builtin_type)))
-      (typed_parameter
-        (parameter
-          (identifier))
-        (type
-          (builtin_type))))))
+  (item
+    (extern_unit_declaration
+      (unit_head
+        (identifier)
+        (parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (base_type
+                (builtin_type))))
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (base_type
+                (builtin_type)))))))))
 
 ================
 parameter list with trailing comma
@@ -29,14 +33,17 @@ extern fn x(b: int,);
 ---
 
 (source_file
-  (extern_unit_declaration
-    (identifier)
-    (parameter_list
-      (typed_parameter
-        (parameter
-          (identifier))
-        (type
-          (builtin_type))))))
+  (item
+    (extern_unit_declaration
+      (unit_head
+        (identifier)
+        (parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (base_type
+                (builtin_type)))))))))
 
 ================
 parameter list with attributes
@@ -47,13 +54,16 @@ extern fn x(#[no_mangle] b: int);
 ---
 
 (source_file
-  (extern_unit_declaration
-    (identifier)
-    (parameter_list
-      (typed_parameter
-        (attribute
-          (identifier))
-        (parameter
-          (identifier))
-        (type
-          (builtin_type))))))
+  (item
+    (extern_unit_declaration
+      (unit_head
+        (identifier)
+        (parameter_list
+          (typed_parameter
+            (attribute
+              (identifier))
+            (parameter
+              (identifier))
+            (type
+              (base_type
+                (builtin_type)))))))))

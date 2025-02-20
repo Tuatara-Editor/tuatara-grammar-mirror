@@ -12,25 +12,30 @@ struct X{a: bool}
 ---
 
 (source_file
-  (struct_definition
-    (identifier)
-    (braced_parameter_list))
-
-  (struct_definition
-    (identifier)
-    (generic_parameters
-      (generic_param
-        (identifier))
-      (generic_param
-        meta: (identifier)
-        (identifier)))
-    (braced_parameter_list))
-
-  (struct_definition
-    (identifier)
-    (braced_parameter_list
-      (typed_parameter
-        (parameter (identifier)) (type (builtin_type))))))
+  (item
+    (struct_definition
+      (identifier)
+      (braced_parameter_list)))
+  (item
+    (struct_definition
+      (identifier)
+      (generic_parameters
+        (generic_param
+          (identifier))
+        (generic_param
+          meta: (identifier)
+          (identifier)))
+      (braced_parameter_list)))
+  (item
+    (struct_definition
+      (identifier)
+      (braced_parameter_list
+        (typed_parameter
+          (parameter
+            (identifier))
+          (type
+            (base_type
+              (builtin_type))))))))
 
 ================
 struct port definition
@@ -41,6 +46,7 @@ struct port X{}
 ---
 
 (source_file
-  (struct_definition
-    (identifier)
-    (braced_parameter_list)))
+  (item
+    (struct_definition
+      (identifier)
+      (braced_parameter_list))))

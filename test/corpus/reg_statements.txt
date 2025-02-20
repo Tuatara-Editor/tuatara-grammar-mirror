@@ -15,29 +15,41 @@ fn x() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (reg_statement
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (identifier)
-        (int_literal))
-        (bool_literal)))
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (reg_statement
-        (identifier)
-        (identifier)
-        (reg_reset
+        (parameter_list))
+      (block
+        (statement
+          (reg_statement
             (identifier)
-            (bool_literal))
-        (int_literal))
-        (bool_literal)))
-)
-
+            (pattern
+              (identifier))
+            (expression
+              (int_literal))))
+        (expression
+          (bool_literal)))))
+  (item
+    (unit_definition
+      (unit_head
+        (identifier)
+        (parameter_list))
+      (block
+        (statement
+          (reg_statement
+            (identifier)
+            (pattern
+              (identifier))
+            (reg_reset
+              (expression
+                (identifier))
+              (expression
+                (bool_literal)))
+            (expression
+              (int_literal))))
+        (expression
+          (bool_literal))))))
 
 ================
 With type signature
@@ -50,18 +62,25 @@ fn x() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (reg_statement
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (identifier)
-        (type (builtin_type))
-        (int_literal))
-      (bool_literal))))
+        (parameter_list))
+      (block
+        (statement
+          (reg_statement
+            (identifier)
+            (pattern
+              (identifier))
+            (type
+              (base_type
+                (builtin_type)))
+            (expression
+              (int_literal))))
+        (expression
+          (bool_literal))))))
 
-        
 ===
 Reg regression
 ===
@@ -71,20 +90,30 @@ fn a() {
 }
 
 ---
-(source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (reg_statement
-        (identifier)
-        (identifier)
-        (reg_reset
-          (identifier)
-          (scoped_identifier (identifier) (identifier)))
-        (bool_literal)))))
 
-        
+(source_file
+  (item
+    (unit_definition
+      (unit_head
+        (identifier)
+        (parameter_list))
+      (block
+        (statement
+          (reg_statement
+            (identifier)
+            (pattern
+              (identifier))
+            (reg_reset
+              (expression
+                (identifier))
+              (expression
+                (scoped_identifier
+                  (path
+                    (identifier))
+                  (identifier))))
+            (expression
+              (bool_literal))))))))
+
 ===
 Reg initial
 ===
@@ -94,14 +123,24 @@ fn a() {
 }
 
 ---
+
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (reg_statement
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (identifier)
-        (reg_initial
-          (scoped_identifier (identifier) (identifier)))
-        (bool_literal)))))
+        (parameter_list))
+      (block
+        (statement
+          (reg_statement
+            (identifier)
+            (pattern
+              (identifier))
+            (reg_initial
+              (expression
+                (scoped_identifier
+                  (path
+                    (identifier))
+                  (identifier))))
+            (expression
+              (bool_literal))))))))

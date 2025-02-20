@@ -11,14 +11,17 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (match_expression
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_block)))))
-
+        (parameter_list))
+      (block
+        (expression
+          (match_expression
+            (expression
+              (identifier))
+            (match_block)))))))
 
 ======
 match block
@@ -34,20 +37,27 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (match_expression
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_block
-          (match_arm
-            (identifier)
-            (identifier))
-          (match_arm
-            (int_literal)
-            (identifier)))))))
-
+        (parameter_list))
+      (block
+        (expression
+          (match_expression
+            (expression
+              (identifier))
+            (match_block
+              (match_arm
+                (pattern
+                  (identifier))
+                (expression
+                  (identifier)))
+              (match_arm
+                (pattern
+                  (int_literal))
+                (expression
+                  (identifier))))))))))
 
 ======
 match with block
@@ -63,16 +73,26 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (match_expression
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_block
-          (match_arm
-            (identifier)
-            (block (identifier)))
-          (match_arm
-            (int_literal)
-            (identifier)))))))
+        (parameter_list))
+      (block
+        (expression
+          (match_expression
+            (expression
+              (identifier))
+            (match_block
+              (match_arm
+                (pattern
+                  (identifier))
+                (expression
+                  (block
+                    (expression
+                      (identifier)))))
+              (match_arm
+                (pattern
+                  (int_literal))
+                (expression
+                  (identifier))))))))))
