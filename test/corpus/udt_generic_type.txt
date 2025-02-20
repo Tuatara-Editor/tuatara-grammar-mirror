@@ -7,12 +7,19 @@ extern fn x() -> X<int<8>>;
 ---
 
 (source_file
-  (extern_unit_declaration
-    (identifier)
-    (parameter_list)
-    (type
-      (identifier)
-      (type
-        (builtin_type)
+  (item
+    (extern_unit_declaration
+      (unit_head
+        (identifier)
+        (parameter_list)
         (type
-          (int_literal))))))
+          (base_type
+            (identifier))
+          (generic_list
+            (type
+              (base_type
+                (builtin_type))
+              (generic_list
+                (type
+                  (base_type
+                    (int_literal)))))))))))

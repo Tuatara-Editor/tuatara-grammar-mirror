@@ -7,6 +7,8 @@ extern fn x();
 ---
 
 (source_file
-  (extern_unit_declaration
-    (identifier)
-    (parameter_list)))
+  (item
+    (extern_unit_declaration
+      (unit_head
+        (identifier)
+        (parameter_list)))))

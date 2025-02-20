@@ -13,29 +13,46 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (match_expression
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_block
-          (match_arm
-            (int_literal)
-            (array_literal))
-          (match_arm
-            (int_literal)
-            (array_literal
-              (function_call
-                (identifier)
-                (argument_list (identifier)))))
-          (match_arm
-            (identifier)
-            (array_literal
-              (function_call
-                (identifier)
-                (argument_list (identifier))))))))))
-
+        (parameter_list))
+      (block
+        (expression
+          (match_expression
+            (expression
+              (identifier))
+            (match_block
+              (match_arm
+                (pattern
+                  (int_literal))
+                (expression
+                  (array_literal)))
+              (match_arm
+                (pattern
+                  (int_literal))
+                (expression
+                  (array_literal
+                    (expression
+                      (function_call
+                        (identifier)
+                        (argument_list
+                          (positional_argument_list
+                            (expression
+                              (identifier)))))))))
+              (match_arm
+                (pattern
+                  (identifier))
+                (expression
+                  (array_literal
+                    (expression
+                      (function_call
+                        (identifier)
+                        (argument_list
+                          (positional_argument_list
+                            (expression
+                              (identifier))))))))))))))))
 
 ===
 complex match block in let binding
@@ -54,35 +71,58 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (let_binding
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_expression
-          (identifier)
-          (match_block
-            (match_arm
-              (int_literal)
-              (array_literal))
-            (match_arm
-              (int_literal)
-              (array_literal
-                (function_call
-                  (identifier)
-                  (argument_list (identifier)))))
-            (match_arm
-              (identifier)
-              (array_literal
-                (function_call
-                  (identifier)
-                  (argument_list (identifier))))))))
-      (let_binding
-        (identifier)
-        (int_literal))
-      (identifier))))
-
+        (parameter_list))
+      (block
+        (statement
+          (let_binding
+            (pattern
+              (identifier))
+            (expression
+              (match_expression
+                (expression
+                  (identifier))
+                (match_block
+                  (match_arm
+                    (pattern
+                      (int_literal))
+                    (expression
+                      (array_literal)))
+                  (match_arm
+                    (pattern
+                      (int_literal))
+                    (expression
+                      (array_literal
+                        (expression
+                          (function_call
+                            (identifier)
+                            (argument_list
+                              (positional_argument_list
+                                (expression
+                                  (identifier)))))))))
+                  (match_arm
+                    (pattern
+                      (identifier))
+                    (expression
+                      (array_literal
+                        (expression
+                          (function_call
+                            (identifier)
+                            (argument_list
+                              (positional_argument_list
+                                (expression
+                                  (identifier))))))))))))))
+        (statement
+          (let_binding
+            (pattern
+              (identifier))
+            (expression
+              (int_literal))))
+        (expression
+          (identifier))))))
 
 ===
 Sequential let bindings with match statements
@@ -103,33 +143,58 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (let_binding
+  (item
+    (unit_definition
+      (unit_head
         (identifier)
-        (match_expression
-          (identifier)
-          (match_block
-            (match_arm
-              (int_literal)
-              (array_literal))
-            (match_arm
-              (int_literal)
-              (array_literal
-                (function_call
-                  (identifier)
-                  (argument_list (identifier)))))
-            (match_arm
-              (identifier)
-              (array_literal
-                (function_call
-                  (identifier)
-                  (argument_list (identifier))))))))
-      (let_binding
-        (identifier)
-        (match_expression
-          (identifier)
-          (match_block)))
-      (identifier))))
+        (parameter_list))
+      (block
+        (statement
+          (let_binding
+            (pattern
+              (identifier))
+            (expression
+              (match_expression
+                (expression
+                  (identifier))
+                (match_block
+                  (match_arm
+                    (pattern
+                      (int_literal))
+                    (expression
+                      (array_literal)))
+                  (match_arm
+                    (pattern
+                      (int_literal))
+                    (expression
+                      (array_literal
+                        (expression
+                          (function_call
+                            (identifier)
+                            (argument_list
+                              (positional_argument_list
+                                (expression
+                                  (identifier)))))))))
+                  (match_arm
+                    (pattern
+                      (identifier))
+                    (expression
+                      (array_literal
+                        (expression
+                          (function_call
+                            (identifier)
+                            (argument_list
+                              (positional_argument_list
+                                (expression
+                                  (identifier))))))))))))))
+        (statement
+          (let_binding
+            (pattern
+              (identifier))
+            (expression
+              (match_expression
+                (expression
+                  (identifier))
+                (match_block)))))
+        (expression
+          (identifier))))))

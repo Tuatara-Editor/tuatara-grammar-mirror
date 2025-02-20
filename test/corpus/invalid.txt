@@ -8,6 +8,7 @@ fn foo() __builtin__
 
 (source_file
   (ERROR
-    (identifier)
-    (parameter_list)
+    (unit_head
+      (identifier)
+      (parameter_list))
     (UNEXPECTED '_')))

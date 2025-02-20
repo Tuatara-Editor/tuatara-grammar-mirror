@@ -10,8 +10,17 @@ trait T<X> {
 ---
 
 (source_file
-	(trait
-		(identifier)
-		(generic_parameters (generic_param (identifier)))
-		(unit_declaration (identifier) (parameter_list))
-		(unit_declaration (identifier) (parameter_list))))
+  (item
+    (trait
+      (identifier)
+      (generic_parameters
+        (generic_param
+          (identifier)))
+      (unit_declaration
+        (unit_head
+          (identifier)
+          (parameter_list)))
+      (unit_declaration
+        (unit_head
+          (identifier)
+          (parameter_list))))))

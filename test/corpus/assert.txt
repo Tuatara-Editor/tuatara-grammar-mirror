@@ -10,10 +10,15 @@ fn a() {
 ---
 
 (source_file
-  (unit_definition
-    (identifier)
-    (parameter_list)
-    (block
-      (assert_statement (identifier))
-      (identifier))))
-
+  (item
+    (unit_definition
+      (unit_head
+        (identifier)
+        (parameter_list))
+      (block
+        (statement
+          (assert_statement
+            (expression
+              (identifier))))
+        (expression
+          (identifier))))))
