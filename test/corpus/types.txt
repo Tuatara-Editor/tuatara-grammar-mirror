@@ -10,39 +10,32 @@ extern fn x(
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (parameter_list
-          (typed_parameter
-            (parameter
-              (identifier))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (tuple_type
             (type
-              (tuple_type
-                (type
-                  (base_type
-                    (builtin_type)))
-                (type
-                  (base_type
-                    (builtin_type))))))
-          (typed_parameter
-            (parameter
-              (identifier))
+              (builtin_type))
             (type
-              (array_type
-                (type
-                  (base_type
-                    (builtin_type)))
-                (type
-                  (base_type
-                    (int_literal))))))
-          (typed_parameter
-            (parameter
-              (identifier))
+              (builtin_type)))))
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (array_type
             (type
-              (base_type
-                (builtin_type)))))))))
+              (builtin_type))
+            (type
+              (int_literal)))))
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (builtin_type))))))
 
 ===
 Inverted wire
@@ -55,21 +48,18 @@ extern fn x(
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (parameter_list
-          (typed_parameter
-            (parameter
-              (identifier))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (inverted
             (type
-              (inverted
+              (wire
                 (type
-                  (wire
-                    (type
-                      (base_type
-                        (builtin_type)))))))))))))
+                  (builtin_type))))))))))
 
 ===
 wire
@@ -82,19 +72,16 @@ extern fn x(
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (parameter_list
-          (typed_parameter
-            (parameter
-              (identifier))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (wire
             (type
-              (wire
-                (type
-                  (base_type
-                    (builtin_type)))))))))))
+              (builtin_type))))))))
 
 ===
 inverted type
@@ -107,19 +94,16 @@ extern fn x(
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (parameter_list
-          (typed_parameter
-            (parameter
-              (identifier))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (inverted
             (type
-              (inverted
-                (type
-                  (base_type
-                    (identifier)))))))))))
+              (identifier))))))))
 
 ===
 Generic type argument
@@ -130,14 +114,12 @@ extern fn x<T>();
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (generic_parameters
-          (generic_param
-            (identifier)))
-        (parameter_list)))))
+  (extern_unit_declaration
+    (identifier)
+    (generic_parameters
+      (generic_param
+        (identifier)))
+    (parameter_list)))
 
 ===
 Generic integer type argument
@@ -148,12 +130,10 @@ extern fn x<#uint T>();
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (generic_parameters
-          (generic_param
-            meta: (identifier)
-            (identifier)))
-        (parameter_list)))))
+  (extern_unit_declaration
+    (identifier)
+    (generic_parameters
+      (generic_param
+        meta: (identifier)
+        (identifier)))
+    (parameter_list)))

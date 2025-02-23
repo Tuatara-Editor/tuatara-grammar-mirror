@@ -9,17 +9,13 @@ entity x() -> bool {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list)
-        (type
-          (base_type
-            (builtin_type))))
-      (block
-        (expression
-          (bool_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (bool_literal)))
+)
 
 ================
 entity with attributes
@@ -34,21 +30,15 @@ entity x() -> bool {
 ---
 
 (source_file
-  (item
-    (attribute
-      (identifier))
-    (attribute
-      (identifier))
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list)
-        (type
-          (base_type
-            (builtin_type))))
-      (block
-        (expression
-          (bool_literal))))))
+  (attribute (identifier))
+  (attribute (identifier))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (bool_literal))))
+
 
 ================
 entity without return
@@ -60,12 +50,12 @@ entity x() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block))
+)
+
 
 ================
 entity with where clause
@@ -78,16 +68,11 @@ where N: 1,
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list)
-        (where_clause
-          (identifier)
-          (expression
-            (int_literal))
-          (identifier)
-          (expression
-            (identifier))))
-      (block))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (where_clause
+        (identifier) (int_literal)
+        (identifier) (identifier))
+    (block))
+)

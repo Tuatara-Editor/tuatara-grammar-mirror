@@ -10,17 +10,13 @@ fn x() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (decl_statement
-            (identifier)))
-        (expression
-          (bool_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (decl_statement
+        (identifier))
+      (bool_literal))))
 
 ================
 Decl statement multi
@@ -34,18 +30,14 @@ fn x() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (decl_statement
         (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (decl_statement
-            (identifier)
-            (identifier)))
-        (expression
-          (bool_literal))))))
+        (identifier))
+      (bool_literal))))
 
 ===
 Set statement
@@ -60,17 +52,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (set_statement
         (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (set_statement
-            (expression
-              (identifier))
-            (expression
-              (identifier))))
-        (expression
-          (identifier))))))
+        (identifier))
+    (identifier))))
+
+

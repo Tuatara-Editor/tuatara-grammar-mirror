@@ -1,3 +1,4 @@
+
 ===
 gen if expression
 ===
@@ -14,22 +15,15 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (gen_if_expression
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (gen_if_expression
-            (expression
-              (identifier))
-            (block
-              (expression
-                (bool_literal)))
-            (block
-              (expression
-                (bool_literal)))))))))
+        (block (bool_literal))
+        (block (bool_literal))))))
+
 
 ===
 gen if with else if
@@ -48,25 +42,15 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (gen_if_expression
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (gen_if_expression
-            (expression
-              (identifier))
-            (block
-              (expression
-                (bool_literal)))
-            (naked_gen_if_expression
-              (expression
-                (identifier))
-              (block
-                (expression
-                  (bool_literal)))
-              (block
-                (expression
-                  (bool_literal))))))))))
+        (block (bool_literal))
+        (naked_gen_if_expression
+          (identifier)
+          (block (bool_literal))
+          (block (bool_literal)))))))
+ 

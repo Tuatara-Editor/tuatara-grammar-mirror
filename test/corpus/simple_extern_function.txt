@@ -7,11 +7,8 @@ extern fn x() -> bool;
 ---
 
 (source_file
-  (item
-    (extern_unit_declaration
-      (unit_head
-        (identifier)
-        (parameter_list)
-        (type
-          (base_type
-            (builtin_type)))))))
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list)
+    (type
+      (builtin_type))))

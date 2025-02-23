@@ -9,20 +9,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (identifier))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (identifier) (int_literal))
+      (identifier))))
+
 
 ===
 Integer pattern
@@ -35,20 +28,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (int_literal))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (int_literal) (int_literal))
+      (identifier))))
+
 
 ===
 Tuple pattern
@@ -61,24 +47,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (tuple_pattern
-                (pattern
-                  (identifier))
-                (pattern
-                  (int_literal))))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (tuple_pattern (identifier) (int_literal)) (int_literal))
+      (identifier))))
+
 
 ===
 Path pattern
@@ -91,24 +66,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (tuple_pattern
-                (pattern
-                  (identifier))
-                (pattern
-                  (int_literal))))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (tuple_pattern (identifier) (int_literal)) (int_literal))
+      (identifier))))
+
 
 ===
 Named unpack
@@ -121,30 +85,21 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (named_unpack
-                (identifier)
-                (named_pattern_list
-                  (named_pattern_param
-                    (parameter
-                      (identifier))
-                    (pattern
-                      (identifier)))
-                  (named_pattern_param
-                    (parameter
-                      (identifier))))))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (named_unpack
+          (identifier)
+          (named_pattern_param
+            (parameter (identifier))
+            (identifier))
+          (named_pattern_param
+            (parameter (identifier))))
+        (int_literal))
+      (identifier))))
+
 
 ===
 Positional unpack
@@ -157,30 +112,18 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (positional_unpack
-                (identifier)
-                (positional_pattern_list
-                  (pattern
-                    (identifier))
-                  (pattern
-                    (tuple_pattern
-                      (pattern
-                        (identifier))
-                      (pattern
-                        (identifier)))))))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (positional_unpack
+          (identifier)
+          (identifier)
+          (tuple_pattern (identifier) (identifier)))
+        (int_literal))
+      (identifier))))
+
 
 ===
 Boolean pattern
@@ -191,19 +134,12 @@ fn a() {
   x
 }
 ---
-
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (statement
-          (let_binding
-            (pattern
-              (bool_literal))
-            (expression
-              (int_literal))))
-        (expression
-          (identifier))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (bool_literal)
+        (int_literal))
+      (identifier))))

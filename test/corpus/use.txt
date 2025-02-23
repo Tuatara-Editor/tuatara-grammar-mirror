@@ -5,9 +5,7 @@ use a::b;
 ---
 
 (source_file
-  (item
-    (use
-      (scoped_identifier
-        (path
-          (identifier))
-        (identifier)))))
+  (use
+    (scoped_identifier 
+      (identifier)
+      (identifier))))

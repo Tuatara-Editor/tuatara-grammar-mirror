@@ -9,18 +9,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (array_literal
-            (expression
-              (int_literal))
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (array_literal
+        (int_literal)
+        (int_literal)))))
 
 ===
 Tuple literals
@@ -33,18 +28,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (tuple_literal
-            (expression
-              (int_literal))
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (tuple_literal
+        (int_literal)
+        (int_literal)))))
 
 ===
 Function calls
@@ -57,19 +47,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (function_call
-            (identifier)
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+        (argument_list (identifier))))))
 
 ===
 Function calls with turbofish
@@ -82,23 +66,18 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (function_call
-            (identifier)
-            (turbofish
-              (type
-                (base_type
-                  (builtin_type))))
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+        (turbofish
+          (type (builtin_type)))
+        (argument_list (identifier))))))
+
+
+
 
 ===
 Function with named arguments
@@ -111,22 +90,14 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (function_call
-            (identifier)
-            (argument_list
-              (named_argument_list
-                (named_argument
-                  (parameter
-                    (identifier))
-                  (expression
-                    (identifier)))))))))))
+        (argument_list (parameter (identifier)) (identifier))))))
+
 
 ===
 Function with named shorthand arguments
@@ -139,20 +110,14 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (function_call
-            (identifier)
-            (argument_list
-              (named_argument_list
-                (named_argument
-                  (parameter
-                    (identifier)))))))))))
+        (argument_list (parameter (identifier)))))))
+
 
 ===
 Entity calls
@@ -165,19 +130,15 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (entity_instance
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (entity_instance
-            (identifier)
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+        (argument_list (identifier))))))
+
+
 
 ===
 Entity with named arguments
@@ -190,22 +151,14 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (entity_instance
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (entity_instance
-            (identifier)
-            (argument_list
-              (named_argument_list
-                (named_argument
-                  (parameter
-                    (identifier))
-                  (expression
-                    (identifier)))))))))))
+        (argument_list (parameter (identifier)) (identifier))))))
+
 
 ===
 Pipeline instance instance
@@ -218,25 +171,15 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (pipeline_instance
+        (type (int_literal))
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (pipeline_instance
-            (type
-              (base_type
-                (int_literal)))
-            (identifier)
-            (argument_list
-              (named_argument_list
-                (named_argument
-                  (parameter
-                    (identifier))
-                  (expression
-                    (identifier)))))))))))
+        (argument_list (parameter (identifier)) (identifier))))))
+
 
 ===
 Parenthesized expression
@@ -249,16 +192,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (paren_expression
-            (expression
-              (identifier))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (paren_expression (identifier)))))
+
 
 ===
 Dereference operator
@@ -271,16 +210,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (unary_expression
-            (expression
-              (identifier))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (unary_expression (identifier)))))
+
 
 ===
 Field access
@@ -293,16 +228,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (field_access
-            (identifier)
-            (identifier)))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (field_access (identifier) (identifier)))))
+
 
 ===
 Method call (positional)
@@ -315,20 +246,15 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (method_call
-            (identifier)
-            (identifier)
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+        (identifier)
+        (argument_list (identifier))))))
+
 
 ===
 Method call with turbofish
@@ -341,25 +267,17 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (method_call
-            base: (identifier)
-            name: (identifier)
-            (turbofish
-              (type
-                (base_type
-                  (identifier))))
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        base: (identifier)
+        name: (identifier)
+        (turbofish (type (identifier)))
+        (argument_list (identifier))))))
 
+        
 ===
 Method call with named turbofish
 ===
@@ -371,28 +289,17 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (method_call
-            base: (identifier)
-            name: (identifier)
-            (turbofish
-              (named_turbofish_arg
-                (identifier))
-              (named_turbofish_arg
-                (identifier)
-                (type
-                  (base_type
-                    (identifier)))))
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
+        base: (identifier)
+        name: (identifier)
+        (turbofish
+          (named_turbofish_arg (identifier))
+          (named_turbofish_arg (identifier) (type (identifier))))
+        (argument_list (identifier))))))
 
 ===
 Method call (named)
@@ -405,23 +312,16 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (method_call
-            (identifier)
-            (identifier)
-            (argument_list
-              (named_argument_list
-                (named_argument
-                  (parameter
-                    (identifier))
-                  (expression
-                    (identifier)))))))))))
+        (identifier)
+        (argument_list
+          (parameter (identifier))
+          (identifier))))))
 
 ===
 Entity method call (positional)
@@ -434,20 +334,14 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (method_call
         (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (method_call
-            (identifier)
-            (identifier)
-            (argument_list
-              (positional_argument_list
-                (expression
-                  (identifier))))))))))
+        (identifier)
+        (argument_list (identifier))))))
 
 ===
 Self
@@ -460,14 +354,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (self))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (self))))
+
 
 ===
 Index
@@ -480,17 +372,11 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (index
-            (identifier)
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (index (identifier) (int_literal)))))
 
 ===
 Sized uint literals
@@ -503,14 +389,11 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (int_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
 
 ===
 Sized int literals
@@ -523,14 +406,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (int_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+
 
 ===
 Sized hex literals
@@ -543,14 +425,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (int_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
 
 ===
 Sized bin literals
@@ -563,14 +443,11 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (int_literal))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
 
 ===
 Division operator
@@ -583,19 +460,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (binary_expression
-            (expression
-              (int_literal))
-            (op_div)
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_div) (int_literal)))))
+
 
 ===
 Mod operator
@@ -608,19 +479,13 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (binary_expression
-            (expression
-              (int_literal))
-            (op_mod)
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_mod) (int_literal)))))
+
 
 ===
 neq operator
@@ -633,19 +498,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (binary_expression
-            (expression
-              (int_literal))
-            (op_ne)
-            (expression
-              (int_literal))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (binary_expression
+        (int_literal) (op_ne) (int_literal)))))
 
 ===
 reference operator
@@ -658,16 +516,12 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (unary_expression
-            (expression
-              (identifier))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (unary_expression (identifier)))))
+
 
 ===
 bitwise negate operator
@@ -680,16 +534,11 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
-        (identifier)
-        (parameter_list))
-      (block
-        (expression
-          (unary_expression
-            (expression
-              (identifier))))))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (unary_expression (identifier)))))
 
 ===
 Field access regression
@@ -702,23 +551,17 @@ fn a() {
 ---
 
 (source_file
-  (item
-    (unit_definition
-      (unit_head
+      (unit_definition
         (identifier)
-        (parameter_list))
-      (block
-        (expression
+        (parameter_list)
+        (block
           (method_call
             (paren_expression
-              (expression
-                (unary_expression
-                  (expression
-                    (field_access
-                      (field_access
-                        (self)
-                        (identifier))
-                      (identifier))))))
+              (unary_expression
+                (field_access
+                  (field_access
+                    (self)
+                    (identifier))
+                  (identifier))))
             (identifier)
-            (argument_list
-              (positional_argument_list))))))))
+            (argument_list)))))

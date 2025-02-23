@@ -6,7 +6,7 @@
       "type": "REPEAT",
       "content": {
         "type": "SYMBOL",
-        "name": "item"
+        "name": "_item"
       }
     },
     "attribute": {
@@ -116,13 +116,13 @@
             },
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "_expression"
             }
           ]
         }
       ]
     },
-    "item": {
+    "_item": {
       "type": "SEQ",
       "members": [
         {
@@ -184,11 +184,11 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "unit_head"
+          "name": "_unit_head"
         },
         {
           "type": "SYMBOL",
-          "name": "block"
+          "name": "_body"
         }
       ]
     },
@@ -201,7 +201,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "unit_head"
+          "name": "_unit_head"
         },
         {
           "type": "STRING",
@@ -214,7 +214,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "unit_head"
+          "name": "_unit_head"
         },
         {
           "type": "STRING",
@@ -222,7 +222,7 @@
         }
       ]
     },
-    "unit_head": {
+    "_unit_head": {
       "type": "SEQ",
       "members": [
         {
@@ -238,7 +238,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "pipeline_start"
+              "name": "_pipeline_start"
             }
           ]
         },
@@ -305,7 +305,7 @@
       "type": "STRING",
       "value": "entity"
     },
-    "pipeline_start": {
+    "_pipeline_start": {
       "type": "SEQ",
       "members": [
         {
@@ -352,7 +352,7 @@
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "expression"
+                      "name": "_expression"
                     }
                   ]
                 },
@@ -378,7 +378,7 @@
                           },
                           {
                             "type": "SYMBOL",
-                            "name": "expression"
+                            "name": "_expression"
                           }
                         ]
                       }
@@ -708,12 +708,21 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "item"
+            "name": "_item"
           }
         },
         {
           "type": "STRING",
           "value": "}"
+        }
+      ]
+    },
+    "_body": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "block"
         }
       ]
     },
@@ -728,7 +737,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_statement"
           }
         },
         {
@@ -736,7 +745,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "_expression"
             },
             {
               "type": "BLANK"
@@ -749,7 +758,7 @@
         }
       ]
     },
-    "statement": {
+    "_statement": {
       "type": "CHOICE",
       "members": [
         {
@@ -850,7 +859,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_pattern"
         },
         {
           "type": "CHOICE",
@@ -879,7 +888,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         }
       ]
     },
@@ -904,7 +913,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_pattern"
         },
         {
           "type": "CHOICE",
@@ -949,7 +958,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         }
       ]
     },
@@ -962,7 +971,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -970,7 +979,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         }
       ]
     },
@@ -1072,7 +1081,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         }
       ]
     },
@@ -1089,7 +1098,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -1097,7 +1106,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -1118,7 +1127,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -1126,7 +1135,7 @@
         }
       ]
     },
-    "expression": {
+    "_expression": {
       "type": "CHOICE",
       "members": [
         {
@@ -1320,7 +1329,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1328,7 +1337,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1341,7 +1350,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1349,7 +1358,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1362,7 +1371,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1370,7 +1379,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1383,7 +1392,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1391,7 +1400,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1404,7 +1413,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1412,7 +1421,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1425,7 +1434,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1433,7 +1442,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1446,7 +1455,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1454,7 +1463,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1467,7 +1476,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1475,7 +1484,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1488,7 +1497,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1496,7 +1505,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1509,7 +1518,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1517,7 +1526,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1530,7 +1539,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               },
               {
                 "type": "SYMBOL",
@@ -1538,7 +1547,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1560,7 +1569,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           },
@@ -1573,7 +1582,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           },
@@ -1586,7 +1595,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           },
@@ -1599,7 +1608,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           },
@@ -1612,7 +1621,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "expression"
+                "name": "_expression"
               }
             ]
           }
@@ -1628,7 +1637,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "SYMBOL",
@@ -1666,7 +1675,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "SYMBOL",
@@ -1704,7 +1713,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "SYMBOL",
@@ -1742,7 +1751,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "SYMBOL",
@@ -1797,7 +1806,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_pattern"
         },
         {
           "type": "STRING",
@@ -1811,7 +1820,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "_expression"
                 },
                 {
                   "type": "STRING",
@@ -1831,7 +1840,7 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "pattern"
+            "name": "_pattern"
           }
         },
         {
@@ -1843,7 +1852,7 @@
           "name": "value",
           "content": {
             "type": "SYMBOL",
-            "name": "expression"
+            "name": "_expression"
           }
         },
         {
@@ -2029,7 +2038,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -2052,7 +2061,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "_expression"
                 },
                 {
                   "type": "REPEAT",
@@ -2065,7 +2074,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "expression"
+                        "name": "_expression"
                       }
                     ]
                   }
@@ -2104,7 +2113,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -2118,7 +2127,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "_expression"
                 },
                 {
                   "type": "REPEAT",
@@ -2131,7 +2140,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "expression"
+                        "name": "_expression"
                       }
                     ]
                   }
@@ -2170,7 +2179,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "expression"
+          "name": "_expression"
         },
         {
           "type": "STRING",
@@ -2494,15 +2503,15 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "positional_argument_list"
+          "name": "_positional_argument_list"
         },
         {
           "type": "SYMBOL",
-          "name": "named_argument_list"
+          "name": "_named_argument_list"
         }
       ]
     },
-    "named_argument_list": {
+    "_named_argument_list": {
       "type": "SEQ",
       "members": [
         {
@@ -2517,7 +2526,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "named_argument"
+                  "name": "_named_argument"
                 },
                 {
                   "type": "REPEAT",
@@ -2530,7 +2539,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "named_argument"
+                        "name": "_named_argument"
                       }
                     ]
                   }
@@ -2560,7 +2569,7 @@
         }
       ]
     },
-    "named_argument": {
+    "_named_argument": {
       "type": "CHOICE",
       "members": [
         {
@@ -2580,13 +2589,13 @@
             },
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "_expression"
             }
           ]
         }
       ]
     },
-    "positional_argument_list": {
+    "_positional_argument_list": {
       "type": "SEQ",
       "members": [
         {
@@ -2604,7 +2613,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "expression"
+                      "name": "_expression"
                     }
                   ]
                 },
@@ -2622,7 +2631,7 @@
                         "members": [
                           {
                             "type": "SYMBOL",
-                            "name": "expression"
+                            "name": "_expression"
                           }
                         ]
                       }
@@ -2839,7 +2848,7 @@
       "type": "STRING",
       "value": "self"
     },
-    "pattern": {
+    "_pattern": {
       "type": "CHOICE",
       "members": [
         {
@@ -2883,7 +2892,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "pattern"
+                  "name": "_pattern"
                 },
                 {
                   "type": "REPEAT",
@@ -2896,7 +2905,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "pattern"
+                        "name": "_pattern"
                       }
                     ]
                   }
@@ -2935,7 +2944,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "named_pattern_list"
+          "name": "_named_pattern_list"
         }
       ]
     },
@@ -2948,11 +2957,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "positional_pattern_list"
+          "name": "_positional_pattern_list"
         }
       ]
     },
-    "named_pattern_list": {
+    "_named_pattern_list": {
       "type": "SEQ",
       "members": [
         {
@@ -3010,7 +3019,7 @@
         }
       ]
     },
-    "positional_pattern_list": {
+    "_positional_pattern_list": {
       "type": "SEQ",
       "members": [
         {
@@ -3025,7 +3034,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "pattern"
+                  "name": "_pattern"
                 },
                 {
                   "type": "REPEAT",
@@ -3038,7 +3047,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "pattern"
+                        "name": "_pattern"
                       }
                     ]
                   }
@@ -3088,7 +3097,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "pattern"
+              "name": "_pattern"
             }
           ]
         }
@@ -3102,14 +3111,14 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "base_type"
+              "name": "_base_type"
             },
             {
               "type": "CHOICE",
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "generic_list"
+                  "name": "_generic_list"
                 },
                 {
                   "type": "BLANK"
@@ -3143,7 +3152,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "expression"
+              "name": "_expression"
             },
             {
               "type": "STRING",
@@ -3262,7 +3271,7 @@
         }
       ]
     },
-    "generic_list": {
+    "_generic_list": {
       "type": "SEQ",
       "members": [
         {
@@ -3412,7 +3421,7 @@
         }
       ]
     },
-    "base_type": {
+    "_base_type": {
       "type": "CHOICE",
       "members": [
         {
@@ -3465,7 +3474,7 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "path"
+                    "name": "_path"
                   }
                 ]
               },
@@ -3489,7 +3498,7 @@
         }
       ]
     },
-    "path": {
+    "_path": {
       "type": "CHOICE",
       "members": [
         {
@@ -3587,8 +3596,13 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "PATTERN",
-            "value": ".|\\n|\\r"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": ".|\\n|\\r"
+              }
+            ]
           }
         },
         {

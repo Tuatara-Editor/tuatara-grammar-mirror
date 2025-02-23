@@ -7,15 +7,13 @@ mod a {
 ---
 
 (source_file
-  (item
-    (mod
-      (identifier)
-      (item
-        (use
-          (scoped_identifier
-            (path
-              (identifier))
-            (identifier)))))))
+  (mod
+    (identifier)
+    (use
+      (scoped_identifier
+        (identifier)
+        (identifier)))))
+
 
 ===
 Empty mod
@@ -25,6 +23,5 @@ mod a {
 ---
 
 (source_file
-  (item
-    (mod
-      (identifier))))
+  (mod
+    (identifier)))
