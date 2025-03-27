@@ -1,0 +1,67 @@
+===
+one field trailing newline
+===
+
+Package: libc6
+
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value)))
+
+===
+one field no trailing newline
+===
+
+Source: sudo
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value)))
+
+===
+comment one field no trailing newline
+===
+
+# Comment
+Source: sudo
+---
+
+(source_file
+  (comment)
+  (field
+    (field_name)
+    (field_value)))
+
+===
+one field comment no trailing newline
+===
+
+Source: sudo
+# Comment
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value))
+  (comment))
+
+===
+one field comment newline
+===
+
+Source: sudo
+# Comment
+
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value))
+  (comment))

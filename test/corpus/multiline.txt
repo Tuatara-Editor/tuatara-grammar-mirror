@@ -1,0 +1,32 @@
+===
+multiline newline
+===
+
+Description:
+ Provide limited super user privileges to specific users
+ Sudo is a program designed to allow a sysadmin to give limited root
+ privileges to users and log root activity.  The basic philosophy is to give
+ as few privileges as possible but still allow people to get their work done.
+
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value)))
+
+===
+multiline no newline
+===
+
+Description:
+ Provide limited super user privileges to specific users
+ Sudo is a program designed to allow a sysadmin to give limited root
+ privileges to users and log root activity.  The basic philosophy is to give
+ as few privileges as possible but still allow people to get their work done.
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value)))

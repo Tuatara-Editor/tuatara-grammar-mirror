@@ -1,0 +1,51 @@
+===
+one stanza no newline
+===
+
+Source: sudo
+Architecture: any
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value))
+  (field
+    (field_name)
+    (field_value)))
+
+===
+one stanza trailing newline
+===
+
+Source: sudo
+Architecture: any
+
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value))
+  (field
+    (field_name)
+    (field_value)))
+
+===
+one stanza middle comment
+===
+
+Source: sudo
+#Comment
+Architecture: any
+
+---
+
+(source_file
+  (field
+    (field_name)
+    (field_value))
+  (comment)
+  (field
+    (field_name)
+    (field_value)))
