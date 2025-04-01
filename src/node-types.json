@@ -33,6 +33,25 @@
       "required": true,
       "types": [
         {
+          "type": "stanza",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "stanza",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
           "type": "field",
           "named": true
         }
@@ -44,13 +63,16 @@
     "named": false
   },
   {
+    "type": "\n\n",
+    "named": false
+  },
+  {
     "type": ":",
     "named": false
   },
   {
     "type": "comment",
-    "named": true,
-    "extra": true
+    "named": true
   },
   {
     "type": "field_name",
