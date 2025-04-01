@@ -13,13 +13,20 @@
 module.exports = grammar({
   name: "debian",
 
-  extras: $ => [
-    /\s/,
-    $.comment
-  ],
+  extras: $ => [],
 
   rules: {
-    source_file: $ => repeat1($.field),
+    source_file: $ => seq(
+      optional("\n"),
+      $.stanza,
+      repeat(seq("\n\n", $.stanza)),
+    ),
+
+    stanza: $ => seq(
+      line($),
+      repeat(seq("\n", line($))),
+      optional("\n"),
+    ),
 
     field: $ => seq(
       $.field_name,
@@ -30,11 +37,18 @@ module.exports = grammar({
     field_name: $ => /[!"$-,.-9;-~][!-9;-~]*/,
 
     field_value: $ => seq(
-      optional("\n"), // multiline
-      /.*/,
-      repeat(seq(/\n[ \t].*/)) // continuation lines
+      choice(/.+/, continuation_line()),
+      repeat(continuation_line()),
     ),
 
-    comment: _ => token(seq("#", /.*/))
+    comment: _ => token(/#.*/)
   }
 });
+
+function line($) {
+  return choice($.field, $.comment)
+}
+
+function continuation_line() {
+  return /\n[ \t].+/
+}

@@ -11,9 +11,10 @@ Description:
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 multiline no newline
@@ -27,6 +28,26 @@ Description:
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))))
+
+===
+multiline dot paragraph separator
+===
+
+Description:
+ Provide limited super user privileges to specific users
+ Sudo is a program designed to allow a sysadmin to give limited root
+ privileges to users and log root activity.
+ .
+ The basic philosophy is to give as few privileges as possible but still
+ allow people to get their work done.
+---
+
+(source_file
+  (stanza
+    (field
+      (field_name)
+      (field_value))))

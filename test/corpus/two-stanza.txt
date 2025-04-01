@@ -10,18 +10,20 @@ Architecture: any
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (field
+      (field_name)
+      (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 two stanza trailing newline
@@ -35,13 +37,15 @@ Package: sudo
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (field
+      (field_name)
+      (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))))
 

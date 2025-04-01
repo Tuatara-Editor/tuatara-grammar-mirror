@@ -7,12 +7,13 @@ Architecture: any
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 one stanza trailing newline
@@ -24,12 +25,13 @@ Architecture: any
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 one stanza middle comment
@@ -42,10 +44,11 @@ Architecture: any
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (comment)
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (comment)
+    (field
+      (field_name)
+      (field_value))))

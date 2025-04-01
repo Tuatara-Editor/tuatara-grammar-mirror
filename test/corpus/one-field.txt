@@ -7,9 +7,10 @@ Package: libc6
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 one field no trailing newline
@@ -19,9 +20,10 @@ Source: sudo
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 comment one field no trailing newline
@@ -32,10 +34,11 @@ Source: sudo
 ---
 
 (source_file
-  (comment)
-  (field
-    (field_name)
-    (field_value)))
+  (stanza
+    (comment)
+    (field
+      (field_name)
+      (field_value))))
 
 ===
 one field comment no trailing newline
@@ -46,10 +49,11 @@ Source: sudo
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (comment))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (comment)))
 
 ===
 one field comment newline
@@ -61,7 +65,8 @@ Source: sudo
 ---
 
 (source_file
-  (field
-    (field_name)
-    (field_value))
-  (comment))
+  (stanza
+    (field
+      (field_name)
+      (field_value))
+    (comment)))
