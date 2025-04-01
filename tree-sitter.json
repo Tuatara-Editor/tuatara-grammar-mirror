@@ -7,11 +7,11 @@
       "title": "Debian Package Control File",
       "scope": "text.debian",
       "file-types": [
-        ".dsc",
-        ".changes",
-        "control"
+        "dsc",
+        "changes"
       ],
-      "injection-regex": "^debian$",
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "debian",
       "class-name": "TreeSitterDebian"
     }
   ],
