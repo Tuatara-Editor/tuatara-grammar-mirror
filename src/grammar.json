@@ -1124,7 +1124,28 @@
         },
         {
           "type": "SYMBOL",
+          "name": "tuple_index"
+        },
+        {
+          "type": "SYMBOL",
           "name": "unary_expression"
+        }
+      ]
+    },
+    "tuple_index": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_base_expression"
+        },
+        {
+          "type": "STRING",
+          "value": "#"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "int_literal"
         }
       ]
     },

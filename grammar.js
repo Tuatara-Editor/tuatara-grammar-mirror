@@ -228,8 +228,12 @@ module.exports = grammar({
         _expression: $ => choice(
             $._base_expression,
             $.binary_expression,
+            $.tuple_index,
             $.unary_expression,
         ),
+
+        
+        tuple_index: $ => seq($._base_expression, '#', $.int_literal),
 
         op_add: $ => '+',
         op_sub: $ => '-',

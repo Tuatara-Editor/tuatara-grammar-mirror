@@ -92,6 +92,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -188,6 +192,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -302,6 +310,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -420,6 +432,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -598,6 +614,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -722,6 +742,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -1106,6 +1130,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -1250,6 +1278,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -1384,6 +1416,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -1556,6 +1592,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -1697,6 +1737,10 @@
             "named": true
           },
           {
+            "type": "tuple_index",
+            "named": true
+          },
+          {
             "type": "tuple_literal",
             "named": true
           },
@@ -1797,6 +1841,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -1919,6 +1967,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -2192,6 +2244,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -2455,6 +2511,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -2654,6 +2714,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -2750,6 +2814,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -2865,6 +2933,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -3002,6 +3074,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -3144,6 +3220,97 @@
     }
   },
   {
+    "type": "tuple_index",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "entity_instance",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "gen_if_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "lambda_unit",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        },
+        {
+          "type": "pipeline_instance",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "tuple_literal",
     "named": true,
     "fields": {},
@@ -3229,6 +3396,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -3416,6 +3587,10 @@
           "named": true
         },
         {
+          "type": "tuple_index",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         },
@@ -3551,6 +3726,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {
@@ -3731,6 +3910,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "tuple_index",
           "named": true
         },
         {

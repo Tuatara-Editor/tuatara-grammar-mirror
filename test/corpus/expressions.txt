@@ -678,3 +678,24 @@ fn a() {
         (block
           (identifier))))))
       
+
+
+===
+Big test
+===
+
+    fn call() {
+        args#0
+    }
+
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (tuple_index
+        (identifier)
+        (int_literal)))))
