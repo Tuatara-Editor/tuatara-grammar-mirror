@@ -137,3 +137,27 @@ extern fn x<#uint T>();
         meta: (identifier)
         (identifier)))
     (parameter_list)))
+
+
+===
+Types can be expressions
+===
+
+extern fn x(x: uint<{1+2}>);
+
+---
+
+(source_file
+  (extern_unit_declaration
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (identifier)
+          (type
+            (binary_expression
+              (int_literal)
+              (op_add)
+              (int_literal))))))))

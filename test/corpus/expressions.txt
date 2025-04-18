@@ -565,3 +565,116 @@ fn a() {
                   (identifier))))
             (identifier)
             (argument_list)))))
+
+===
+fn lambda
+===
+
+fn a() {
+  fn (a, b) {
+    a
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (lambda_unit
+        (lambda_params
+          (identifier)
+          (identifier))
+        (block
+          (identifier))))))
+      
+
+===
+fn lambda with type specified
+===
+
+fn a() {
+  fn (a: uint<8>, b) {
+    a
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (lambda_unit
+        (lambda_params
+          (identifier)
+          (type
+            (identifier)
+            (type
+              (int_literal)))
+          (identifier))
+        (block
+          (identifier))))))
+      
+
+===
+entity lambda with type specified
+===
+
+fn a() {
+  entity (a: uint<8>, b) {
+    a
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (lambda_unit
+        (lambda_params
+          (identifier)
+          (type
+            (identifier)
+            (type
+              (int_literal)))
+          (identifier))
+        (block
+          (identifier))))))
+      
+===
+pipeline lambda with type specified
+===
+
+fn a() {
+  pipeline(1) (a: uint<8>, b) {
+    a
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (lambda_unit
+        (type
+          (int_literal))
+        (lambda_params
+          (identifier)
+          (type
+            (identifier)
+            (type
+              (int_literal)))
+          (identifier))
+        (block
+          (identifier))))))
+      

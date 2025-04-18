@@ -120,9 +120,8 @@ module.exports = grammar({
         impl: $ => seq(
             'impl',
             optional($.generic_parameters),
-            $._scoped_or_raw_ident,
-            optional($.generic_parameters),
-            field('for', optional(seq('for', $._scoped_or_raw_ident, optional($.generic_parameters)))),
+            $.type,
+            field('for', optional(seq('for', $.type))),
             '{',
             repeat($.unit_definition),
             '}'
@@ -348,6 +347,7 @@ module.exports = grammar({
 
         _simple_base_expression: $ => choice(
             $.bool_literal,
+            $.lambda_unit,
             $.int_literal,
             $.array_literal,
             $.tuple_literal,
@@ -381,6 +381,22 @@ module.exports = grammar({
             "[",
             $._expression,
             "]"
+        ),
+
+        lambda_unit: $ => seq(
+            choice('fn', 'entity', seq('pipeline', '(', $.type, ')')),
+            $.lambda_params,
+            $.block
+        ),
+
+        lambda_params: $ => seq(
+            '(',
+            sep(
+                seq($.identifier, optional(seq(':', $.type))),
+                ',',
+                true
+            ),
+            ')'
         ),
 
         array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
@@ -455,7 +471,7 @@ module.exports = grammar({
         ),
 
         parameter: $ => $.identifier,
-        self: $ => 'self',
+        self: _ => 'self',
 
         _pattern: $ => choice(
             $._scoped_or_raw_ident,

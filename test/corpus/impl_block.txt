@@ -10,7 +10,8 @@ impl X {
 
 (source_file
   (impl
-    (identifier)
+    (type
+      (identifier))
     (unit_definition
       (identifier)
       (parameter_list (self))
@@ -37,7 +38,8 @@ impl<#uint N, T> A {
         meta: (identifier)
         (identifier))
       (generic_param (identifier)))
-    (identifier)))
+    (type
+      (identifier))))
 
 ===
 Generic impl block regression
@@ -49,9 +51,11 @@ impl<InnerHeader> HeaderPayloadStream<InnerHeader> { }
 (source_file
   (impl
     (generic_parameters
-      (generic_param (identifier)))
-      (identifier)
-      (generic_parameters (generic_param (identifier)))))
+      (generic_param
+        (identifier)))
+      (type
+        (identifier)
+        (type (identifier)))))
 
 ===
 Impl block with for
@@ -62,8 +66,8 @@ impl Trait for HeaderPayloadStream { }
 ---
 (source_file
   (impl
-    (identifier)
-    for: (identifier)))
+    (type (identifier))
+    for: (type (identifier))))
 
 ===
 Generic impl block with for
@@ -75,8 +79,33 @@ impl<InnerHeader> Trait<T> for HeaderPayloadStream<InnerHeader> { }
 (source_file
   (impl
     (generic_parameters
-      (generic_param (identifier)))
-      (identifier)
-      (generic_parameters (generic_param (identifier)))
-      for: (identifier)
-      for: (generic_parameters (generic_param (identifier)))))
+      (generic_param
+        (identifier)))
+      (type
+        (identifier)
+        (type (identifier)))
+      for: (type
+        (identifier)
+        (type
+          (identifier)))))
+
+
+===
+Complex impl block
+===
+
+impl<#uint ISize> [F; N] {
+}
+---
+(source_file
+  (impl
+    (generic_parameters
+      (generic_param
+        (identifier)
+        (identifier)))
+    (type
+      (array_type
+        (type
+          (identifier))
+        (type
+          (identifier))))))
