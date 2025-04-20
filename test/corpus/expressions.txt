@@ -699,3 +699,28 @@ Big test
       (tuple_index
         (identifier)
         (int_literal)))))
+
+
+
+===
+Array regression
+===
+
+
+fn test() {
+  let Some([b1]) = x;
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (positional_unpack
+          (identifier)
+          (array_pattern
+            (identifier)))
+        (identifier)))))

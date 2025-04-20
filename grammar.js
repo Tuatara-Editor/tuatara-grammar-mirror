@@ -482,11 +482,13 @@ module.exports = grammar({
             $.int_literal,
             $.bool_literal,
             $.tuple_pattern,
+            $.array_pattern,
             $.named_unpack,
             $.positional_unpack
         ),
 
         tuple_pattern: $ => seq('(', sep($._pattern, ',', true), ')'),
+        array_pattern: $ => seq('[', sep($._pattern, ',', true), ']'),
         named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),
         positional_unpack: $ => seq($._scoped_or_raw_ident, $._positional_pattern_list),
 
