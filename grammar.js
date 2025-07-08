@@ -77,6 +77,7 @@ module.exports = grammar({
         block: $ => seq(
             '{',
             repeat(choice(
+                $.condition,
                 $.styles_list,
                 $.layout_definition,
                 $.property_definition,
@@ -193,6 +194,10 @@ module.exports = grammar({
             $.function,
             optional('swapped'),
             ';',
+        ),
+
+        condition: $ => seq(
+            'condition', '(', $.string, ')'
         ),
 
         styles_list: $ => seq(

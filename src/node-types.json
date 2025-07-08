@@ -35,6 +35,10 @@
       "required": false,
       "types": [
         {
+          "type": "condition",
+          "named": true
+        },
+        {
           "type": "layout_definition",
           "named": true
         },
@@ -61,6 +65,21 @@
     "type": "boolean",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "condition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "constant",
@@ -577,6 +596,10 @@
   {
     "type": "comment",
     "named": true
+  },
+  {
+    "type": "condition",
+    "named": false
   },
   {
     "type": "end",

@@ -307,6 +307,10 @@
             "members": [
               {
                 "type": "SYMBOL",
+                "name": "condition"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "styles_list"
               },
               {
@@ -916,6 +920,27 @@
         {
           "type": "STRING",
           "value": ";"
+        }
+      ]
+    },
+    "condition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "condition"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
