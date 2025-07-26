@@ -6,4 +6,4 @@ print(string.format("and precision %.5f",  0.5))
 
 print(string.format("flags %#+- 0G", 3.14))
 
-print(("The Danish word for lua is %s"):format("Måne"))
+print(("The Danish word for moon is %s"):format("Måne"))
