@@ -487,6 +487,8 @@ module.exports = grammar({
             $._scoped_or_raw_ident,
             $.int_literal,
             $.bool_literal,
+            $.string_literal,
+            $.char_literal,
             $.tuple_pattern,
             $.array_pattern,
             $.named_unpack,
