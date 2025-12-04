@@ -355,6 +355,8 @@ module.exports = grammar({
             $.int_literal,
             $.array_literal,
             $.tuple_literal,
+            $.string_literal,
+            $.char_literal,
             $._scoped_or_raw_ident,
             $.match_expression,
             $.function_call,
@@ -370,6 +372,7 @@ module.exports = grammar({
             $.block,
             $.self
         ),
+
 
         field_access: $ => seq($._simple_base_expression, '.', $.identifier),
         method_call: $ => seq(
@@ -394,13 +397,13 @@ module.exports = grammar({
         ),
 
         lambda_params: $ => seq(
-            '(',
+            '|',
             sep(
                 seq($.identifier, optional(seq(':', $.type))),
                 ',',
                 true
             ),
-            ')'
+            '|'
         ),
 
         array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
@@ -432,6 +435,9 @@ module.exports = grammar({
             'false'
         ),
 
+        string_literal: _$ => /b?"(?:\\"|[^"])*"/,
+        char_literal: _$ => /b?'(?:\\'|[^'])*'/,
+       
         argument_list: $ => choice(
             $._positional_argument_list,
             $._named_argument_list

@@ -571,7 +571,7 @@ fn lambda
 ===
 
 fn a() {
-  fn (a, b) {
+  fn |a, b| {
     a
   }
 }
@@ -596,7 +596,7 @@ fn lambda with type specified
 ===
 
 fn a() {
-  fn (a: uint<8>, b) {
+  fn |a: uint<8>, b| {
     a
   }
 }
@@ -625,7 +625,7 @@ entity lambda with type specified
 ===
 
 fn a() {
-  entity (a: uint<8>, b) {
+  entity |a: uint<8>, b| {
     a
   }
 }
@@ -653,7 +653,7 @@ pipeline lambda with type specified
 ===
 
 fn a() {
-  pipeline(1) (a: uint<8>, b) {
+  pipeline(1) |a: uint<8>, b| {
     a
   }
 }
@@ -724,3 +724,24 @@ fn test() {
           (array_pattern
             (identifier)))
         (identifier)))))
+
+
+===
+Char/String literals
+===
+fn test() {
+  ("a", 'a', b"a", b'a')
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (tuple_literal
+        (string_literal)
+        (char_literal)
+        (string_literal)
+        (char_literal)))))

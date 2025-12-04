@@ -24,6 +24,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -92,6 +96,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -128,6 +136,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -192,6 +204,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -292,6 +308,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -353,6 +373,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -414,6 +438,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -478,6 +506,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -514,6 +546,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -657,6 +693,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -697,6 +737,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -788,6 +832,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -805,6 +853,7 @@
   {
     "type": "block_comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -983,6 +1032,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -1047,6 +1100,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_literal",
           "named": true
         }
@@ -1102,6 +1159,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -1170,6 +1231,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -1257,6 +1322,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -1318,6 +1387,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -1398,6 +1471,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -1459,6 +1536,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -1567,6 +1648,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -1636,6 +1721,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -1724,6 +1813,10 @@
             "named": true
           },
           {
+            "type": "char_literal",
+            "named": true
+          },
+          {
             "type": "entity_instance",
             "named": true
           },
@@ -1788,6 +1881,10 @@
             "named": true
           },
           {
+            "type": "string_literal",
+            "named": true
+          },
+          {
             "type": "tuple_index",
             "named": true
           },
@@ -1824,6 +1921,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -1899,6 +2000,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -1954,6 +2059,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -2025,6 +2134,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -2057,6 +2170,10 @@
           },
           {
             "type": "bool_literal",
+            "named": true
+          },
+          {
+            "type": "char_literal",
             "named": true
           },
           {
@@ -2121,6 +2238,10 @@
           },
           {
             "type": "stage_reference",
+            "named": true
+          },
+          {
+            "type": "string_literal",
             "named": true
           },
           {
@@ -2231,6 +2352,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -2296,6 +2421,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -2413,6 +2542,11 @@
     "fields": {}
   },
   {
+    "type": "op_bitwise_or",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "op_custom_infix",
     "named": true,
     "fields": {},
@@ -2506,6 +2640,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -2567,6 +2705,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -2713,6 +2855,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -2774,6 +2920,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -2816,6 +2966,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -2877,6 +3031,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -2920,6 +3078,10 @@
         },
         {
           "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
           "named": true
         },
         {
@@ -3003,6 +3165,10 @@
           "named": true
         },
         {
+          "type": "string_literal",
+          "named": true
+        },
+        {
           "type": "tuple_index",
           "named": true
         },
@@ -3080,6 +3246,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3141,6 +3311,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -3307,6 +3481,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3368,6 +3546,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -3402,6 +3584,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3463,6 +3649,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -3590,6 +3780,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3655,6 +3849,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -3732,6 +3930,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3797,6 +3999,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -3920,6 +4126,10 @@
           "named": true
         },
         {
+          "type": "char_literal",
+          "named": true
+        },
+        {
           "type": "entity_instance",
           "named": true
         },
@@ -3981,6 +4191,10 @@
         },
         {
           "type": "stage_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         },
         {
@@ -4134,6 +4348,10 @@
     "named": false
   },
   {
+    "type": "char_literal",
+    "named": true
+  },
+  {
     "type": "clock",
     "named": false
   },
@@ -4224,10 +4442,6 @@
     "named": false
   },
   {
-    "type": "op_bitwise_or",
-    "named": true
-  },
-  {
     "type": "op_bitwise_xor",
     "named": true
   },
@@ -4300,6 +4514,10 @@
     "named": false
   },
   {
+    "type": "string_literal",
+    "named": true
+  },
+  {
     "type": "struct",
     "named": false
   },
@@ -4321,6 +4539,10 @@
   },
   {
     "type": "{",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {
