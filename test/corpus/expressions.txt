@@ -752,7 +752,7 @@ fn test() {
   ['a 0]
 }
 
---
+---
 
 (source_file
   (unit_definition
@@ -762,3 +762,23 @@ fn test() {
       (array_literal
         (label)
         (int_literal)))))
+
+===
+Label references work
+===
+
+fn test() {
+  @a.index
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (field_access
+        (label_ref)
+        (identifier)))))
+        

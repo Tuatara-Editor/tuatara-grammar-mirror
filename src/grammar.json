@@ -1141,7 +1141,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "_identifier_impl"
         }
       ]
     },
@@ -1893,6 +1893,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "label_ref"
+        },
+        {
+          "type": "SYMBOL",
           "name": "bool_literal"
         },
         {
@@ -1974,6 +1978,19 @@
         {
           "type": "SYMBOL",
           "name": "self"
+        }
+      ]
+    },
+    "label_ref": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "@"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_identifier_impl"
         }
       ]
     },
@@ -3733,10 +3750,14 @@
         }
       ]
     },
-    "identifier": {
+    "_identifier_impl": {
       "type": "PATTERN",
       "value": "[\\p{XID_Start}_]\\p{XID_Continue}*",
       "flags": "u"
+    },
+    "identifier": {
+      "type": "SYMBOL",
+      "name": "_identifier_impl"
     },
     "scoped_identifier": {
       "type": "SEQ",

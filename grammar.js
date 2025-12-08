@@ -233,7 +233,7 @@ module.exports = grammar({
         ),
 
 
-        label: $ => seq("'", $.identifier),
+        label: $ => seq("'", $._identifier_impl),
                 
         tuple_index: $ => seq($._base_expression, '#', $.int_literal),
 
@@ -352,6 +352,7 @@ module.exports = grammar({
 
 
         _simple_base_expression: $ => choice(
+            $.label_ref,
             $.bool_literal,
             $.lambda_unit,
             $.int_literal,
@@ -374,6 +375,8 @@ module.exports = grammar({
             $.block,
             $.self
         ),
+
+        label_ref: $ => seq('@', $._identifier_impl),
 
 
         field_access: $ => seq($._simple_base_expression, '.', $.identifier),
@@ -560,7 +563,8 @@ module.exports = grammar({
         ),
 
         // TODO: Same regex as spade
-        identifier: $ => /[\p{XID_Start}_]\p{XID_Continue}*/u,
+        _identifier_impl: _$ => /[\p{XID_Start}_]\p{XID_Continue}*/u,
+        identifier: $ => $._identifier_impl,
 
         scoped_identifier: $ => seq(
             field('path', optional(choice(
