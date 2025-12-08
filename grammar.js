@@ -436,7 +436,7 @@ module.exports = grammar({
         ),
 
         string_literal: _$ => /b?"(?:\\"|[^"])*"/,
-        char_literal: _$ => /'(?:\\'|[^'])*'/,
+        char_literal: _$ => /b'(?:\\'|[^'])*'/,
        
         argument_list: $ => choice(
             $._positional_argument_list,
