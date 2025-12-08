@@ -730,7 +730,7 @@ fn test() {
 Char/String literals
 ===
 fn test() {
-  ("a", 'a', b"a", b'a')
+  ("a", b"a", b'a')
 }
 
 ---
@@ -742,6 +742,23 @@ fn test() {
     (block
       (tuple_literal
         (string_literal)
-        (char_literal)
         (string_literal)
         (char_literal)))))
+
+===
+labelled expressions work
+===
+fn test() {
+  ['a 0]
+}
+
+--
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (array_literal
+        (label)
+        (int_literal)))))

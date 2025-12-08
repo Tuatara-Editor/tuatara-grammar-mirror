@@ -232,7 +232,9 @@ module.exports = grammar({
             $.unary_expression,
         ),
 
-        
+
+        label: $ => seq("'", $.identifier),
+                
         tuple_index: $ => seq($._base_expression, '#', $.int_literal),
 
         op_add: $ => '+',
@@ -406,8 +408,10 @@ module.exports = grammar({
             '|'
         ),
 
-        array_literal: $ => seq('[', sep($._expression, ',', true), ']'),
+        array_literal: $ => seq('[', sep($._labeled_expression, ',', true), ']'),
         tuple_literal: $ => seq('(', $._expression, ',', sep($._expression, ',', true), ')'),
+
+        _labeled_expression: $ => seq(optional($.label), $._expression),
 
         paren_expression: $ => seq('(', $._expression, ')'),
 

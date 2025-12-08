@@ -1132,6 +1132,19 @@
         }
       ]
     },
+    "label": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "'"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        }
+      ]
+    },
     "tuple_index": {
       "type": "SEQ",
       "members": [
@@ -2227,7 +2240,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_expression"
+                  "name": "_labeled_expression"
                 },
                 {
                   "type": "REPEAT",
@@ -2240,7 +2253,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "_expression"
+                        "name": "_labeled_expression"
                       }
                     ]
                   }
@@ -2333,6 +2346,27 @@
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "_labeled_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "label"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
         }
       ]
     },
@@ -2670,7 +2704,7 @@
     },
     "char_literal": {
       "type": "PATTERN",
-      "value": "b?'(?:\\\\'|[^'])*'"
+      "value": "b'(?:\\\\'|[^'])*'"
     },
     "argument_list": {
       "type": "CHOICE",
