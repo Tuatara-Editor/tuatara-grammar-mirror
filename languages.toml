@@ -1,0 +1,14 @@
+# Configuration for PTX language support in Helix
+
+[[language]]
+name = "ptx"
+scope = "source.ptx"
+file-types = ["ptx"]
+language-server = { command = "", args = [] }  # No LSP server available yet
+indent = { tab-width = 4, unit = "    " }
+auto-format = false
+
+# Grammar definition for tree-sitter
+[[grammar]]
+name = "ptx"
+source = { path = "/home/jer/code/target/release/libtree_sitter_ptx.so" }
