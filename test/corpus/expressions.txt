@@ -277,7 +277,7 @@ fn a() {
         (turbofish (type (identifier)))
         (argument_list (identifier))))))
 
-        
+
 ===
 Method call with named turbofish
 ===
@@ -377,6 +377,42 @@ fn a() {
     (parameter_list)
     (block
       (index (identifier) (int_literal)))))
+
+===
+Typed uint literals
+===
+
+fn a() {
+  1u
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+===
+Typed int literals
+===
+
+fn a() {
+  1i
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (int_literal))))
+
+
 
 ===
 Sized uint literals
@@ -589,7 +625,7 @@ fn a() {
           (identifier))
         (block
           (identifier))))))
-      
+
 
 ===
 fn lambda with type specified
@@ -612,13 +648,13 @@ fn a() {
         (lambda_params
           (identifier)
           (type
-            (identifier)
-            (type
-              (int_literal)))
+            (builtin_type)
+            (generic_list
+              (type (int_literal))))
           (identifier))
         (block
           (identifier))))))
-      
+
 
 ===
 entity lambda with type specified
@@ -641,13 +677,13 @@ fn a() {
         (lambda_params
           (identifier)
           (type
-            (identifier)
-            (type
-              (int_literal)))
+            (builtin_type)
+            (generic_list
+              (type (int_literal))))
           (identifier))
         (block
           (identifier))))))
-      
+
 ===
 pipeline lambda with type specified
 ===
@@ -671,13 +707,13 @@ fn a() {
         (lambda_params
           (identifier)
           (type
-            (identifier)
-            (type
-              (int_literal)))
+            (builtin_type)
+            (generic_list
+              (type (int_literal))))
           (identifier))
         (block
           (identifier))))))
-      
+
 
 
 ===
@@ -781,4 +817,3 @@ fn test() {
       (field_access
         (label_ref)
         (identifier)))))
-        

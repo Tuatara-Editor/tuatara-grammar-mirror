@@ -72,7 +72,33 @@ where N: 1,
     (identifier)
     (parameter_list)
     (where_clause
-        (identifier) (int_literal)
-        (identifier) (identifier))
+        (trait_bound
+          (identifier)
+          (trait_expr (int_literal)))
+        (trait_bound
+          (identifier)
+          (trait_expr (identifier))))
+    (block))
+)
+
+
+================
+entity with impl type
+================
+entity x(p: impl Trait) {}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list
+      (typed_parameter
+        (parameter
+          (identifier))
+        (type
+          (impl_type
+            (trait_expr
+              (identifier))))))
     (block))
 )

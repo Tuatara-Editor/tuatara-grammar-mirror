@@ -55,7 +55,8 @@ impl<InnerHeader> HeaderPayloadStream<InnerHeader> { }
         (identifier)))
       (type
         (identifier)
-        (type (identifier)))))
+        (generic_list
+          (type (identifier))))))
 
 ===
 Impl block with for
@@ -81,13 +82,14 @@ impl<InnerHeader> Trait<T> for HeaderPayloadStream<InnerHeader> { }
     (generic_parameters
       (generic_param
         (identifier)))
-      (type
-        (identifier)
-        (type (identifier)))
-      for: (type
-        (identifier)
-        (type
-          (identifier)))))
+    (type
+      (identifier)
+      (generic_list
+        (type (identifier))))
+    for: (type
+      (identifier)
+      (generic_list
+        (type (identifier))))))
 
 
 ===
@@ -109,4 +111,3 @@ impl<#uint ISize> [F; N] {
           (identifier))
         (type
           (identifier))))))
-

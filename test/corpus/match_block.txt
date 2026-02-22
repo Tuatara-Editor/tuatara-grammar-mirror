@@ -4,7 +4,7 @@ empty match block
 
 fn a() {
   match x {
-    
+
   }
 }
 
@@ -73,6 +73,36 @@ fn a() {
           (match_arm
             (identifier)
             (block (identifier)))
+          (match_arm
+            (int_literal)
+            (identifier)))))))
+
+
+======
+match with if condition
+======
+
+fn a() {
+  match x {
+    a if x => b,
+    0 => d
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (match_expression
+        (identifier)
+        (match_block
+          (match_arm
+            (identifier)
+            (identifier)
+            (identifier))
           (match_arm
             (int_literal)
             (identifier)))))))
