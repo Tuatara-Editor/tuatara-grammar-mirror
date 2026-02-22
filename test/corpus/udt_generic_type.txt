@@ -12,7 +12,9 @@ extern fn x() -> X<int<8>>;
     (parameter_list)
     (type
       (identifier)
-      (type
-        (builtin_type)
+      (generic_list
         (type
-          (int_literal))))))
+          (builtin_type)
+          (generic_list
+            (type
+              (int_literal))))))))

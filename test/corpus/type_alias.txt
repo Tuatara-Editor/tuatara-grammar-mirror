@@ -1,0 +1,34 @@
+===
+Simple type alias
+===
+type A = B;
+---
+
+(source_file
+  (type_alias
+    (identifier)
+    (identifier)))
+
+===
+Generic type alias
+===
+type A<T, #uint N> = B<2, T, N>;
+---
+
+(source_file
+  (type_alias
+    (identifier)
+    (generic_parameters
+      (generic_param
+        (identifier))
+      (generic_param
+        (identifier)
+        (identifier)))
+    (identifier)
+    (generic_list
+      (type
+        (int_literal))
+      (type
+        (identifier))
+      (type
+        (identifier)))))

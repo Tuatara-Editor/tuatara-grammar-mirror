@@ -12,7 +12,8 @@ extern fn x() -> X<1, 2>;
     (parameter_list)
     (type
       (identifier)
-      (type
-        (int_literal))
-      (type
-        (int_literal)))))
+      (generic_list
+        (type
+            (int_literal))
+        (type
+            (int_literal))))))

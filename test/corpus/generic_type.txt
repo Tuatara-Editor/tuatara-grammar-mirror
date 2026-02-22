@@ -12,5 +12,6 @@ extern fn x() -> int<8>;
     (parameter_list)
     (type
       (builtin_type)
-      (type
-        (int_literal)))))
+      (generic_list
+        (type
+            (int_literal))))))

@@ -22,66 +22,68 @@ extern fn a(
   (attribute
     (identifier))
   (attribute
-    (identifier)
-    (attribute_argument
-      (identifier)))
-  (attribute
-    (identifier)
-    (attribute_argument
-      (identifier))
-    (attribute_argument
-      (identifier)))
-  (attribute
-    (identifier)
-    (attribute_argument
-      (identifier)
-      (identifier))
-    (attribute_argument
+    (attribute_call
       (identifier)
       (identifier)))
   (attribute
-    (identifier)
-    (attribute_argument
+    (attribute_call
       (identifier)
-      (identifier))
-    (attribute_argument
       (identifier)
-      (int_literal)))
+      (identifier)))
+  (attribute
+    (attribute_call
+      (identifier)
+      (attribute_assign
+        (identifier)
+        (identifier))
+      (attribute_assign
+        (identifier)
+        (identifier))))
+  (attribute
+    (attribute_call
+      (identifier)
+      (attribute_assign
+        (identifier)
+        (identifier))
+      (attribute_assign
+        (identifier)
+        (int_literal))))
   (extern_unit_declaration
     (identifier)
     (parameter_list
       (typed_parameter
         (attribute
-          (identifier))
-        (attribute
-          (identifier)
-          (attribute_argument
-            (identifier)))
-        (attribute
-          (identifier)
-          (attribute_argument
             (identifier))
-          (attribute_argument
-            (identifier)))
         (attribute
-          (identifier)
-          (attribute_argument
-            (identifier)
-            (identifier))
-          (attribute_argument
+            (attribute_call
             (identifier)
             (identifier)))
         (attribute
-          (identifier)
-          (attribute_argument
+            (attribute_call
             (identifier)
-            (identifier))
-          (attribute_argument
             (identifier)
-            (int_literal)))
+            (identifier)))
+        (attribute
+            (attribute_call
+            (identifier)
+            (attribute_assign
+                (identifier)
+                (identifier))
+            (attribute_assign
+                (identifier)
+                (identifier))))
+        (attribute
+            (attribute_call
+            (identifier)
+            (attribute_assign
+                (identifier)
+                (identifier))
+            (attribute_assign
+                (identifier)
+                (int_literal))))
         (parameter
           (identifier))
         (type
           (builtin_type)
-          (type
-            (int_literal)))))))
+          (generic_list
+            (type (int_literal))))))))
