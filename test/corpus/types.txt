@@ -155,9 +155,10 @@ extern fn x(x: uint<{1+2}>);
         (parameter
           (identifier))
         (type
-          (identifier)
-          (type
-            (binary_expression
-              (int_literal)
-              (op_add)
-              (int_literal))))))))
+          (builtin_type)
+          (generic_list
+            (type
+              (binary_expression
+                (int_literal)
+                (op_add)
+                (int_literal)))))))))

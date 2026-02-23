@@ -58,6 +58,26 @@ fn x() -> bool {
     1 || 2 `a` 3 || 4
 }
 
+fn x() -> bool {
+    0 +. 1
+}
+
+fn x() -> bool {
+    2 -. 1
+}
+
+fn x() -> bool {
+    1 *. 2
+}
+
+fn x() -> bool {
+    2 <<. 1
+}
+
+fn x() -> bool {
+    2 >>. 1
+}
+
 ---
 
 (source_file
@@ -266,5 +286,54 @@ fn x() -> bool {
           (int_literal)
           (op_logical_or)
           (int_literal)))))
-)
 
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_wadd)
+        (int_literal))))
+
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_wsub)
+        (int_literal))))
+
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_wmul)
+        (int_literal))))
+
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_wlshift)
+        (int_literal))))
+
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (type (builtin_type))
+    (block
+      (binary_expression
+        (int_literal)
+        (op_wrshift)
+        (int_literal))))
+)

@@ -54,3 +54,32 @@ fn a() {
           (identifier)
           (block (bool_literal))
           (block (bool_literal)))))))
+===
+If with let expression
+===
+
+fn a() {
+  if let Some(_) = x {
+    true
+  }
+  else {
+    false
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (if_expression
+        (positional_unpack
+          (identifier)
+          (identifier))
+        (identifier)
+        (block
+          (bool_literal))
+        (block
+          (bool_literal))))))

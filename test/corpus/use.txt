@@ -6,6 +6,27 @@ use a::b;
 
 (source_file
   (use
-    (scoped_identifier 
+    (scoped_identifier
       (identifier)
       (identifier))))
+
+===
+Tree use statement
+===
+use a::b::{c as d, e::f::G};
+---
+
+(source_file
+  (use
+    (scoped_identifier
+      (identifier)
+      (identifier))
+    (use_subtree
+      (identifier)
+      (use_as
+        (identifier))
+      (scoped_identifier
+        (scoped_identifier
+          (identifier)
+          (identifier))
+        (identifier)))))
