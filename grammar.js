@@ -171,9 +171,12 @@ module.exports = grammar({
             $.type,
             field('for', optional(seq('for', $.type))),
             '{',
-            repeat(seq(
-                optional($.visibility),
-                $.unit_definition)
+            repeat(choice(
+                $.type_alias,
+                seq(
+                    optional($.visibility),
+                    $.unit_definition)
+                )
             ),
             '}'
         ),
@@ -188,8 +191,18 @@ module.exports = grammar({
             )),
             optional($.where_clause),
             '{',
-            repeat($.unit_declaration),
+            repeat(choice(
+                $.associated_type,
+                $.unit_declaration
+            )),
             '}'
+        ),
+
+        associated_type: $ => seq(
+            'type',
+            $.identifier,
+            optional($.generic_parameters),
+            ';'
         ),
 
         type_alias: $ => seq(
@@ -597,6 +610,7 @@ module.exports = grammar({
 
         _pattern: $ => choice(
             $._scoped_or_raw_ident,
+            $.binding_pattern,
             $.int_literal,
             $.bool_literal,
             $.string_literal,
@@ -607,6 +621,7 @@ module.exports = grammar({
             $.positional_unpack
         ),
 
+        binding_pattern: $ => seq($.identifier, '@', $._pattern),
         tuple_pattern: $ => seq('(', sep($._pattern, ',', true), ')'),
         array_pattern: $ => seq('[', sep($._pattern, ',', true), ']'),
         named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),

@@ -250,6 +250,10 @@
           "named": true
         },
         {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
           "type": "bool_literal",
           "named": true
         },
@@ -413,6 +417,25 @@
         },
         {
           "type": "unary_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "associated_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "generic_parameters",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         }
       ]
@@ -785,6 +808,61 @@
         },
         {
           "type": "unary_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "binding_pattern",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_pattern",
+          "named": true
+        },
+        {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
+          "type": "bool_literal",
+          "named": true
+        },
+        {
+          "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "named_unpack",
+          "named": true
+        },
+        {
+          "type": "positional_unpack",
+          "named": true
+        },
+        {
+          "type": "scoped_identifier",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        },
+        {
+          "type": "tuple_pattern",
           "named": true
         }
       ]
@@ -1536,6 +1614,10 @@
           "named": true
         },
         {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -1675,6 +1757,10 @@
         },
         {
           "type": "type",
+          "named": true
+        },
+        {
+          "type": "type_alias",
           "named": true
         },
         {
@@ -1911,6 +1997,10 @@
           "named": true
         },
         {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -2035,6 +2125,10 @@
         "types": [
           {
             "type": "array_pattern",
+            "named": true
+          },
+          {
+            "type": "binding_pattern",
             "named": true
           },
           {
@@ -2200,6 +2294,10 @@
         },
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "binding_pattern",
           "named": true
         },
         {
@@ -2766,6 +2864,10 @@
           "named": true
         },
         {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
           "type": "bool_literal",
           "named": true
         },
@@ -3143,6 +3245,10 @@
           "named": true
         },
         {
+          "type": "binding_pattern",
+          "named": true
+        },
+        {
           "type": "bool_literal",
           "named": true
         },
@@ -3429,6 +3535,10 @@
         },
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "binding_pattern",
           "named": true
         },
         {
@@ -3821,6 +3931,10 @@
       "required": true,
       "types": [
         {
+          "type": "associated_type",
+          "named": true
+        },
+        {
           "type": "generic_parameters",
           "named": true
         },
@@ -4117,6 +4231,10 @@
       "types": [
         {
           "type": "array_pattern",
+          "named": true
+        },
+        {
+          "type": "binding_pattern",
           "named": true
         },
         {
