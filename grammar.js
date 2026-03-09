@@ -574,7 +574,7 @@ module.exports = grammar({
 
         parameter_list: $ => seq(
             '(',
-            optional(seq($.self, optional(','))),
+            optional(seq(optional('wire'), $.self, optional(','))),
             sep($.typed_parameter, ',', true),
             ')',
         ),
@@ -587,6 +587,7 @@ module.exports = grammar({
 
         typed_parameter: $ => seq(
             optional(repeat($.attribute)),
+            optional('wire'),
             $.parameter,
             ':',
             $.type
@@ -596,7 +597,7 @@ module.exports = grammar({
         self: _ => 'self',
 
         _pattern: $ => choice(
-            $._scoped_or_raw_ident,
+            seq(optional('wire'), $._scoped_or_raw_ident),
             $.int_literal,
             $.bool_literal,
             $.string_literal,

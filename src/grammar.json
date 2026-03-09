@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "spade",
   "rules": {
     "source_file": {
@@ -3405,6 +3406,18 @@
               "type": "SEQ",
               "members": [
                 {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "wire"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
                   "type": "SYMBOL",
                   "name": "self"
                 },
@@ -3555,6 +3568,18 @@
           ]
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "wire"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SYMBOL",
           "name": "parameter"
         },
@@ -3580,8 +3605,25 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_scoped_or_raw_ident"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "wire"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_scoped_or_raw_ident"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -4369,7 +4411,8 @@
     },
     "_identifier_impl": {
       "type": "PATTERN",
-      "value": "(r#)?[\\p{XID_Start}_]\\p{XID_Continue}*"
+      "value": "(r#)?[\\p{XID_Start}_]\\p{XID_Continue}*",
+      "flags": "u"
     },
     "identifier": {
       "type": "SYMBOL",
@@ -4541,6 +4584,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-

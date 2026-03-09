@@ -940,6 +940,7 @@
   {
     "type": "block_comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -2030,7 +2031,7 @@
     "named": true,
     "fields": {
       "pattern": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2072,6 +2073,10 @@
           {
             "type": "tuple_pattern",
             "named": true
+          },
+          {
+            "type": "wire",
+            "named": false
           }
         ]
       },
@@ -3707,6 +3712,7 @@
   {
     "type": "source_file",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -4976,7 +4982,8 @@
   },
   {
     "type": "doc_comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "else",
@@ -5048,7 +5055,8 @@
   },
   {
     "type": "line_comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "match",
@@ -5176,6 +5184,10 @@
   },
   {
     "type": "where",
+    "named": false
+  },
+  {
+    "type": "wire",
     "named": false
   },
   {

@@ -1,0 +1,56 @@
+===
+Wire in parameter
+===
+
+pipeline(10) x(wire clk: clock) {}
+
+---
+
+(source_file
+  (unit_definition
+    (type (int_literal))
+    (identifier)
+    (parameter_list
+  		(typed_parameter
+  			(parameter
+          (identifier))
+  			(type (builtin_type))))
+    (block)))
+
+
+===
+Wire in binding
+===
+
+pipeline(10) x() {
+	let wire x = 0;
+}
+
+---
+
+(source_file
+  (unit_definition
+    (type (int_literal))
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (identifier) (int_literal)))))
+
+===
+Wire in pattern
+===
+
+pipeline(10) x() {
+	let (wire x, wire y) = 0;
+}
+
+---
+
+(source_file
+  (unit_definition
+    (type (int_literal))
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding (tuple_pattern (identifier) (identifier)) (int_literal)))))
+
