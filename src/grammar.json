@@ -4369,7 +4369,7 @@
     },
     "_identifier_impl": {
       "type": "PATTERN",
-      "value": "(r#)?[\\p{XID_Start}_]\\p{XID_Continue}*"
+      "value": "(r#)?[\\p{XID_Start}_]\\p{XID_Continue}*(\\u{3F}|\\u{21}|(\\u{3F}\\u{21})|\\u{2048})?"
     },
     "identifier": {
       "type": "SYMBOL",
