@@ -2,7 +2,7 @@ const CHAR = token(/\^([!-\[]|[\]-~]|\\\\|\\e|\\n|\\r|\\s|\\t)/);
 const NUMBER = token(/-?[0-9]+/);
 const HEXNUMBER = token(/x[0-9A-F]+/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
-const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]:#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]:#|\\<>?,/]){0,14}/);
+const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]:#|\\<>?,/])*/);
 const COMMENT = token(/;.*/);
 
 module.exports = grammar({
@@ -250,6 +250,7 @@ module.exports = grammar({
 
     // Operators.
       
+    column: ($) => ":",
     dot: ($) => ".",
     quote: ($) => "'",
     backquote: ($) => "`",
@@ -271,7 +272,7 @@ module.exports = grammar({
     number: ($) => choice(NUMBER, HEXNUMBER),
     char: ($) => CHAR,
     string: ($) => STRING,
-    symbol: ($) => choice("nil", "T", "it", "self", SYMBOL),
+    symbol: ($) => choice("nil", "T", "it", "self", SYMBOL, seq(SYMBOL, $.column, SYMBOL)),
     wildcard: ($) => "_",
   },
 });

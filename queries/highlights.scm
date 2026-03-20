@@ -59,6 +59,7 @@
 [ "(" ")" ] @punctuation.bracket
 
 ;; Operators
+(column) @operator
 (dot) @operator
 (tilde) @operator
 (backquote) @operator

@@ -673,7 +673,17 @@
   {
     "type": "symbol",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "column",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "terminal",
@@ -930,6 +940,10 @@
   },
   {
     "type": "char",
+    "named": true
+  },
+  {
+    "type": "column",
     "named": true
   },
   {
