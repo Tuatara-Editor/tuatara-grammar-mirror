@@ -36,9 +36,22 @@
         }
       ]
     },
-    "directive": {
+    "directive_name": {
       "type": "PATTERN",
       "value": "\\w+"
+    },
+    "directive": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "directive_name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
     },
     "simple_directive": {
       "type": "SEQ",
@@ -224,11 +237,11 @@
     },
     "sq_string_content": {
       "type": "PATTERN",
-      "value": "[^\\']"
+      "value": "[^\\'$]+"
     },
     "dq_string_content": {
       "type": "PATTERN",
-      "value": "[^\\\"]"
+      "value": "[^\\\"$]+"
     },
     "string": {
       "type": "CHOICE",
@@ -760,3 +773,4 @@
   "inline": [],
   "supertypes": []
 }
+

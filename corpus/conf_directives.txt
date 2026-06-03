@@ -1,6 +1,6 @@
-==================
+================================================================================
 Conf Directive - Minimal Block
-==================
+================================================================================
 
 daemon            off;
 worker_processes  2;
@@ -34,68 +34,83 @@ http {
 
 }
 
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-    (directive)
+    (directive
+      (directive_name))
     (param
       (generic)))
   (simple_directive
-    (directive)
+    (directive
+      (directive_name))
     (param
       (number)))
   (simple_directive
-    (directive)
+    (directive
+      (directive_name))
     (param
       (generic)))
   (block_directive
-    (directive)
+    (directive
+      (directive_name))
     (block
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (generic)))
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (number)))))
   (simple_directive
-    (directive)
+    (directive
+      (directive_name))
     (param
       (generic))
     (param
       (generic)))
   (block_directive
-    (directive)
+    (directive
+      (directive_name))
     (block
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (generic)))
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (generic)))
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (generic)))
       (simple_directive
-        (directive)
+        (directive
+          (directive_name))
         (param
           (generic))
         (param
           (generic)))
       (block_directive
-        (directive)
+        (directive
+          (directive_name))
         (block
           (simple_directive
-            (directive)
+            (directive
+              (directive_name))
             (param
               (generic)))
           (simple_directive
-            (directive)
+            (directive
+              (directive_name))
             (param
               (ipv4))
             (param
@@ -103,7 +118,8 @@ http {
             (param
               (number)))
           (simple_directive
-            (directive)
+            (directive
+              (directive_name))
             (param
               (number))
             (param
@@ -115,11 +131,13 @@ http {
             (param
               (generic)))
           (block_directive
-            (directive)
+            (directive
+              (directive_name))
             (param
               (regex))
             (block
               (simple_directive
-                (directive)
+                (directive
+                  (directive_name))
                 (param
                   (generic))))))))))
