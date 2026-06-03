@@ -1,97 +1,98 @@
-==================
+================================================================================
 Simple Directive - Generic
-==================
+================================================================================
 
 load_module modules/ngx_http_js_module.so;
 
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-	name: (directive)
-	(param
-		(generic))))
+    name: (directive
+      (directive_name))
+    (param
+      (generic))))
 
-
-==================
+================================================================================
 Simple Directive - Number
-==================
+================================================================================
 
 listen 8080;
 
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-	name: (directive)
-	(param
-	  (number))))
+    name: (directive
+      (directive_name))
+    (param
+      (number))))
 
-
-==================
+================================================================================
 Simple Directive - Metric
-==================
+================================================================================
 
 client_header_buffer_size    1k;
 
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-	name: (directive)
-	(param
-	  (metric))))
+    name: (directive
+      (directive_name))
+    (param
+      (metric))))
 
-
-==================
+================================================================================
 Simple Directive - IPV4
-==================
+================================================================================
 
 proxy_pass         http://127.0.0.1/;
 
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-	name: (directive)
-	(param
+    name: (directive
+      (directive_name))
+    (param
       (uri
-		scheme: (scheme)
-		(ipv4)))
-	(param
-	  (regex))))
+        scheme: (scheme)
+        (ipv4)))
+    (param
+      (regex))))
 
-
-==================
+================================================================================
 Simple Directive - Set Variable
-==================
+================================================================================
 
 proxy_set_header X-Real-IP $remote_addr;
 
----
-
-	(conf
-	  (simple_directive
-		(directive)
-		(param
-		  (generic))
-		(param
-		  (variable))))
-
-
-==================
-Simple Directive - URI w/ Port and Variables
-==================
-
-error_page 497 301 =301 https://$host:10443$request_uri;
-
----
+--------------------------------------------------------------------------------
 
 (conf
   (simple_directive
-    name: (directive)
+    (directive
+      (directive_name))
     (param
-		(number))
+      (generic))
+    (param
+      (variable))))
+
+================================================================================
+Simple Directive - URI w/ Port and Variables
+================================================================================
+
+error_page 497 301 =301 https://$host:10443$request_uri;
+
+--------------------------------------------------------------------------------
+
+(conf
+  (simple_directive
+    name: (directive
+      (directive_name))
+    (param
+      (number))
     (param
       (number))
     (param
@@ -109,19 +110,51 @@ error_page 497 301 =301 https://$host:10443$request_uri;
     (param
       (variable))))
 
-
-==================
+================================================================================
 Simple Directive - Multi Generic
-==================
+================================================================================
 
 server_name   one.example.com  www.one.example.com;
+
+--------------------------------------------------------------------------------
+
+(conf
+  (simple_directive
+    name: (directive
+      (directive_name))
+    (param
+      (generic))
+    (param
+      (generic))))
+
+================================================================================
+Simple Directive - Quoted name
+================================================================================
+
+"server_name" foo;
 
 ---
 
 (conf
   (simple_directive
-	name: (directive)
-	(param
-	  (generic))
-	(param
-	  (generic))))
+    name: (directive
+      (string
+            (dq_string_content)))
+    (param
+      (generic))))
+
+================================================================================
+Simple Directive - String
+================================================================================
+
+server_name "foo";
+
+---
+
+(conf
+    (simple_directive
+    (directive
+        (directive_name))
+    (param
+        (string
+        (dq_string_content)))))

@@ -26,7 +26,8 @@ module.exports = grammar({
       $.lua_block_directive,
     ),
     
-    directive: $ => /\w+/,
+    directive_name: $ => /\w+/,
+    directive: $ => choice($.directive_name, $.string),
     
     simple_directive: $ => seq(
       field('name', $.directive),
@@ -109,8 +110,8 @@ module.exports = grammar({
     ////////////////////////////////////////
     // Quoted String Parsing Begins
     ////////////////////////////////////////
-    sq_string_content: $ => /[^\']/,
-    dq_string_content: $ => /[^\"]/,
+    sq_string_content: $ => /[^\'$]+/,
+    dq_string_content: $ => /[^\"$]+/,
     string: $ => choice(
       seq(
         '\'',
