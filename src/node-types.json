@@ -3891,6 +3891,10 @@
         {
           "type": "int_literal",
           "named": true
+        },
+        {
+          "type": "type",
+          "named": true
         }
       ]
     }

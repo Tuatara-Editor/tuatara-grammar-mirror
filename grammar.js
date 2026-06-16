@@ -643,7 +643,15 @@ module.exports = grammar({
         trait_expr: $ => sep1(
             seq(
                 $._base_type,
-                optional($.generic_list),
+                optional(
+                    choice(
+                        $.generic_list,
+                        // TODO: This is not quite right, _base_type should actually be $.type
+                        // but we get a conflict in impl blocks then, so for now we'll use base_type
+                        // and be happy
+                        seq('(', seq($.type), ')', optional(seq('->', $._base_type)))
+                    ),
+                ),
             ),
             '+',
             false
