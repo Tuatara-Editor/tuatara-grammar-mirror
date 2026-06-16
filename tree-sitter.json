@@ -10,7 +10,13 @@
         "sl"
       ],
       "injection-regex": "^slisp$",
-      "class-name": "TreeSitterSlisp"
+      "class-name": "TreeSitterSlisp",
+      "highlights": [
+        "queries/highlights.scm"
+      ],
+      "tags": [
+        "queries/tags.scm"
+      ]
     }
   ],
   "metadata": {

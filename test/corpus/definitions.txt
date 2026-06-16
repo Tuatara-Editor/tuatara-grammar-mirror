@@ -1,0 +1,121 @@
+================================================================================
+Function definition
+================================================================================
+
+(def main () (= 1 1))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (apply_stmt
+        (symbol)
+        (number)
+        (number)))))
+
+================================================================================
+Function definition with docstring and parameters
+================================================================================
+
+(def add (a b) "Add A and B." (+ a b))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol))
+        (decons_stmt
+          (symbol)))
+      (string)
+      (apply_stmt
+        (symbol)
+        (symbol)
+        (symbol)))))
+
+================================================================================
+Macro definition
+================================================================================
+
+(mac m (x) `(+ ,x 1))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (macro_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol)))
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (symbol)
+          (unquote_stmt
+            (unquote)
+            (symbol))
+          (number))))))
+
+================================================================================
+External definition
+================================================================================
+
+(ext write fd_write ((fd . integer) (buf . bytes)) "Write." integer)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type))
+      (string)
+      (external_type))))
+
+================================================================================
+Use module (global and select)
+================================================================================
+
+(use 'list '(iterators foldl map))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (use_module
+      (use_module_global
+        (quote)
+        (symbol))
+      (use_module_select
+        (quote)
+        (symbol)
+        (symbol)
+        (symbol)))))
+
+================================================================================
+Val definition
+================================================================================
+
+(val answer 42)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (val_definition
+      (symbol)
+      (number))))

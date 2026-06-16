@@ -5,14 +5,46 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
+        {
+          "type": "apply_stmt",
+          "named": true
+        },
         {
           "type": "backquote_stmt",
           "named": true
         },
         {
+          "type": "char",
+          "named": true
+        },
+        {
           "type": "dot",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
           "named": true
         },
         {
@@ -20,83 +52,7 @@
           "named": true
         },
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "backquote_dot_item",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "backquote_item",
-          "named": true
-        },
-        {
-          "type": "dot",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "backquote_item",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "backquote_list_or_terminal",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "backquote_list",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "backquote_dot_item",
-          "named": true
-        },
-        {
-          "type": "backquote_item",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "backquote_list_or_terminal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "backquote_list",
-          "named": true
-        },
-        {
-          "type": "terminal",
           "named": true
         },
         {
@@ -106,24 +62,9 @@
         {
           "type": "unquote_stmt",
           "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "backquote_or_simple_stmt",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "backquote_stmt",
-          "named": true
         },
         {
-          "type": "simple_stmt",
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -142,7 +83,47 @@
           "named": true
         },
         {
-          "type": "backquote_list_or_terminal",
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quasi_list",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -330,7 +311,59 @@
       "required": false,
       "types": [
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -356,7 +389,59 @@
       "required": false,
       "types": [
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -371,6 +456,18 @@
       "required": false,
       "types": [
         {
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
           "type": "decons_stmt",
           "named": true
         },
@@ -379,7 +476,47 @@
           "named": true
         },
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -394,15 +531,63 @@
       "required": true,
       "types": [
         {
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
           "type": "let_bindings",
           "named": true
         },
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
           "named": true
         },
         {
           "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -448,7 +633,59 @@
       "required": false,
       "types": [
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -483,45 +720,7 @@
     }
   },
   {
-    "type": "quote_dot_item",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "dot",
-          "named": true
-        },
-        {
-          "type": "quote_item",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "quote_item",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "quote_list_or_terminal",
-          "named": true
-        },
-        {
-          "type": "tilde_stmt",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "quote_list",
+    "type": "quasi_list",
     "named": true,
     "fields": {},
     "children": {
@@ -529,30 +728,51 @@
       "required": false,
       "types": [
         {
-          "type": "quote_dot_item",
+          "type": "backquote_stmt",
           "named": true
         },
         {
-          "type": "quote_item",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "quote_list_or_terminal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "quote_list",
+          "type": "char",
           "named": true
         },
         {
-          "type": "terminal",
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quasi_list",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -567,11 +787,51 @@
       "required": true,
       "types": [
         {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quasi_list",
+          "named": true
+        },
+        {
           "type": "quote",
           "named": true
         },
         {
-          "type": "quote_list_or_terminal",
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -595,41 +855,6 @@
         },
         {
           "type": "symbol",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "simple_stmt",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "apply_stmt",
-          "named": true
-        },
-        {
-          "type": "lambda_stmt",
-          "named": true
-        },
-        {
-          "type": "let_stmt",
-          "named": true
-        },
-        {
-          "type": "quote_stmt",
-          "named": true
-        },
-        {
-          "type": "special_stmt",
-          "named": true
-        },
-        {
-          "type": "terminal",
           "named": true
         }
       ]
@@ -664,7 +889,59 @@
       "required": false,
       "types": [
         {
-          "type": "tilde_or_backquote_or_simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -679,57 +956,7 @@
       "required": false,
       "types": [
         {
-          "type": "column",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "terminal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "char",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "symbol",
-          "named": true
-        },
-        {
-          "type": "wildcard",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "tilde_or_backquote_or_simple_stmt",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "backquote_or_simple_stmt",
-          "named": true
-        },
-        {
-          "type": "tilde_stmt",
+          "type": "colon",
           "named": true
         }
       ]
@@ -744,11 +971,63 @@
       "required": true,
       "types": [
         {
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
           "type": "backquote_stmt",
           "named": true
         },
         {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
           "type": "tilde",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -794,11 +1073,63 @@
       "required": true,
       "types": [
         {
-          "type": "simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
           "named": true
         },
         {
           "type": "unquote_splice",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -813,11 +1144,63 @@
       "required": true,
       "types": [
         {
-          "type": "simple_stmt",
+          "type": "apply_stmt",
+          "named": true
+        },
+        {
+          "type": "backquote_stmt",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "lambda_stmt",
+          "named": true
+        },
+        {
+          "type": "let_stmt",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "special_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
           "named": true
         },
         {
           "type": "unquote",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -904,7 +1287,43 @@
           "named": true
         },
         {
-          "type": "quote_list_or_terminal",
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quasi_list",
+          "named": true
+        },
+        {
+          "type": "quote_stmt",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "unquote_stmt",
+          "named": true
+        },
+        {
+          "type": "wildcard",
           "named": true
         }
       ]
@@ -943,7 +1362,7 @@
     "named": true
   },
   {
-    "type": "column",
+    "type": "colon",
     "named": true
   },
   {

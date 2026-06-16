@@ -1,14 +1,21 @@
-const CHAR = token(/\^([!-\[]|[\]-~]|\\\\|\\e|\\n|\\r|\\s|\\t)/);
+const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\enrst])/);
 const NUMBER = token(/-?[0-9]+/);
 const HEXNUMBER = token(/x[0-9A-F]+/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
-const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]:#|\\<>?,/])*/);
+const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
 const COMMENT = token(/;.*/);
 
 module.exports = grammar({
   name: "slisp",
 
-  extras: ($) => [/(\s|\f)/, $.comment],
+  extras: ($) => [/\s/, $.comment],
+
+  // Keyword extraction: keywords (if, let, \, def, nil, ...) are recognized as
+  // such only where the grammar expects them; everywhere else they lex as plain
+  // symbols. This lets reserved names appear verbatim as data inside quotes and
+  // quasiquote templates (e.g. the `\` skeleton of a constructed lambda).
+
+  word: ($) => $._word,
 
   rules: {
     source_file: ($) => repeat(choice($.top_level_stmt, $.comment)),
@@ -39,8 +46,8 @@ module.exports = grammar({
           field("signature", $.signature),
           optional(field("docstring", $.string)),
           field("return_type", $.external_type),
-          ")"
-        )
+          ")",
+        ),
       ),
 
     function_definition: ($) =>
@@ -52,11 +59,11 @@ module.exports = grammar({
           field("name", $.symbol),
           field("parameters", $.parameters),
           optional(field("docstring", $.string)),
-          repeat($.tilde_or_backquote_or_simple_stmt),
-          ")"
-        )
+          repeat($._statement),
+          ")",
+        ),
       ),
-      
+
     macro_definition: ($) =>
       prec(
         1,
@@ -66,9 +73,9 @@ module.exports = grammar({
           field("name", $.symbol),
           field("parameters", $.parameters),
           optional(field("docstring", $.string)),
-          repeat($.tilde_or_backquote_or_simple_stmt),
-          ")"
-        )
+          repeat($._statement),
+          ")",
+        ),
       ),
 
     external_type: ($) => choice("bytes", "integer", "string", "void"),
@@ -76,12 +83,7 @@ module.exports = grammar({
     parameters: ($) =>
       choice(
         $.symbol,
-        seq(
-          "(",
-          repeat($.decons_stmt),
-          optional(seq($.dot, $.symbol)),
-          ")"
-        ),
+        seq("(", repeat($.decons_stmt), optional(seq($.dot, $.symbol)), ")"),
       ),
 
     signature: ($) =>
@@ -96,99 +98,65 @@ module.exports = grammar({
           "(",
           "use",
           repeat(choice($.use_module_global, $.use_module_select)),
-          ")"
-        )
+          ")",
+        ),
       ),
 
     use_module_global: ($) => seq($.quote, $.symbol),
     use_module_select: ($) => seq($.quote, "(", repeat($.symbol), ")"),
 
-    // Val definition.
-    
+    // Val definition. The value is data, bound verbatim.
+
     val_definition: ($) =>
-      seq(
-        "(",
-        "val",
-        field("name", $.symbol),
-        choice($.quote_list_or_terminal, $.backquote_stmt),
-        ")",
-      ),
-
-
-    // Statements, including ~() and `().
-
-    tilde_or_backquote_or_simple_stmt: ($) =>
-      choice(
-        $.tilde_stmt,
-        $.backquote_or_simple_stmt,
-      ),
-
-    // Statements, including `().
-
-    backquote_or_simple_stmt: ($) =>
-      choice(
-        $.backquote_stmt,
-        $.simple_stmt,
-      ),
+      prec(1, seq("(", "val", field("name", $.symbol), $._quasi, ")")),
 
     // Statements.
+    //
+    // slisp is structurally uniform: '`,@~ are prefix operators that apply to
+    // any form. A statement is an evaluated form: a recognized special form
+    // (if/prog/let/\), a generic application, a prefixed form, or a terminal.
 
-    simple_stmt: ($) =>
+    _statement: ($) =>
       choice(
-        $.apply_stmt,
-        $.let_stmt,
         $.special_stmt,
+        $.let_stmt,
         $.lambda_stmt,
+        $.apply_stmt,
         $.quote_stmt,
-        $.terminal,
+        $.backquote_stmt,
+        $.unquote_stmt,
+        $.unquote_splice_stmt,
+        $.tilde_stmt,
+        $._terminal,
       ),
 
-    // Apply statement.
+    // Application statement.
 
     apply_stmt: ($) =>
-      seq(
-        "(",
-        $.symbol,
-        repeat($.tilde_or_backquote_or_simple_stmt),
-        optional(seq($.dot, $.backquote_stmt)),
-        ")",
-      ),
+      seq("(", repeat($._statement), optional(seq($.dot, $._statement)), ")"),
 
     // Special form "let" statement.
 
     let_bindings: ($) =>
       seq(
         "(",
-        repeat(
-          seq(
-            "(",
-            $.decons_stmt,
-            optional($.dot),
-            $.tilde_or_backquote_or_simple_stmt,
-            ")",
-          ),
-        ),
+        repeat(seq("(", $.decons_stmt, optional($.dot), $._statement, ")")),
         ")",
       ),
-    
+
     let_stmt: ($) =>
       seq(
         "(",
         "let",
         choice($.tilde_stmt, $.let_bindings),
-        repeat($.tilde_or_backquote_or_simple_stmt),
-        ")"
+        repeat($._statement),
+        ")",
       ),
 
     // Keyword statements.
 
     special_stmt: ($) =>
-      seq(
-        "(",
-        choice("if", "prog"),
-        repeat($.tilde_or_backquote_or_simple_stmt),
-        ")"
-      ),
+      seq("(", choice("if", "prog"), repeat($._statement), ")"),
 
     // Lambda statements.
 
@@ -199,58 +167,53 @@ module.exports = grammar({
           "(",
           "\\",
           field("parameters", $.parameters),
-          repeat($.tilde_or_backquote_or_simple_stmt),
-          ")"
-        )
+          repeat($._statement),
+          ")",
+        ),
       ),
 
     // Deconstruction statement.
 
     decons_stmt: ($) => choice($.symbol, $.decons_list),
-    decons_list: ($) => seq("(", repeat($.decons_item), optional($.decons_dot_item), ")"),
+    decons_list: ($) =>
+      seq("(", repeat($.decons_item), optional($.decons_dot_item), ")"),
     decons_dot_item: ($) => seq(".", $.decons_item),
     decons_item: ($) => choice($.symbol, $.wildcard, $.decons_list),
 
-    // '() statement.
+    // Quasiquote data.
+    //
+    // The body of a quote or quasiquote is a template: literal data, recursively
+    // built from generic lists and terminals, with no special-form structure.
+    // Only the escapes — ,() ,@() ~() — return to the statement grammar and are
+    // therefore highlighted as the code they evaluate to.
 
-    quote_stmt: ($) => seq($.quote, $.quote_list_or_terminal),
-    
-    quote_list: ($) => seq("(", repeat($.quote_item), optional($.quote_dot_item), ")"),
-    quote_dot_item: ($) => seq($.dot, $.quote_item),
-    quote_item: ($) => choice($.tilde_stmt, $.quote_list_or_terminal),
-
-    quote_list_or_terminal: ($) =>
+    _quasi: ($) =>
       choice(
-        $.quote_list,
-        $.terminal,
-      ),
-
-    // ~() statement.
-
-    tilde_stmt: ($) => seq($.tilde, $.backquote_stmt),
-
-    // `() statement.
-
-    backquote_stmt: ($) => seq($.backquote, $.backquote_list_or_terminal),
-    
-    backquote_list_or_terminal: ($) =>
-      choice(
-        $.backquote_list,
-        $.terminal,
+        $.quasi_list,
+        $.quote_stmt,
+        $.backquote_stmt,
         $.unquote_stmt,
         $.unquote_splice_stmt,
+        $.tilde_stmt,
+        $._terminal,
       ),
 
-    backquote_list: ($) => seq("(", repeat($.backquote_item), optional($.backquote_dot_item), ")"),
-    backquote_dot_item: ($) => seq($.dot, $.backquote_item),
-    backquote_item: ($) => choice($.tilde_stmt, $.backquote_list_or_terminal),
+    quasi_list: ($) =>
+      seq("(", repeat($._quasi), optional(seq($.dot, $._quasi)), ")"),
 
-    unquote_stmt: ($) => seq($.unquote, $.simple_stmt),
-    unquote_splice_stmt: ($) => seq($.unquote_splice, $.simple_stmt),
+    // Prefix operators.
+    //
+    // ' and ` open a template; , ,@ and ~ open an evaluated statement.
+
+    quote_stmt: ($) => seq($.quote, $._quasi),
+    backquote_stmt: ($) => seq($.backquote, $._quasi),
+    unquote_stmt: ($) => seq($.unquote, $._statement),
+    unquote_splice_stmt: ($) => seq($.unquote_splice, $._statement),
+    tilde_stmt: ($) => seq($.tilde, $._statement),
 
     // Operators.
-      
-    column: ($) => ":",
+
+    colon: ($) => ":",
     dot: ($) => ".",
     quote: ($) => "'",
     backquote: ($) => "`",
@@ -260,19 +223,16 @@ module.exports = grammar({
 
     // Terminal.
 
-    terminal: ($) =>
-      choice(
-        $.number,
-        $.char,
-        $.string,
-        $.symbol,
-        $.wildcard,
-      ),
+    _terminal: ($) =>
+      choice($.number, $.char, $.string, $.symbol, $.wildcard),
 
     number: ($) => choice(NUMBER, HEXNUMBER),
     char: ($) => CHAR,
     string: ($) => STRING,
-    symbol: ($) => choice("nil", "T", "it", "self", SYMBOL, seq(SYMBOL, $.column, SYMBOL)),
+    symbol: ($) =>
+      choice("nil", "T", "it", "self", $._word, seq($._word, $.colon, $._word)),
     wildcard: ($) => "_",
+
+    _word: ($) => SYMBOL,
   },
 });

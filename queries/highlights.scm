@@ -7,6 +7,9 @@
 ;; Apply
 (apply_stmt . (symbol) @function)
 
+;; Quasiquote template head (constructed application)
+(quasi_list . (symbol) @function)
+
 ;; Use module
 [ "use" ] @keyword
 
@@ -59,7 +62,7 @@
 [ "(" ")" ] @punctuation.bracket
 
 ;; Operators
-(column) @operator
+(colon) @operator
 (dot) @operator
 (tilde) @operator
 (backquote) @operator

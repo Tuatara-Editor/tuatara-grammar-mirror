@@ -1,0 +1,119 @@
+================================================================================
+Quote
+================================================================================
+
+(def f () '(1 2 3))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (quote_stmt
+        (quote)
+        (quasi_list
+          (number)
+          (number)
+          (number))))))
+
+================================================================================
+Quote with unquote reads without error
+================================================================================
+
+(def f () '(a ,b))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (quote_stmt
+        (quote)
+        (quasi_list
+          (symbol)
+          (unquote_stmt
+            (unquote)
+            (symbol)))))))
+
+================================================================================
+Backquote with unquote and splice
+================================================================================
+
+(mac m (x xs) `(list ,x ,@xs))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (macro_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol))
+        (decons_stmt
+          (symbol)))
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (symbol)
+          (unquote_stmt
+            (unquote)
+            (symbol))
+          (unquote_splice_stmt
+            (unquote_splice)
+            (symbol)))))))
+
+================================================================================
+Backquote exposes code structure for highlighting
+================================================================================
+
+(mac m (c t) `(if ,(eval c) (run t) (skip)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (macro_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol))
+        (decons_stmt
+          (symbol)))
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (symbol)
+          (unquote_stmt
+            (unquote)
+            (apply_stmt
+              (symbol)
+              (symbol)))
+          (quasi_list
+            (symbol)
+            (symbol))
+          (quasi_list
+            (symbol)))))))
+
+================================================================================
+Tilde read-time evaluation
+================================================================================
+
+(def f () ~(gen 3))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (tilde_stmt
+        (tilde)
+        (apply_stmt
+          (symbol)
+          (number))))))

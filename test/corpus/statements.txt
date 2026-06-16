@@ -1,0 +1,144 @@
+================================================================================
+If statement
+================================================================================
+
+(def f (n) (if (= n 0) 1 (* n (f (- n 1)))))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol)))
+      (special_stmt
+        (apply_stmt
+          (symbol)
+          (symbol)
+          (number))
+        (number)
+        (apply_stmt
+          (symbol)
+          (symbol)
+          (apply_stmt
+            (symbol)
+            (apply_stmt
+              (symbol)
+              (symbol)
+              (number))))))))
+
+================================================================================
+Prog statement
+================================================================================
+
+(def f () (prog (g) (h)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (special_stmt
+        (apply_stmt
+          (symbol))
+        (apply_stmt
+          (symbol))))))
+
+================================================================================
+Let statement
+================================================================================
+
+(def f () (let ((a . 1) (b . 2)) (+ a b)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (let_stmt
+        (let_bindings
+          (decons_stmt
+            (symbol))
+          (dot)
+          (number)
+          (decons_stmt
+            (symbol))
+          (dot)
+          (number))
+        (apply_stmt
+          (symbol)
+          (symbol)
+          (symbol))))))
+
+================================================================================
+Lambda statement
+================================================================================
+
+(def f () (\ (x) (* x x)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (lambda_stmt
+        (parameters
+          (decons_stmt
+            (symbol)))
+        (apply_stmt
+          (symbol)
+          (symbol)
+          (symbol))))))
+
+================================================================================
+Application
+================================================================================
+
+(def f () (foo 1 2 3))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (apply_stmt
+        (symbol)
+        (number)
+        (number)
+        (number)))))
+
+================================================================================
+Deconstructing parameters
+================================================================================
+
+(def f ((a . b) _ . rest) a)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (decons_list
+            (decons_item
+              (symbol))
+            (decons_dot_item
+              (decons_item
+                (symbol)))))
+        (decons_stmt
+          (symbol))
+        (dot)
+        (symbol))
+      (symbol))))
