@@ -47,6 +47,7 @@
 [ "\\" ] @keyword
 
 (lambda_stmt parameters: (parameters (symbol) @variable.parameter))
+(lambda_stmt docstring: (string) @comment)
 
 ;; Decons bindings.
 (decons_stmt (symbol) @variable.parameter)

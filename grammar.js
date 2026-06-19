@@ -167,6 +167,7 @@ module.exports = grammar({
           "(",
           "\\",
           field("parameters", $.parameters),
+          optional(field("docstring", $.string)),
           repeat($._statement),
           ")",
         ),
