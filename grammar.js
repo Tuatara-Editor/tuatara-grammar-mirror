@@ -700,7 +700,7 @@ module.exports = grammar({
         ),
 
         // TODO: Same regex as spade
-        _identifier_impl: _$ => /(r#)?[\p{XID_Start}_]\p{XID_Continue}*/u,
+        _identifier_impl: _$ => /(r#)?[\p{XID_Start}_]\p{XID_Continue}*(\u{3F}|\u{21}|(\u{3F}\u{21})|\u{2048})?/u,
         identifier: $ => $._identifier_impl,
 
         scoped_identifier: $ => seq(
