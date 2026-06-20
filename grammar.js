@@ -171,9 +171,12 @@ module.exports = grammar({
             $.type,
             field('for', optional(seq('for', $.type))),
             '{',
-            repeat(seq(
-                optional($.visibility),
-                $.unit_definition)
+            repeat(choice(
+                $.type_alias,
+                seq(
+                    optional($.visibility),
+                    $.unit_definition)
+                )
             ),
             '}'
         ),
@@ -188,8 +191,18 @@ module.exports = grammar({
             )),
             optional($.where_clause),
             '{',
-            repeat($.unit_declaration),
+            repeat(choice(
+                $.associated_type,
+                $.unit_declaration
+            )),
             '}'
+        ),
+
+        associated_type: $ => seq(
+            'type',
+            $.identifier,
+            optional($.generic_parameters),
+            ';'
         ),
 
         type_alias: $ => seq(
