@@ -598,6 +598,7 @@ module.exports = grammar({
 
         _pattern: $ => choice(
             seq(optional('wire'), $._scoped_or_raw_ident),
+            $.binding_pattern,
             $.int_literal,
             $.bool_literal,
             $.string_literal,
@@ -608,6 +609,7 @@ module.exports = grammar({
             $.positional_unpack
         ),
 
+        binding_pattern: $ => seq($.identifier, '@', $._pattern),
         tuple_pattern: $ => seq('(', sep($._pattern, ',', true), ')'),
         array_pattern: $ => seq('[', sep($._pattern, ',', true), ']'),
         named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),
@@ -643,15 +645,11 @@ module.exports = grammar({
         trait_expr: $ => sep1(
             seq(
                 $._base_type,
-                optional(
-                    choice(
-                        $.generic_list,
-                        // TODO: This is not quite right, _base_type should actually be $.type
-                        // but we get a conflict in impl blocks then, so for now we'll use base_type
-                        // and be happy
-                        seq('(', seq($.type), ')', optional(seq('->', $._base_type)))
-                    ),
-                ),
+                optional($.generic_list),
+                // TODO: This is not quite right, _base_type should actually be $.type
+                // but we get a conflict in impl blocks then, so for now we'll use base_type
+                // and be happy
+                optional(seq('(', seq($.type), ')', optional(seq('->', $._base_type))))
             ),
             '+',
             false
@@ -736,7 +734,7 @@ module.exports = grammar({
         // https://github.com/tree-sitter/tree-sitter/discussions/2094#discussioncomment-5082953
         block_comment: $ => seq(
             "/*",
-            repeat(choice(/.|\n|\r/)),
+            repeat(/.|\n|\r/),
             "*/"
         ),
     }
