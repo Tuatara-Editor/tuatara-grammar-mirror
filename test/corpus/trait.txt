@@ -3,6 +3,7 @@ trait definition
 ===
 
 trait T<X> {
+    type Type;
 	fn function();
 	entity entity();
 }
@@ -13,5 +14,6 @@ trait T<X> {
 	(trait
 		(identifier)
 		(generic_parameters (generic_param (identifier)))
+		(associated_type (identifier))
 		(unit_declaration (identifier) (parameter_list))
 		(unit_declaration (identifier) (parameter_list))))

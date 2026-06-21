@@ -18,6 +18,29 @@ fn a() {
 
 
 ===
+Binding pattern
+===
+
+fn a() {
+  let x @ y = 0;
+  x
+}
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (binding_pattern
+          (identifier)
+          (identifier))
+        (int_literal))
+      (identifier))))
+
+
+===
 Integer pattern
 ===
 

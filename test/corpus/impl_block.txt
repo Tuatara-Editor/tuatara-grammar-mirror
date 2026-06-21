@@ -111,3 +111,24 @@ impl<#uint ISize> [F; N] {
           (identifier))
         (type
           (identifier))))))
+
+
+===
+Impl block with associated types
+===
+
+impl Trout for uint<N> {
+    type ASSOCIATION = bool;
+}
+---
+(source_file
+  (impl
+    (type
+      (identifier))
+    for: (type
+      (builtin_type)
+      (generic_list
+        (type (identifier))))
+    (type_alias
+      (identifier)
+      (identifier))))
