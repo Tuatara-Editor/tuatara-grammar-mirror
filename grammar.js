@@ -18,6 +18,32 @@ module.exports = grammar({
 
     extras: $ => [/\s/, $.doc_comment, $.line_comment, $.block_comment],
 
+    reserved: {
+        global: $ => [
+            'pipeline',
+            'stage',
+            'entity',
+            'trait',
+            'impl',
+            'for',
+            'fn',
+            'enum',
+            'struct',
+            'wire',
+            'mod',
+            'type',
+            'use',
+            'as',
+            'assert',
+            'inv',
+            'pub',
+            'where',
+            'gen',
+            'extern',
+            'unsafe',
+        ],
+    },
+
     rules: {
         source_file: $ => repeat($._item),
 
