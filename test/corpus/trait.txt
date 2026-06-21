@@ -5,7 +5,7 @@ trait definition
 trait T<X> {
     type Type;
 	fn function();
-	entity entity();
+	entity r#entity();
 }
 
 ---

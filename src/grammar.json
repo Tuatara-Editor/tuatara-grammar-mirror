@@ -1,6 +1,7 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "spade",
+  "word": "_identifier_impl",
   "rules": {
     "source_file": {
       "type": "REPEAT",
@@ -320,12 +321,12 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "fn"
+              "type": "SYMBOL",
+              "name": "_fn_start"
             },
             {
-              "type": "STRING",
-              "value": "entity"
+              "type": "SYMBOL",
+              "name": "_entity_start"
             },
             {
               "type": "SYMBOL",
@@ -4752,6 +4753,10 @@
   "supertypes": [],
   "reserved": {
     "global": [
+      {
+        "type": "STRING",
+        "value": "__builtin__"
+      },
       {
         "type": "STRING",
         "value": "pipeline"

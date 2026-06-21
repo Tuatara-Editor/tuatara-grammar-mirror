@@ -44,6 +44,8 @@ module.exports = grammar({
         ],
     },
 
+    word: $ => $._identifier_impl,
+
     rules: {
         source_file: $ => repeat($._item),
 
@@ -117,8 +119,8 @@ module.exports = grammar({
 
         _unit_head: $ => seq(
             choice(
-                'fn',
-                'entity',
+                $._fn_start,
+                $._entity_start,
                 $._pipeline_start
             ),
             $.identifier,
