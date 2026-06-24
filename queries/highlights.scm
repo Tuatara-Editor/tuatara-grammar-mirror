@@ -82,3 +82,6 @@
 
 ;; Highlight variable names used in anamorphic macros.
 [ "it" "self" ] @variable.builtin
+
+;; Highlight generated symbols (#name) used for macro hygiene.
+(gensym) @variable.special

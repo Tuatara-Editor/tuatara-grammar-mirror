@@ -24,6 +24,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -88,6 +92,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -157,6 +165,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "symbol",
           "named": true
         },
@@ -196,6 +208,10 @@
       "types": [
         {
           "type": "decons_list",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -323,6 +339,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -411,6 +431,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -486,6 +510,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -550,6 +578,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -655,6 +687,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -750,6 +786,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
@@ -802,6 +842,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -911,6 +955,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -990,6 +1038,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -1095,6 +1147,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "lambda_stmt",
           "named": true
         },
@@ -1163,6 +1219,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "gensym",
           "named": true
         },
         {
@@ -1301,6 +1361,10 @@
           "named": true
         },
         {
+          "type": "gensym",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
@@ -1387,6 +1451,10 @@
   {
     "type": "ext",
     "named": false
+  },
+  {
+    "type": "gensym",
+    "named": true
   },
   {
     "type": "if",

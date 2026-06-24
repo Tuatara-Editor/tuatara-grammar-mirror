@@ -3,6 +3,7 @@ const NUMBER = token(/-?[0-9]+/);
 const HEXNUMBER = token(/x[0-9A-F]+/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
 const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
+const GENSYM = token(prec(1, /#([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/));
 const COMMENT = token(/;.*/);
 
 module.exports = grammar({
@@ -175,11 +176,11 @@ module.exports = grammar({
 
     // Deconstruction statement.
 
-    decons_stmt: ($) => choice($.symbol, $.decons_list),
+    decons_stmt: ($) => choice($.symbol, $.gensym, $.decons_list),
     decons_list: ($) =>
       seq("(", repeat($.decons_item), optional($.decons_dot_item), ")"),
     decons_dot_item: ($) => seq(".", $.decons_item),
-    decons_item: ($) => choice($.symbol, $.wildcard, $.decons_list),
+    decons_item: ($) => choice($.symbol, $.gensym, $.wildcard, $.decons_list),
 
     // Quasiquote data.
     //
@@ -225,13 +226,14 @@ module.exports = grammar({
     // Terminal.
 
     _terminal: ($) =>
-      choice($.number, $.char, $.string, $.symbol, $.wildcard),
+      choice($.number, $.char, $.string, $.symbol, $.gensym, $.wildcard),
 
     number: ($) => choice(NUMBER, HEXNUMBER),
     char: ($) => CHAR,
     string: ($) => STRING,
     symbol: ($) =>
       choice("nil", "T", "it", "self", $._word, seq($._word, $.colon, $._word)),
+    gensym: ($) => GENSYM,
     wildcard: ($) => "_",
 
     _word: ($) => SYMBOL,

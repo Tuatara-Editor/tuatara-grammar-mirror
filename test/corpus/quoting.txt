@@ -117,3 +117,55 @@ Tilde read-time evaluation
         (apply_stmt
           (symbol)
           (number))))))
+
+================================================================================
+Generated symbols (#name) in a macro template
+================================================================================
+
+(mac m () `(\ (#k) (#k ,it)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (macro_definition
+      (symbol)
+      (parameters)
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (symbol)
+          (quasi_list
+            (gensym))
+          (quasi_list
+            (gensym)
+            (unquote_stmt
+              (unquote)
+              (symbol))))))))
+
+================================================================================
+Quote composed with unquote and splice
+================================================================================
+
+(def f () `(',x ',@y))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters)
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (quote_stmt
+            (quote)
+            (unquote_stmt
+              (unquote)
+              (symbol)))
+          (quote_stmt
+            (quote)
+            (unquote_splice_stmt
+              (unquote_splice)
+              (symbol))))))))

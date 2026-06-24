@@ -725,6 +725,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "gensym"
+        },
+        {
+          "type": "SYMBOL",
           "name": "decons_list"
         }
       ]
@@ -780,6 +784,10 @@
         {
           "type": "SYMBOL",
           "name": "symbol"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "gensym"
         },
         {
           "type": "SYMBOL",
@@ -979,6 +987,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "gensym"
+        },
+        {
+          "type": "SYMBOL",
           "name": "wildcard"
         }
       ]
@@ -1057,6 +1069,17 @@
           ]
         }
       ]
+    },
+    "gensym": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "#([a-zA-Z0-9]|[!@$%&*_+\\-={}\\[\\]#|\\\\<>?,/])*"
+        }
+      }
     },
     "wildcard": {
       "type": "STRING",
