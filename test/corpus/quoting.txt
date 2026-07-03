@@ -119,6 +119,54 @@ Tilde read-time evaluation
           (number))))))
 
 ================================================================================
+Tilde splice in statement position
+================================================================================
+
+(def f (x)
+  (match x
+    ~@(gen 3)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (symbol)
+      (parameters
+        (decons_stmt
+          (symbol)))
+      (apply_stmt
+        (symbol)
+        (symbol)
+        (tilde_splice_stmt
+          (tilde_splice)
+          (apply_stmt
+            (symbol)
+            (number)))))))
+
+================================================================================
+Tilde splice in a quasiquote template
+================================================================================
+
+(val v `(a ~@(gen 3)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (val_definition
+      (symbol)
+      (backquote_stmt
+        (backquote)
+        (quasi_list
+          (symbol)
+          (tilde_splice_stmt
+            (tilde_splice)
+            (apply_stmt
+              (symbol)
+              (number))))))))
+
+================================================================================
 Generated symbols (#name) in a macro template
 ================================================================================
 

@@ -347,6 +347,51 @@
           }
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "ampersand"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "("
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "symbol"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "dot"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "external_type"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ")"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": ")"
         }
@@ -497,6 +542,10 @@
         {
           "type": "SYMBOL",
           "name": "tilde_stmt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
         },
         {
           "type": "SYMBOL",
@@ -828,6 +877,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
+        },
+        {
+          "type": "SYMBOL",
           "name": "_terminal"
         }
       ]
@@ -938,6 +991,23 @@
         }
       ]
     },
+    "tilde_splice_stmt": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_statement"
+        }
+      ]
+    },
+    "ampersand": {
+      "type": "STRING",
+      "value": "&"
+    },
     "colon": {
       "type": "STRING",
       "value": ":"
@@ -965,6 +1035,10 @@
     "tilde": {
       "type": "STRING",
       "value": "~"
+    },
+    "tilde_splice": {
+      "type": "STRING",
+      "value": "~@"
     },
     "_terminal": {
       "type": "CHOICE",

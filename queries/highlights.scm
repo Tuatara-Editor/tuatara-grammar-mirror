@@ -63,9 +63,11 @@
 [ "(" ")" ] @punctuation.bracket
 
 ;; Operators
+(ampersand) @operator
 (colon) @operator
 (dot) @operator
 (tilde) @operator
+(tilde_splice) @operator
 (backquote) @operator
 (quote) @operator
 (unquote) @operator

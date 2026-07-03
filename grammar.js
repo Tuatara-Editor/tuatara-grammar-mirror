@@ -88,7 +88,17 @@ module.exports = grammar({
       ),
 
     signature: ($) =>
-      seq("(", repeat(seq("(", $.symbol, $.dot, $.external_type, ")")), ")"),
+      seq(
+        "(",
+        repeat(seq("(", $.symbol, $.dot, $.external_type, ")")),
+        optional(
+          seq(
+            $.ampersand,
+            repeat(seq("(", $.symbol, $.dot, $.external_type, ")")),
+          ),
+        ),
+        ")",
+      ),
 
     // Use module definition.
 
@@ -113,8 +123,8 @@ module.exports = grammar({
 
     // Statements.
     //
-    // slisp is structurally uniform: '`,@~ are prefix operators that apply to
-    // any form. A statement is an evaluated form: a recognized special form
+    // slisp is structurally uniform: ' ` , ,@ ~ ~@ are prefix operators that
+    // apply to any form. A statement is an evaluated form: a recognized special form
     // (if/prog/let/\), a generic application, a prefixed form, or a terminal.
 
     _statement: ($) =>
@@ -128,6 +138,7 @@ module.exports = grammar({
         $.unquote_stmt,
         $.unquote_splice_stmt,
         $.tilde_stmt,
+        $.tilde_splice_stmt,
         $._terminal,
       ),
 
@@ -186,8 +197,8 @@ module.exports = grammar({
     //
     // The body of a quote or quasiquote is a template: literal data, recursively
     // built from generic lists and terminals, with no special-form structure.
-    // Only the escapes — ,() ,@() ~() — return to the statement grammar and are
-    // therefore highlighted as the code they evaluate to.
+    // Only the escapes — ,() ,@() ~() ~@() — return to the statement grammar
+    // and are therefore highlighted as the code they evaluate to.
 
     _quasi: ($) =>
       choice(
@@ -197,6 +208,7 @@ module.exports = grammar({
         $.unquote_stmt,
         $.unquote_splice_stmt,
         $.tilde_stmt,
+        $.tilde_splice_stmt,
         $._terminal,
       ),
 
@@ -205,16 +217,18 @@ module.exports = grammar({
 
     // Prefix operators.
     //
-    // ' and ` open a template; , ,@ and ~ open an evaluated statement.
+    // ' and ` open a template; , ,@ ~ and ~@ open an evaluated statement.
 
     quote_stmt: ($) => seq($.quote, $._quasi),
     backquote_stmt: ($) => seq($.backquote, $._quasi),
     unquote_stmt: ($) => seq($.unquote, $._statement),
     unquote_splice_stmt: ($) => seq($.unquote_splice, $._statement),
     tilde_stmt: ($) => seq($.tilde, $._statement),
+    tilde_splice_stmt: ($) => seq($.tilde_splice, $._statement),
 
     // Operators.
 
+    ampersand: ($) => "&",
     colon: ($) => ":",
     dot: ($) => ".",
     quote: ($) => "'",
@@ -222,6 +236,7 @@ module.exports = grammar({
     unquote: ($) => ",",
     unquote_splice: ($) => ",@",
     tilde: ($) => "~",
+    tilde_splice: ($) => "~@",
 
     // Terminal.
 

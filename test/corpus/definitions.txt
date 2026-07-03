@@ -87,6 +87,36 @@ External definition
       (external_type))))
 
 ================================================================================
+External definition with a variadic boundary
+================================================================================
+
+(ext open nil
+  ((path . string) (flags . integer) & (mode . integer))
+  "Open or create a file at PATH with FLAGS and MODE."
+  integer)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type)
+        (ampersand)
+        (symbol)
+        (dot)
+        (external_type))
+      (string)
+      (external_type))))
+
+================================================================================
 Use module (global and select)
 ================================================================================
 
