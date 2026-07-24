@@ -1,6 +1,6 @@
 const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\enrst])/);
-const NUMBER = token(/-?[0-9]+/);
-const HEXNUMBER = token(/x[0-9A-F]+/);
+const NUMBER = token(/-?[0-9][0-9_]*/);
+const HEXNUMBER = token(/x[0-9a-fA-F][0-9a-fA-F_]*/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
 const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
 const GENSYM = token(prec(1, /#([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/));

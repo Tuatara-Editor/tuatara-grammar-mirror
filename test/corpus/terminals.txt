@@ -92,3 +92,25 @@ Wildcard and it
           (symbol)
           (dot)
           (symbol))))))
+
+================================================================================
+Grouped numbers
+================================================================================
+
+(def main () (foo 1_000_000 -45_000 x1F_FF x1_fa xDE_AD_BE_EF x1Fg))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      name: (symbol)
+      parameters: (parameters)
+      (apply_stmt
+        (symbol)
+        (number)
+        (number)
+        (number)
+        (number)
+        (number)
+        (symbol)))))
