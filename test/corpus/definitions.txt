@@ -149,3 +149,84 @@ Val definition
     (val_definition
       (symbol)
       (number))))
+
+================================================================================
+External with sized widths
+================================================================================
+
+(ext toupper nil ((c . i32)) i32)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type))
+      (external_type))))
+
+================================================================================
+External with a named out struct
+================================================================================
+
+(ext clock_gettime nil
+  ((id . i32) (res . (out (struct (sec . i64) (nsec . i64)))))
+  "Read clock ID, answering (status sec nsec)."
+  i32)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type
+          (out_type
+            (external_type
+              (struct_type
+                (symbol)
+                (dot)
+                (external_type)
+                (symbol)
+                (dot)
+                (external_type))))))
+      (string)
+      (external_type))))
+
+================================================================================
+External with a tilde-spliced type
+================================================================================
+
+(ext clock_settime nil
+  ((id . i32) (spec . ~timespec))
+  i32)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type
+          (tilde_stmt
+            (tilde)
+            (symbol))))
+      (external_type))))

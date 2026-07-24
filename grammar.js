@@ -79,7 +79,42 @@ module.exports = grammar({
         ),
       ),
 
-    external_type: ($) => choice("bytes", "integer", "string", "void"),
+    external_type: ($) =>
+      choice(
+        "bytes",
+        "i8",
+        "i16",
+        "i32",
+        "i64",
+        "integer",
+        "string",
+        "u8",
+        "u16",
+        "u32",
+        "u64",
+        "void",
+        $.struct_type,
+        $.out_type,
+        $.tilde_stmt,
+      ),
+
+    struct_type: ($) =>
+      seq(
+        "(",
+        "struct",
+        repeat1(
+          seq(
+            "(",
+            field("name", $.symbol),
+            $.dot,
+            field("type", $.external_type),
+            ")",
+          ),
+        ),
+        ")",
+      ),
+
+    out_type: ($) => seq("(", "out", $.external_type, ")"),
 
     parameters: ($) =>
       choice(
