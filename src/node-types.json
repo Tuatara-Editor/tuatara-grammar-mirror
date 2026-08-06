@@ -1721,10 +1721,6 @@
     "named": true
   },
   {
-    "type": "self",
-    "named": false
-  },
-  {
     "type": "string",
     "named": false
   },

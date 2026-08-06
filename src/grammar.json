@@ -1236,10 +1236,6 @@
           "value": "it"
         },
         {
-          "type": "STRING",
-          "value": "self"
-        },
-        {
           "type": "SYMBOL",
           "name": "_word"
         },

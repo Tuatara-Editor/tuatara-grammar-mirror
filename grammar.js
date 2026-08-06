@@ -282,7 +282,7 @@ module.exports = grammar({
     char: ($) => CHAR,
     string: ($) => STRING,
     symbol: ($) =>
-      choice("nil", "T", "it", "self", $._word, seq($._word, $.colon, $._word)),
+      choice("nil", "T", "it", $._word, seq($._word, $.colon, $._word)),
     gensym: ($) => GENSYM,
     wildcard: ($) => "_",
 
