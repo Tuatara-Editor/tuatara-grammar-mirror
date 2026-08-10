@@ -7,7 +7,7 @@ test *args: regen
     tree-sitter test {{ args }}
 
 # Launch `tree-sitter parse` after a rebuild
-parse *args="examples/all-items.just": regen
+parse *args: regen
     tree-sitter parse {{ args }}
 
 # Launch a playground
