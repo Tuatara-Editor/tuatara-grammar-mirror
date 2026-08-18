@@ -15,6 +15,7 @@
 
 (use_module_global (quote) . (symbol) @namespace)
 (use_module_select (quote) . (symbol) @namespace)
+(use_item_group . (symbol) @namespace)
 
 ;; Val definition
 [ "val" ] @keyword

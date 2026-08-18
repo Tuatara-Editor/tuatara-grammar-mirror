@@ -1123,7 +1123,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
@@ -1481,6 +1481,25 @@
     }
   },
   {
+    "type": "use_item_group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "use_item_group",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "use_module",
     "named": true,
     "fields": {},
@@ -1532,6 +1551,10 @@
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "use_item_group",
           "named": true
         }
       ]

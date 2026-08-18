@@ -149,7 +149,13 @@ module.exports = grammar({
       ),
 
     use_module_global: ($) => seq($.quote, $.symbol),
-    use_module_select: ($) => seq($.quote, "(", repeat($.symbol), ")"),
+    use_module_select: ($) => seq($.quote, "(", repeat($._use_item), ")"),
+
+    // A use item is a leaf name or a nested group recursing under the
+    // enclosing prefix with its head as the next segment.
+
+    _use_item: ($) => choice($.symbol, $.use_item_group),
+    use_item_group: ($) => seq("(", $.symbol, repeat($._use_item), ")"),
 
     // Val definition. The value is data, bound verbatim.
 
@@ -282,7 +288,7 @@ module.exports = grammar({
     char: ($) => CHAR,
     string: ($) => STRING,
     symbol: ($) =>
-      choice("nil", "T", "it", $._word, seq($._word, $.colon, $._word)),
+      choice("nil", "T", "it", $._word, seq($._word, repeat1(seq($.colon, $._word)))),
     gensym: ($) => GENSYM,
     wildcard: ($) => "_",
 

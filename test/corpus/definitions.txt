@@ -137,6 +137,52 @@ Use module (global and select)
         (symbol)))))
 
 ================================================================================
+Use module with a hierarchical path
+================================================================================
+
+(use 'std:list '(std:lang cond match))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (use_module
+      (use_module_global
+        (quote)
+        (symbol
+          (colon)))
+      (use_module_select
+        (quote)
+        (symbol
+          (colon))
+        (symbol)
+        (symbol)))))
+
+================================================================================
+Use module with nested items
+================================================================================
+
+(use '(std io (list len) (containers (tree put))))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (use_module
+      (use_module_select
+        (quote)
+        (symbol)
+        (symbol)
+        (use_item_group
+          (symbol)
+          (symbol))
+        (use_item_group
+          (symbol)
+          (use_item_group
+            (symbol)
+            (symbol)))))))
+
+================================================================================
 Val definition
 ================================================================================
 
