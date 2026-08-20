@@ -4,6 +4,20 @@
 ;; Let binding
 [ "let" ] @keyword
 
+;; Builtin operators. The list mirrors the reader's operator enum; it comes
+;; before the apply-head rules so it wins where earlier patterns take
+;; precedence (e.g. Helix).
+((symbol) @function.builtin
+  (#any-of? @function.builtin
+    "apply"
+    "+" "-" "*" "/" "%" ">=" ">" "<=" "<"
+    "and" "=" "<>" "not" "or"
+    "bitand" "bitnot" "bitor" "bitxor"
+    "car" "cdr" "conc" "cons"
+    "at" "bytes" "chr" "str" "sym" "unpack"
+    "byt?" "chr?" "num?" "lst?" "nil?" "str?" "sym?" "tru?" "wld?"
+    "panic"))
+
 ;; Apply
 (apply_stmt . (symbol) @function)
 

@@ -1081,7 +1081,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 4:
       if (lookahead == '"') ADVANCE(29);
-      if (lookahead == '\\') ADVANCE(9);
+      if (lookahead == '\\') ADVANCE(8);
       if (lookahead != 0) ADVANCE(4);
       END_STATE();
     case 5:
@@ -1111,16 +1111,10 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == ' ') SKIP(6);
       END_STATE();
     case 7:
-      if (lookahead == '\\') ADVANCE(8);
+      if (lookahead == '\\') ADVANCE(9);
       if (('!' <= lookahead && lookahead <= '~')) ADVANCE(28);
       END_STATE();
     case 8:
-      if (lookahead == '\\' ||
-          lookahead == 'e' ||
-          lookahead == 'n' ||
-          ('r' <= lookahead && lookahead <= 't')) ADVANCE(28);
-      END_STATE();
-    case 9:
       if (lookahead == '"' ||
           lookahead == '0' ||
           lookahead == '\\' ||
@@ -1128,6 +1122,13 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == 'n' ||
           lookahead == 'r' ||
           lookahead == 't') ADVANCE(4);
+      END_STATE();
+    case 9:
+      if (lookahead == '0' ||
+          lookahead == '\\' ||
+          lookahead == 'e' ||
+          lookahead == 'n' ||
+          ('r' <= lookahead && lookahead <= 't')) ADVANCE(28);
       END_STATE();
     case 10:
       ACCEPT_TOKEN(ts_builtin_sym_end);

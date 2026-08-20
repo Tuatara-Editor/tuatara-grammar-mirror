@@ -1,4 +1,4 @@
-const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\enrst])/);
+const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\0enrst])/);
 const NUMBER = token(/-?[0-9][0-9_]*/);
 const HEXNUMBER = token(/x[0-9a-fA-F][0-9a-fA-F_]*/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
