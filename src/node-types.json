@@ -1796,6 +1796,10 @@
     "named": false
   },
   {
+    "type": "value",
+    "named": false
+  },
+  {
     "type": "void",
     "named": false
   },

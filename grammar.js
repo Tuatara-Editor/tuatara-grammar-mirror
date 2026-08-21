@@ -92,6 +92,7 @@ module.exports = grammar({
         "u16",
         "u32",
         "u64",
+        "value",
         "void",
         $.struct_type,
         $.out_type,

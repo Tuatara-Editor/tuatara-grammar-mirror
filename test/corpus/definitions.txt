@@ -216,6 +216,32 @@ External with sized widths
       (external_type))))
 
 ================================================================================
+External with value arguments and return
+================================================================================
+
+(ext ffi-invoke nil
+  ((stub . i64) (args . value))
+  "Invoke interned stub STUB over the ARGS list."
+  value)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (symbol)
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type))
+      (string)
+      (external_type))))
+
+================================================================================
 External with a named out struct
 ================================================================================
 
