@@ -1,3 +1,5 @@
+set fallback
+
 alias t := test
 alias p := parse
 alias w := wasm
