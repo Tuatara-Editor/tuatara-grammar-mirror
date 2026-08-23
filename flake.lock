@@ -1,23 +1,5 @@
 {
   "nodes": {
-    "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1770562336,
@@ -36,23 +18,7 @@
     },
     "root": {
       "inputs": {
-        "flake-utils": "flake-utils",
         "tree-sitter": "tree-sitter"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
       }
     },
     "tree-sitter": {
@@ -60,16 +26,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1783850746,
-        "narHash": "sha256-YXnmVM90sEH8kqgqCygpeCAyvggMIsv+oXi0SJOvMRM=",
+        "lastModified": 1787474899,
+        "narHash": "sha256-W+43VmpHihq651eeKoECtxCSQyTGEv9ySMdmPwDFVhM=",
         "owner": "tree-sitter",
         "repo": "tree-sitter",
-        "rev": "64402de2857cc197ecc4ca3bc144ea91fda7e72e",
+        "rev": "d97971e24500218865c05ed1febdee2acf41bae1",
         "type": "github"
       },
       "original": {
         "owner": "tree-sitter",
-        "ref": "v0.26.11",
+        "ref": "v0.26.13",
         "repo": "tree-sitter",
         "type": "github"
       }
