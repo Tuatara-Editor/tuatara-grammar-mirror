@@ -13,10 +13,9 @@
     "+" "-" "*" "/" "%" ">=" ">" "<=" "<"
     "and" "=" "<>" "not" "or"
     "bitand" "bitnot" "bitor" "bitxor"
-    "at" "len" "pack" "set"
     "car" "cdr" "conc" "cons"
     "bytes" "chr" "num" "str" "sym" "unpack"
-    "arr?" "byt?" "chr?" "num?" "lst?" "nil?" "str?" "sym?" "tru?" "wld?"
+    "byt?" "chr?" "num?" "lst?" "nil?" "str?" "sym?" "tru?" "wld?"
     "panic"))
 
 ;; Apply
