@@ -14,7 +14,7 @@
     "and" "=" "<>" "not" "or"
     "bitand" "bitnot" "bitor" "bitxor"
     "car" "cdr" "conc" "cons"
-    "bytes" "chr" "num" "str" "sym" "unpack"
+    "bytes" "chr" "num" "slice" "str" "sym" "unpack"
     "byt?" "chr?" "num?" "lst?" "nil?" "str?" "sym?" "tru?" "wld?"
     "panic"))
 
