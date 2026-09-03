@@ -75,10 +75,10 @@
           },
           {
             "type": "FIELD",
-            "name": "symbol",
+            "name": "scope",
             "content": {
               "type": "SYMBOL",
-              "name": "symbol"
+              "name": "external_scope"
             }
           },
           {
@@ -240,6 +240,61 @@
         ]
       }
     },
+    "external_scope": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "quote"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "library",
+              "content": {
+                "type": "SYMBOL",
+                "name": "symbol"
+              }
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "FIELD",
+                  "name": "library",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "symbol"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "dot"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "symbol",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "symbol"
+                  }
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "external_type": {
       "type": "CHOICE",
       "members": [
@@ -269,7 +324,19 @@
         },
         {
           "type": "STRING",
+          "value": "pointer"
+        },
+        {
+          "type": "STRING",
+          "value": "pointers"
+        },
+        {
+          "type": "STRING",
           "value": "string"
+        },
+        {
+          "type": "STRING",
+          "value": "strings"
         },
         {
           "type": "STRING",

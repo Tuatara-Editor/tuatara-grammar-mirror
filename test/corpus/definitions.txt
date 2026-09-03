@@ -67,7 +67,7 @@ Macro definition
 External definition
 ================================================================================
 
-(ext write fd_write ((fd . integer) (buf . bytes)) "Write." integer)
+(ext write '(c . fd_write) ((fd . integer) (buf . bytes)) "Write." integer)
 
 --------------------------------------------------------------------------------
 
@@ -75,7 +75,11 @@ External definition
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol)
+        (dot)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -90,7 +94,7 @@ External definition
 External definition with a variadic boundary
 ================================================================================
 
-(ext open nil
+(ext open 'c
   ((path . string) (flags . integer) & (mode . integer))
   "Open or create a file at PATH with FLAGS and MODE."
   integer)
@@ -101,7 +105,9 @@ External definition with a variadic boundary
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -200,7 +206,7 @@ Val definition
 External with sized widths
 ================================================================================
 
-(ext toupper nil ((c . i32)) i32)
+(ext toupper 'c ((c . i32)) i32)
 
 --------------------------------------------------------------------------------
 
@@ -208,7 +214,9 @@ External with sized widths
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -219,7 +227,7 @@ External with sized widths
 External with value arguments and return
 ================================================================================
 
-(ext ffi-invoke nil
+(ext ffi-invoke 'c
   ((stub . i64) (args . value))
   "Invoke interned stub STUB over the ARGS list."
   value)
@@ -230,7 +238,9 @@ External with value arguments and return
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -245,7 +255,7 @@ External with value arguments and return
 External with a named out struct
 ================================================================================
 
-(ext clock_gettime nil
+(ext clock_gettime 'c
   ((id . i32) (res . (out (struct (sec . i64) (nsec . i64)))))
   "Read clock ID, answering (status sec nsec)."
   i32)
@@ -256,7 +266,9 @@ External with a named out struct
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -280,7 +292,7 @@ External with a named out struct
 External with a tilde-spliced type
 ================================================================================
 
-(ext clock_settime nil
+(ext clock_settime 'c
   ((id . i32) (spec . ~timespec))
   i32)
 
@@ -290,7 +302,9 @@ External with a tilde-spliced type
   (top_level_stmt
     (external_definition
       (symbol)
-      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
       (signature
         (symbol)
         (dot)
@@ -301,4 +315,64 @@ External with a tilde-spliced type
           (tilde_stmt
             (tilde)
             (symbol))))
+      (external_type))))
+
+================================================================================
+External under a library scope with pointer types
+================================================================================
+
+(ext context-create '(LLVM . LLVMContextCreate)
+  ()
+  "Create an LLVM context."
+  pointer)
+
+(ext execv 'c
+  ((path . string) (argv . pointers))
+  i32)
+
+(ext execvp 'c
+  ((path . string) (argv . strings))
+  i32)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (external_scope
+        (quote)
+        (symbol)
+        (dot)
+        (symbol))
+      (signature)
+      (string)
+      (external_type)))
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type))
+      (external_type)))
+  (top_level_stmt
+    (external_definition
+      (symbol)
+      (external_scope
+        (quote)
+        (symbol))
+      (signature
+        (symbol)
+        (dot)
+        (external_type)
+        (symbol)
+        (dot)
+        (external_type))
       (external_type))))

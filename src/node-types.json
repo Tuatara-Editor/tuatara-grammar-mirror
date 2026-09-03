@@ -268,6 +268,16 @@
           }
         ]
       },
+      "scope": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "external_scope",
+            "named": true
+          }
+        ]
+      },
       "signature": {
         "multiple": false,
         "required": true,
@@ -277,8 +287,14 @@
             "named": true
           }
         ]
-      },
-      "symbol": {
+      }
+    }
+  },
+  {
+    "type": "external_scope",
+    "named": true,
+    "fields": {
+      "library": {
         "multiple": false,
         "required": true,
         "types": [
@@ -287,7 +303,31 @@
             "named": true
           }
         ]
+      },
+      "symbol": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "symbol",
+            "named": true
+          }
+        ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "quote",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1736,6 +1776,14 @@
     "named": false
   },
   {
+    "type": "pointer",
+    "named": false
+  },
+  {
+    "type": "pointers",
+    "named": false
+  },
+  {
     "type": "prog",
     "named": false
   },
@@ -1750,6 +1798,10 @@
   {
     "type": "string",
     "named": true
+  },
+  {
+    "type": "strings",
+    "named": false
   },
   {
     "type": "struct",

@@ -43,7 +43,7 @@ module.exports = grammar({
           "(",
           "ext",
           field("name", $.symbol),
-          field("symbol", $.symbol),
+          field("scope", $.external_scope),
           field("signature", $.signature),
           optional(field("docstring", $.string)),
           field("return_type", $.external_type),
@@ -79,6 +79,24 @@ module.exports = grammar({
         ),
       ),
 
+    // External scope: the library the symbol lives in, quoted, either alone
+    // (the C symbol is the definition's name) or paired with the C symbol.
+
+    external_scope: ($) =>
+      seq(
+        $.quote,
+        choice(
+          field("library", $.symbol),
+          seq(
+            "(",
+            field("library", $.symbol),
+            $.dot,
+            field("symbol", $.symbol),
+            ")",
+          ),
+        ),
+      ),
+
     external_type: ($) =>
       choice(
         "bytes",
@@ -87,7 +105,10 @@ module.exports = grammar({
         "i32",
         "i64",
         "integer",
+        "pointer",
+        "pointers",
         "string",
+        "strings",
         "u8",
         "u16",
         "u32",
