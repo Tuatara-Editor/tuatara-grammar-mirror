@@ -134,3 +134,26 @@ Grouped numbers
         (number)
         (number)
         (symbol)))))
+
+================================================================================
+Symbols continue with @ but never lead with it
+================================================================================
+
+(def main () (foo a@b ,@rest ~@more))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      name: (symbol)
+      parameters: (parameters)
+      (apply_stmt
+        (symbol)
+        (symbol)
+        (unquote_splice_stmt
+          (unquote_splice)
+          (symbol))
+        (tilde_splice_stmt
+          (tilde_splice)
+          (symbol))))))

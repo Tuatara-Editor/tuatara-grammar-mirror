@@ -2,7 +2,9 @@ const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\0enrst])/);
 const NUMBER = token(/-?[0-9][0-9_]*/);
 const HEXNUMBER = token(/x[0-9a-fA-F][0-9a-fA-F_]*/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
-const SYMBOL = token(/([a-zA-Z]|[!@$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
+// A symbol never leads with @, the second char of the splice sigils, nor with
+// a digit or a comma; all three may continue one.
+const SYMBOL = token(/([a-zA-Z]|[!$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
 const GENSYM = token(prec(1, /#([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/));
 const COMMENT = token(/;.*/);
 

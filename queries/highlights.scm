@@ -21,8 +21,12 @@
 ;; Apply
 (apply_stmt . (symbol) @function)
 
-;; Quasiquote template head (constructed application)
-(quasi_list . (symbol) @function)
+;; Template data. A symbol directly under a quote, a backquote or a template
+;; list is literal structure, the hole subtrees alone being code, so it reads
+;; as a symbol datum rather than as a binding or a call.
+(quote_stmt (symbol) @string.special.symbol)
+(backquote_stmt (symbol) @string.special.symbol)
+(quasi_list (symbol) @string.special.symbol)
 
 ;; Use module
 [ "use" ] @keyword
@@ -88,12 +92,14 @@
 (ampersand) @operator
 (colon) @operator
 (dot) @operator
-(tilde) @operator
-(tilde_splice) @operator
-(backquote) @operator
-(quote) @operator
-(unquote) @operator
-(unquote_splice) @operator
+
+;; Sigils. The quote and the backquote open a template; a hole — an unquote,
+;; a splice, a tilde — returns to code. Both scopes fall back on
+;; punctuation.special, so a theme without the leaf still sets the sigils
+;; apart from the operators, and one with it can tell a hole from the
+;; template it opens.
+[ (quote) (backquote) ] @punctuation.special
+[ (unquote) (unquote_splice) (tilde) (tilde_splice) ] @punctuation.special.hole
 
 ;; Highlight wildcard as constant
 (wildcard) @constant.builtin

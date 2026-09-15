@@ -1042,6 +1042,11 @@ static const TSStateId ts_primary_state_ids[STATE_COUNT] = {
   [216] = 189,
 };
 
+static const TSCharacterRange sym__word_character_set_1[] = {
+  {'!', '!'}, {'#', '&'}, {'*', '+'}, {'-', '-'}, {'/', '/'}, {'<', '?'}, {'A', ']'}, {'_', '_'},
+  {'a', '}'},
+};
+
 static bool ts_lex(TSLexer *lexer, TSStateId state) {
   START_LEXER();
   eof = lexer->eof(lexer);
@@ -1068,7 +1073,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('\t' <= lookahead && lookahead <= '\r') ||
           lookahead == ' ') SKIP(0);
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(26);
-      if (('!' <= lookahead && lookahead <= '}')) ADVANCE(32);
+      if (('!' <= lookahead && lookahead <= '?') ||
+          ('A' <= lookahead && lookahead <= '}')) ADVANCE(32);
       END_STATE();
     case 1:
       ADVANCE_MAP(
@@ -1089,7 +1095,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('\t' <= lookahead && lookahead <= '\r') ||
           lookahead == ' ') SKIP(1);
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(26);
-      if (('!' <= lookahead && lookahead <= '}')) ADVANCE(32);
+      if (('!' <= lookahead && lookahead <= '?') ||
+          ('A' <= lookahead && lookahead <= '}')) ADVANCE(32);
       END_STATE();
     case 2:
       ADVANCE_MAP(
@@ -1111,7 +1118,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == ' ') SKIP(2);
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(26);
       if (('!' <= lookahead && lookahead <= '/') ||
-          ('<' <= lookahead && lookahead <= '}')) ADVANCE(32);
+          ('<' <= lookahead && lookahead <= '?') ||
+          ('A' <= lookahead && lookahead <= '}')) ADVANCE(32);
       END_STATE();
     case 3:
       ADVANCE_MAP(
@@ -1128,7 +1136,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == ' ') SKIP(3);
       if (('!' <= lookahead && lookahead <= '+') ||
           ('-' <= lookahead && lookahead <= '/') ||
-          ('<' <= lookahead && lookahead <= ']') ||
+          ('<' <= lookahead && lookahead <= '?') ||
+          ('A' <= lookahead && lookahead <= ']') ||
           lookahead == '_' ||
           ('a' <= lookahead && lookahead <= '}')) ADVANCE(32);
       END_STATE();
@@ -1146,14 +1155,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == ';') ADVANCE(11);
       if (('\t' <= lookahead && lookahead <= '\r') ||
           lookahead == ' ') SKIP(5);
-      if (lookahead == '!' ||
-          ('$' <= lookahead && lookahead <= '&') ||
-          lookahead == '*' ||
-          lookahead == '+' ||
-          ('-' <= lookahead && lookahead <= '/') ||
-          ('<' <= lookahead && lookahead <= ']') ||
-          lookahead == '_' ||
-          ('a' <= lookahead && lookahead <= '}')) ADVANCE(32);
+      if (set_contains(sym__word_character_set_1, 9, lookahead)) ADVANCE(32);
       END_STATE();
     case 6:
       if (lookahead == '&') ADVANCE(16);
@@ -1755,7 +1757,7 @@ static const TSLexerMode ts_lex_modes[STATE_COUNT] = {
   [146] = {.lex_state = 3},
   [147] = {.lex_state = 6},
   [148] = {.lex_state = 6},
-  [149] = {.lex_state = 3},
+  [149] = {.lex_state = 0},
   [150] = {.lex_state = 6},
   [151] = {.lex_state = 0},
   [152] = {.lex_state = 0},
