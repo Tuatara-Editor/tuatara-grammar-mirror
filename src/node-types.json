@@ -1563,13 +1563,9 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "quote",
-          "named": true
-        },
         {
           "type": "symbol",
           "named": true
@@ -1583,12 +1579,8 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
-        {
-          "type": "quote",
-          "named": true
-        },
         {
           "type": "symbol",
           "named": true

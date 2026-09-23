@@ -172,8 +172,11 @@ module.exports = grammar({
         ),
       ),
 
-    use_module_global: ($) => seq($.quote, $.symbol),
-    use_module_select: ($) => seq($.quote, "(", repeat($._use_item), ")"),
+    // A use group is written bare: nothing evaluates a use form, so no quote
+    // guards it.
+
+    use_module_global: ($) => $.symbol,
+    use_module_select: ($) => seq("(", repeat($._use_item), ")"),
 
     // A use item is a leaf name or a nested group recursing under the
     // enclosing prefix with its head as the next segment.

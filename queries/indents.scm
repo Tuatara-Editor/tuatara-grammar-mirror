@@ -1,59 +1,89 @@
 ;; Indentation, after slfmt's layout.
 ;;
-;; slfmt breaks a list by keeping its head on the open line and putting every
-;; other child on a line of its own, two columns past the open paren when the
-;; head is a name and under the head itself when it is not. A let aligns its
-;; bindings under the first one, and a list of pairs hugs its first pair and
-;; aligns the rest under it.
+;; slfmt starts every continuation line at a node's column, never at an offset
+;; from a paren: a broken list continues under its head, one column past its
+;; paren, a plain call packing its arguments from the head's line wraps under
+;; the first of them, a let aligns its bindings under the first one, and only
+;; a top-level form, which nothing encloses, indents its body two columns in.
 ;;
-;; Helix indents a scope one unit past the line the scope opens on, not past
-;; its paren, so a form that starts its line indents exactly as slfmt does and
-;; one opening mid-line, or behind a quote sigil, lands a column or more off;
-;; the formatter settles those on save. An alignment is to a node's own column,
-;; so the let bindings and the lists headed by a list land exactly.
+;; Helix aligns to a node's start column exactly and lets the innermost
+;; alignment win, dropping every indent level under it, so each list below
+;; carries exactly one alignment of its own and a line lands where the
+;; innermost list containing it says, however the lists nest and whatever
+;; sigil or padded dot sits in front of them. A query names one parent kind
+;; per pattern, so each rule repeats over the four list kinds: a call, a
+;; template, and the two use groups.
 
-;; Special forms and definitions: the body two columns in.
+;; Top-level forms: the body two columns in.
 [
   (external_definition)
   (function_definition)
-  (lambda_stmt)
-  (let_stmt)
   (macro_definition)
-  (special_stmt)
-  (struct_type)
   (use_module)
-  (use_item_group)
   (val_definition)
 ] @indent
 
-;; A quoted use group: slfmt puts its items two past the paren, which sits a
-;; column behind the quote, so one level from the line lands under the module
-;; name. The extra level puts them past it instead, a column beyond slfmt's,
-;; the nearest a two-space unit reaches.
-(use_module_select) @indent @indent.always
+;; Special forms: under the keyword.
+(lambda_stmt "\\" @anchor) @align
+(let_stmt "let" @anchor) @align
+(out_type "out" @anchor) @align
+(special_stmt ["if" "prog"] @anchor) @align
+(struct_type "struct" @anchor) @align
 
-;; A filled use group, its names packed from the head's line: the wrapped
-;; names under the first one. A group whose head stands alone keeps the
-;; indent above, the alignment overriding it only where it matches.
-((use_item_group . (symbol) @head . (_) @anchor) @align
-  (#same-line? @head @anchor))
-((use_module_select . (symbol) @head . (_) @anchor) @align
-  (#same-line? @head @anchor))
-
-;; A call or a template headed by a name: the arguments two columns in.
-(apply_stmt . (symbol)) @indent
-(apply_stmt . (gensym)) @indent
-(quasi_list . (symbol)) @indent
-(quasi_list . (gensym)) @indent
-
-;; A call or a template headed by anything else, a list of pairs among them:
-;; the rest under the head.
+;; A list headed by anything but a name: under its head.
 ((apply_stmt . (_) @anchor) @align
   (#not-kind-eq? @anchor "symbol")
   (#not-kind-eq? @anchor "gensym"))
 ((quasi_list . (_) @anchor) @align
   (#not-kind-eq? @anchor "symbol")
   (#not-kind-eq? @anchor "gensym"))
+
+;; A list headed by a name standing alone on its line: under the head.
+((apply_stmt . [(symbol) (gensym)] @anchor . (_) @next) @align
+  (#not-same-line? @anchor @next))
+((quasi_list . [(symbol) (gensym)] @anchor . (_) @next) @align
+  (#not-same-line? @anchor @next))
+((use_item_group . (symbol) @anchor . (_) @next) @align
+  (#not-same-line? @anchor @next))
+((use_module_select . (symbol) @anchor . (_) @next) @align
+  (#not-same-line? @anchor @next))
+
+;; A list holding its head alone, the one a new line is typed into: under
+;; the head.
+(apply_stmt . [(symbol) (gensym)] @anchor .) @align
+(quasi_list . [(symbol) (gensym)] @anchor .) @align
+(use_item_group . (symbol) @anchor .) @align
+(use_module_select . (symbol) @anchor .) @align
+
+;; A special form written as a call or a template, keeping its test, subject,
+;; name or parameters on the head's line: under the head.
+((apply_stmt . (symbol) @anchor . (_) @next) @align
+  (#same-line? @anchor @next)
+  (#any-of? @anchor
+    "\\" "cond" "def" "ext" "if" "if-match" "let" "let*" "mac" "match" "task"
+    "unless" "unless-match" "val" "when" "when-match"))
+((quasi_list . (symbol) @anchor . (_) @next) @align
+  (#same-line? @anchor @next)
+  (#any-of? @anchor
+    "\\" "cond" "def" "ext" "if" "if-match" "let" "let*" "mac" "match" "task"
+    "unless" "unless-match" "val" "when" "when-match"))
+
+;; A plain call or a use group packed from the head's line: under the first
+;; argument.
+((apply_stmt . [(symbol) (gensym)] @head . (_) @anchor) @align
+  (#same-line? @head @anchor)
+  (#not-any-of? @head
+    "\\" "cond" "def" "ext" "if" "if-match" "let" "let*" "mac" "match" "task"
+    "unless" "unless-match" "val" "when" "when-match"))
+((quasi_list . [(symbol) (gensym)] @head . (_) @anchor) @align
+  (#same-line? @head @anchor)
+  (#not-any-of? @head
+    "\\" "cond" "def" "ext" "if" "if-match" "let" "let*" "mac" "match" "task"
+    "unless" "unless-match" "val" "when" "when-match"))
+((use_item_group . (symbol) @head . (_) @anchor) @align
+  (#same-line? @head @anchor))
+((use_module_select . (symbol) @head . (_) @anchor) @align
+  (#same-line? @head @anchor))
 
 ;; Let bindings: each under the first binding's open paren.
 (let_bindings "(" . "(" @anchor) @align
@@ -64,6 +94,3 @@
 ;; Parameters and deconstructions: the rest under the first name.
 (parameters . (_) @anchor) @align
 (decons_list . (_) @anchor) @align
-
-;; A paren opening its own line closes the form: back to the form's column.
-")" @outdent

@@ -126,7 +126,7 @@ External definition with a variadic boundary
 Use module (global and select)
 ================================================================================
 
-(use 'list '(iterators foldl map))
+(use list (iterators foldl map))
 
 --------------------------------------------------------------------------------
 
@@ -134,10 +134,8 @@ Use module (global and select)
   (top_level_stmt
     (use_module
       (use_module_global
-        (quote)
         (symbol))
       (use_module_select
-        (quote)
         (symbol)
         (symbol)
         (symbol)))))
@@ -146,7 +144,7 @@ Use module (global and select)
 Use module with a hierarchical path
 ================================================================================
 
-(use 'std:list '(std:lang cond match))
+(use std:list (std:lang cond match))
 
 --------------------------------------------------------------------------------
 
@@ -154,11 +152,9 @@ Use module with a hierarchical path
   (top_level_stmt
     (use_module
       (use_module_global
-        (quote)
         (symbol
           (colon)))
       (use_module_select
-        (quote)
         (symbol
           (colon))
         (symbol)
@@ -168,7 +164,7 @@ Use module with a hierarchical path
 Use module with nested items
 ================================================================================
 
-(use '(std io (list len) (containers (tree put))))
+(use (std io (list len) (containers (tree put))))
 
 --------------------------------------------------------------------------------
 
@@ -176,7 +172,6 @@ Use module with nested items
   (top_level_stmt
     (use_module
       (use_module_select
-        (quote)
         (symbol)
         (symbol)
         (use_item_group
