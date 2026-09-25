@@ -372,6 +372,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "inout_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "tilde_stmt"
         }
       ]
@@ -439,6 +443,27 @@
         {
           "type": "STRING",
           "value": "out"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "external_type"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "inout_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "STRING",
+          "value": "inout"
         },
         {
           "type": "SYMBOL",

@@ -51,9 +51,10 @@
 (external_definition return_type: (external_type) @type.builtin)
 
 ;; Compound external types: struct fields mirror the parameter idiom, and
-;; the out wrapper marks the written-back direction.
+;; the out and inout wrappers mark the written-back direction.
 (struct_type "struct" @keyword (symbol) @variable.parameter (external_type) @type.builtin)
 (out_type "out" @keyword)
+(inout_type "inout" @keyword)
 
 ;; Function definitions
 [ "def" ] @keyword

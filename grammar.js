@@ -119,6 +119,7 @@ module.exports = grammar({
         "void",
         $.struct_type,
         $.out_type,
+        $.inout_type,
         $.tilde_stmt,
       ),
 
@@ -139,6 +140,8 @@ module.exports = grammar({
       ),
 
     out_type: ($) => seq("(", "out", $.external_type, ")"),
+
+    inout_type: ($) => seq("(", "inout", $.external_type, ")"),
 
     parameters: ($) =>
       choice(

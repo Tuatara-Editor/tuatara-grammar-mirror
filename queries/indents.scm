@@ -24,6 +24,7 @@
 ] @indent
 
 ;; Special forms: under the keyword.
+(inout_type "inout" @anchor) @align
 (lambda_stmt "\\" @anchor) @align
 (let_stmt "let" @anchor) @align
 (out_type "out" @anchor) @align
