@@ -2,7 +2,8 @@
 TREE_SITTER_ABI_VERSION := '14'
 
 # By default list all recipes
-default:
+[private]
+list:
     @just --list --unsorted
 
 # Generate the parser
