@@ -1,3 +1,6 @@
+# Direnv cache
+/.direnv/
+
 # Nix flake output
 /result/
 
