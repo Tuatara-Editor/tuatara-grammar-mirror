@@ -46,6 +46,12 @@ module.exports = grammar({
 
     word: $ => $._identifier_impl,
 
+    conflicts: $ => [
+        [$.function_call, $._simple_base_expression],
+        [$.field_access, $.method_call]
+    ],
+    
+
     rules: {
         source_file: $ => repeat($._item),
 
@@ -561,7 +567,7 @@ module.exports = grammar({
 
         paren_expression: $ => seq('(', $._expression, ')'),
 
-        function_call: $ => seq($._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
+        function_call:  $ => seq($._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
         entity_instance: $ => seq('inst', $._scoped_or_raw_ident, optional($.turbofish), $.argument_list),
         pipeline_instance: $ => seq('inst', '(', $.type, ')', optional($.turbofish), $._scoped_or_raw_ident, $.argument_list),
 
@@ -593,13 +599,14 @@ module.exports = grammar({
 
         argument_list: $ => choice(
             $._positional_argument_list,
-            $._named_argument_list
+            $._braced_argument_list,
+            $._dollar_named_argument
         ),
 
-        _named_argument_list: $ => seq(
-            '$(',
+        _braced_argument_list: $ => seq(
+            '{',
             sep($._named_argument, ',', true),
-            ')'
+            '}'
         ),
 
         _named_argument: $ => choice(
@@ -607,9 +614,20 @@ module.exports = grammar({
             seq($.parameter, ':', $._expression)
         ),
 
+        _dollar_named_argument: $ => seq(
+            '$(',
+            sep($._named_argument, ',', true),
+            ')'
+        ),
+
+        _named_paren_argument: $ => choice(
+            seq($.parameter, ':'),
+            seq($.parameter, ':', $._expression)
+        ),
+
         _positional_argument_list: $ => seq(
             '(',
-            sep(seq($._expression), ',', true),
+            sep(choice($._expression, $._named_paren_argument), ',', true),
             ')'
         ),
 
@@ -778,5 +796,6 @@ module.exports = grammar({
             repeat(/.|\n|\r/),
             "*/"
         ),
+
     }
 })

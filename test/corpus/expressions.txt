@@ -84,7 +84,7 @@ Function with named arguments
 ===
 
 fn a() {
-  test$(a: a)
+  test(a: a)
 }
 
 ---
@@ -104,7 +104,47 @@ Function with named shorthand arguments
 ===
 
 fn a() {
-  test$(a)
+  test(a:)
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
+        (identifier)
+        (argument_list (parameter (identifier)))))))
+
+
+===
+Function with named arguments braces
+===
+
+fn a() {
+  test{a: a}
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (function_call
+        (identifier)
+        (argument_list (parameter (identifier)) (identifier))))))
+
+
+===
+Function with named shorthand brace arguments
+===
+
+fn a() {
+  test{a}
 }
 
 ---
@@ -145,7 +185,7 @@ Entity with named arguments
 ===
 
 fn a() {
-  inst test$(a: a)
+  inst test(a: a)
 }
 
 ---
@@ -165,7 +205,7 @@ Pipeline instance instance
 ===
 
 fn a() {
-  inst(10) test$(a: a)
+  inst(10) test(a: a)
 }
 
 ---
