@@ -33,7 +33,7 @@
   "bindings": {
     "c": false,
     "go": false,
-    "node": true,
+    "node": false,
     "python": false,
     "rust": false,
     "swift": false,

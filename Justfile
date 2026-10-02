@@ -14,7 +14,3 @@ generate:
 # Run the test suite
 test *args: generate
     tree-sitter test {{args}}
-
-# Initialize the repo for development
-init: generate
-    pnpm install
