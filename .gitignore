@@ -1,3 +1,6 @@
+# Nix flake output
+/result/
+
 # Grammar volatiles
 *.wasm
 *.obj
