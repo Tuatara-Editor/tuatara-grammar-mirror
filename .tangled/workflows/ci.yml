@@ -1,0 +1,25 @@
+when:
+  - event: ["push", "manual", "pull_request"]
+    branch: ["main"]
+
+engine: "nixery"
+
+dependencies:
+  # Keep this ins sync with `flake.lock` to ensure parser drift is detected
+  # consistently in CI and dev shell.
+  nixpkgs/b6c8664de9b6cc07fe5666a29f91884ba81197c4:
+    - gcc
+    - git
+    - just
+    - nodejs
+    - tree-sitter
+
+steps:
+  - name: "Generate parser"
+    command: "just generate"
+
+  - name: "Check parser is in sync"
+    command: "git diff --exit-code src"
+
+  - name: "Run tests"
+    command: "tree-sitter test"
