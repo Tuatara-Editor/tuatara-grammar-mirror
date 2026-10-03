@@ -70,7 +70,7 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "symbol"
+              "name": "_name"
             }
           },
           {
@@ -139,7 +139,7 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "symbol"
+              "name": "_name"
             }
           },
           {
@@ -199,7 +199,7 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "symbol"
+              "name": "_name"
             }
           },
           {
@@ -475,12 +475,29 @@
         }
       ]
     },
-    "parameters": {
+    "_name": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
           "name": "symbol"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_stmt"
+        }
+      ]
+    },
+    "parameters": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_binder"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_stmt"
         },
         {
           "type": "SEQ",
@@ -507,8 +524,17 @@
                       "name": "dot"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "symbol"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_binder"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "tilde_stmt"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -524,6 +550,15 @@
           ]
         }
       ]
+    },
+    "_binder": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_word"
+      },
+      "named": true,
+      "value": "symbol"
     },
     "signature": {
       "type": "SEQ",
@@ -728,12 +763,12 @@
             "name": "name",
             "content": {
               "type": "SYMBOL",
-              "name": "symbol"
+              "name": "_name"
             }
           },
           {
             "type": "SYMBOL",
-            "name": "_quasi"
+            "name": "_quasi_operand"
           },
           {
             "type": "STRING",
@@ -743,6 +778,23 @@
       }
     },
     "_statement": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_statement_operand"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "unquote_splice_stmt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
+        }
+      ]
+    },
+    "_statement_operand": {
       "type": "CHOICE",
       "members": [
         {
@@ -775,15 +827,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "unquote_splice_stmt"
-        },
-        {
-          "type": "SYMBOL",
           "name": "tilde_stmt"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "tilde_splice_stmt"
         },
         {
           "type": "SYMBOL",
@@ -817,7 +861,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_statement"
+                  "name": "_statement_operand"
                 }
               ]
             },
@@ -851,18 +895,6 @@
               {
                 "type": "SYMBOL",
                 "name": "decons_stmt"
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "dot"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
               },
               {
                 "type": "SYMBOL",
@@ -1008,7 +1040,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "symbol"
+          "name": "_binder"
         },
         {
           "type": "SYMBOL",
@@ -1017,6 +1049,14 @@
         {
           "type": "SYMBOL",
           "name": "decons_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_stmt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
         }
       ]
     },
@@ -1070,7 +1110,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "symbol"
+          "name": "_binder"
         },
         {
           "type": "SYMBOL",
@@ -1083,10 +1123,35 @@
         {
           "type": "SYMBOL",
           "name": "decons_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_stmt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
         }
       ]
     },
     "_quasi": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_quasi_operand"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "unquote_splice_stmt"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tilde_splice_stmt"
+        }
+      ]
+    },
+    "_quasi_operand": {
       "type": "CHOICE",
       "members": [
         {
@@ -1107,15 +1172,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "unquote_splice_stmt"
-        },
-        {
-          "type": "SYMBOL",
           "name": "tilde_stmt"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "tilde_splice_stmt"
         },
         {
           "type": "SYMBOL",
@@ -1149,7 +1206,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_quasi"
+                  "name": "_quasi_operand"
                 }
               ]
             },
@@ -1173,7 +1230,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_quasi"
+          "name": "_quasi_operand"
         }
       ]
     },
@@ -1186,7 +1243,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_quasi"
+          "name": "_quasi_operand"
         }
       ]
     },
@@ -1199,7 +1256,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_statement"
+          "name": "_statement_operand"
         }
       ]
     },
@@ -1212,7 +1269,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_statement"
+          "name": "_statement_operand"
         }
       ]
     },
@@ -1225,7 +1282,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_statement"
+          "name": "_statement_operand"
         }
       ]
     },
@@ -1238,7 +1295,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_statement"
+          "name": "_statement_operand"
         }
       ]
     },
@@ -1330,7 +1387,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\^([!-\\[]|[\\]-~]|\\\\[\\\\0enrst])"
+        "value": "\\^([!-\\[]|[\\]-~]|\\\\[\\\\0enrst]|\\\\x[0-9a-fA-F]{2})"
       }
     },
     "string": {

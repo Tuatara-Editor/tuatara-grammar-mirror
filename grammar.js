@@ -1,4 +1,4 @@
-const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\0enrst])/);
+const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\0enrst]|\\x[0-9a-fA-F]{2})/);
 const NUMBER = token(/-?[0-9][0-9_]*/);
 const HEXNUMBER = token(/x[0-9a-fA-F][0-9a-fA-F_]*/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
@@ -44,7 +44,7 @@ module.exports = grammar({
         seq(
           "(",
           "ext",
-          field("name", $.symbol),
+          field("name", $._name),
           field("scope", $.external_scope),
           field("signature", $.signature),
           optional(field("docstring", $.string)),
@@ -59,7 +59,7 @@ module.exports = grammar({
         seq(
           "(",
           "def",
-          field("name", $.symbol),
+          field("name", $._name),
           field("parameters", $.parameters),
           optional(field("docstring", $.string)),
           repeat($._statement),
@@ -73,7 +73,7 @@ module.exports = grammar({
         seq(
           "(",
           "mac",
-          field("name", $.symbol),
+          field("name", $._name),
           field("parameters", $.parameters),
           optional(field("docstring", $.string)),
           repeat($._statement),
@@ -143,11 +143,27 @@ module.exports = grammar({
 
     inout_type: ($) => seq("(", "inout", $.external_type, ")"),
 
+    // A definition's name, or a tilde computing it at its own load. A tilde
+    // may stand in any form part but a top-level head (tilde-in-head).
+
+    _name: ($) => choice($.symbol, $.tilde_stmt),
+
+    // A binder is a plain name: a qualified one names a definition, which no
+    // binding can hold (qualified-binder). A tilde may compute one.
+
     parameters: ($) =>
       choice(
-        $.symbol,
-        seq("(", repeat($.decons_stmt), optional(seq($.dot, $.symbol)), ")"),
+        $._binder,
+        $.tilde_stmt,
+        seq(
+          "(",
+          repeat($.decons_stmt),
+          optional(seq($.dot, choice($._binder, $.tilde_stmt))),
+          ")",
+        ),
       ),
+
+    _binder: ($) => alias($._word, $.symbol),
 
     signature: ($) =>
       seq(
@@ -190,15 +206,22 @@ module.exports = grammar({
     // Val definition. The value is data, bound verbatim.
 
     val_definition: ($) =>
-      prec(1, seq("(", "val", field("name", $.symbol), $._quasi, ")")),
+      prec(1, seq("(", "val", field("name", $._name), $._quasi_operand, ")")),
 
     // Statements.
     //
     // slisp is structurally uniform: ' ` , ,@ ~ ~@ are prefix operators that
     // apply to any form. A statement is an evaluated form: a recognized special form
     // (if/prog/let/\), a generic application, a prefixed form, or a terminal.
+    //
+    // A splice belongs in a list: ,@ and ~@ stand only as a list's element,
+    // never as a sigil's operand, a dotted tail or a form's whole value
+    // (splice-outside-list). The operand rules are the forms less the splices.
 
     _statement: ($) =>
+      choice($._statement_operand, $.unquote_splice_stmt, $.tilde_splice_stmt),
+
+    _statement_operand: ($) =>
       choice(
         $.special_stmt,
         $.let_stmt,
@@ -207,25 +230,25 @@ module.exports = grammar({
         $.quote_stmt,
         $.backquote_stmt,
         $.unquote_stmt,
-        $.unquote_splice_stmt,
         $.tilde_stmt,
-        $.tilde_splice_stmt,
         $._terminal,
       ),
 
     // Application statement.
 
     apply_stmt: ($) =>
-      seq("(", repeat($._statement), optional(seq($.dot, $._statement)), ")"),
-
-    // Special form "let" statement.
-
-    let_bindings: ($) =>
       seq(
         "(",
-        repeat(seq("(", $.decons_stmt, optional($.dot), $._statement, ")")),
+        repeat($._statement),
+        optional(seq($.dot, $._statement_operand)),
         ")",
       ),
+
+    // Special form "let" statement. A binding is the two-list (name value):
+    // (name . value) is no longer the language's spelling.
+
+    let_bindings: ($) =>
+      seq("(", repeat(seq("(", $.decons_stmt, $._statement, ")")), ")"),
 
     let_stmt: ($) =>
       seq(
@@ -258,11 +281,26 @@ module.exports = grammar({
 
     // Deconstruction statement.
 
-    decons_stmt: ($) => choice($.symbol, $.gensym, $.decons_list),
+    decons_stmt: ($) =>
+      choice(
+        $._binder,
+        $.gensym,
+        $.decons_list,
+        $.tilde_stmt,
+        $.tilde_splice_stmt,
+      ),
     decons_list: ($) =>
       seq("(", repeat($.decons_item), optional($.decons_dot_item), ")"),
     decons_dot_item: ($) => seq(".", $.decons_item),
-    decons_item: ($) => choice($.symbol, $.gensym, $.wildcard, $.decons_list),
+    decons_item: ($) =>
+      choice(
+        $._binder,
+        $.gensym,
+        $.wildcard,
+        $.decons_list,
+        $.tilde_stmt,
+        $.tilde_splice_stmt,
+      ),
 
     // Quasiquote data.
     //
@@ -272,30 +310,32 @@ module.exports = grammar({
     // and are therefore highlighted as the code they evaluate to.
 
     _quasi: ($) =>
+      choice($._quasi_operand, $.unquote_splice_stmt, $.tilde_splice_stmt),
+
+    _quasi_operand: ($) =>
       choice(
         $.quasi_list,
         $.quote_stmt,
         $.backquote_stmt,
         $.unquote_stmt,
-        $.unquote_splice_stmt,
         $.tilde_stmt,
-        $.tilde_splice_stmt,
         $._terminal,
       ),
 
     quasi_list: ($) =>
-      seq("(", repeat($._quasi), optional(seq($.dot, $._quasi)), ")"),
+      seq("(", repeat($._quasi), optional(seq($.dot, $._quasi_operand)), ")"),
 
     // Prefix operators.
     //
     // ' and ` open a template; , ,@ ~ and ~@ open an evaluated statement.
+    // Each takes one operand, which is never a splice.
 
-    quote_stmt: ($) => seq($.quote, $._quasi),
-    backquote_stmt: ($) => seq($.backquote, $._quasi),
-    unquote_stmt: ($) => seq($.unquote, $._statement),
-    unquote_splice_stmt: ($) => seq($.unquote_splice, $._statement),
-    tilde_stmt: ($) => seq($.tilde, $._statement),
-    tilde_splice_stmt: ($) => seq($.tilde_splice, $._statement),
+    quote_stmt: ($) => seq($.quote, $._quasi_operand),
+    backquote_stmt: ($) => seq($.backquote, $._quasi_operand),
+    unquote_stmt: ($) => seq($.unquote, $._statement_operand),
+    unquote_splice_stmt: ($) => seq($.unquote_splice, $._statement_operand),
+    tilde_stmt: ($) => seq($.tilde, $._statement_operand),
+    tilde_splice_stmt: ($) => seq($.tilde_splice, $._statement_operand),
 
     // Operators.
 

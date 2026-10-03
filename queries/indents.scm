@@ -70,7 +70,8 @@
     "unless" "unless-match" "val" "when" "when-match"))
 
 ;; A plain call or a use group packed from the head's line: under the first
-;; argument.
+;; argument. A |> or |?> pipeline is one, keeping its first stage on the head's
+;; line and every later stage under it.
 ((apply_stmt . [(symbol) (gensym)] @head . (_) @anchor) @align
   (#same-line? @head @anchor)
   (#not-any-of? @head

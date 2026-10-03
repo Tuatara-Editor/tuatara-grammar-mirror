@@ -371,3 +371,33 @@ External under a library scope with pointer types
         (dot)
         (external_type))
       (external_type))))
+
+================================================================================
+Definition with a tilde-computed name and parameters
+================================================================================
+
+(def ~(sym "f") (~@'(a b)) (+ a b))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      (tilde_stmt
+        (tilde)
+        (apply_stmt
+          (symbol)
+          (string)))
+      (parameters
+        (decons_stmt
+          (tilde_splice_stmt
+            (tilde_splice)
+            (quote_stmt
+              (quote)
+              (quasi_list
+                (symbol)
+                (symbol))))))
+      (apply_stmt
+        (symbol)
+        (symbol)
+        (symbol)))))

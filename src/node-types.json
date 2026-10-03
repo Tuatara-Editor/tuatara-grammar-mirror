@@ -123,15 +123,7 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -181,6 +173,14 @@
           "named": true
         },
         {
+          "type": "tilde_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
+        },
+        {
           "type": "wildcard",
           "named": true
         }
@@ -225,6 +225,14 @@
         {
           "type": "symbol",
           "named": true
+        },
+        {
+          "type": "tilde_splice_stmt",
+          "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
         }
       ]
     }
@@ -254,6 +262,10 @@
         "types": [
           {
             "type": "symbol",
+            "named": true
+          },
+          {
+            "type": "tilde_stmt",
             "named": true
           }
         ]
@@ -377,6 +389,10 @@
         "types": [
           {
             "type": "symbol",
+            "named": true
+          },
+          {
+            "type": "tilde_stmt",
             "named": true
           }
         ]
@@ -599,10 +615,6 @@
           "named": true
         },
         {
-          "type": "dot",
-          "named": true
-        },
-        {
           "type": "gensym",
           "named": true
         },
@@ -757,6 +769,10 @@
           {
             "type": "symbol",
             "named": true
+          },
+          {
+            "type": "tilde_stmt",
+            "named": true
           }
         ]
       },
@@ -881,6 +897,10 @@
         {
           "type": "symbol",
           "named": true
+        },
+        {
+          "type": "tilde_stmt",
+          "named": true
         }
       ]
     }
@@ -997,15 +1017,7 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -1249,15 +1261,7 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -1328,15 +1332,7 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -1434,19 +1430,11 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
           "named": true
         },
         {
           "type": "unquote_splice",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -1513,19 +1501,11 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
           "named": true
         },
         {
           "type": "unquote",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
@@ -1622,6 +1602,10 @@
           {
             "type": "symbol",
             "named": true
+          },
+          {
+            "type": "tilde_stmt",
+            "named": true
           }
         ]
       }
@@ -1663,15 +1647,7 @@
           "named": true
         },
         {
-          "type": "tilde_splice_stmt",
-          "named": true
-        },
-        {
           "type": "tilde_stmt",
-          "named": true
-        },
-        {
-          "type": "unquote_splice_stmt",
           "named": true
         },
         {
