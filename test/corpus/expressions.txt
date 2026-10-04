@@ -795,10 +795,12 @@ fn test() {
     (parameter_list)
     (block
       (let_binding
-        (positional_unpack
-          (identifier)
-          (array_pattern
-            (identifier)))
+        (pattern
+          (named_type_unpack
+            (identifier)
+            (pattern
+              (array_pattern
+                (pattern (identifier))))))
         (identifier)))))
 
 

@@ -34,7 +34,7 @@ pipeline(10) x() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (int_literal)))))
+      (let_binding (pattern (identifier)) (int_literal)))))
 
 ===
 Wire in pattern
@@ -52,5 +52,5 @@ pipeline(10) x() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (tuple_pattern (identifier) (identifier)) (int_literal)))))
+      (let_binding (pattern (tuple_pattern (pattern (identifier)) (pattern (identifier)))) (int_literal)))))
 

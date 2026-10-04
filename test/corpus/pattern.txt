@@ -13,7 +13,7 @@ fn a() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (int_literal))
+      (let_binding (pattern (identifier)) (int_literal))
       (identifier))))
 
 
@@ -33,9 +33,10 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (binding_pattern
-          (identifier)
-          (identifier))
+        (pattern
+          (binding_pattern
+            (identifier)
+            (pattern (identifier))))
         (int_literal))
       (identifier))))
 
@@ -55,7 +56,7 @@ fn a() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (int_literal) (int_literal))
+      (let_binding (pattern (int_literal)) (int_literal))
       (identifier))))
 
 
@@ -74,7 +75,7 @@ fn a() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (tuple_pattern (identifier) (int_literal)) (int_literal))
+      (let_binding (pattern (tuple_pattern (pattern (identifier)) (pattern (int_literal)))) (int_literal))
       (identifier))))
 
 
@@ -93,12 +94,12 @@ fn a() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (tuple_pattern (identifier) (int_literal)) (int_literal))
+      (let_binding (pattern (tuple_pattern (pattern (identifier)) (pattern (int_literal)))) (int_literal))
       (identifier))))
 
 
 ===
-Named unpack
+Old named unpack
 ===
 
 fn a() {
@@ -113,13 +114,63 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (named_unpack
-          (identifier)
-          (named_pattern_param
+        (pattern
+          (named_type_unpack
+            (identifier)
             (parameter (identifier))
-            (identifier))
-          (named_pattern_param
+            (pattern (identifier))
             (parameter (identifier))))
+        (int_literal))
+      (identifier))))
+
+
+===
+Named unpack paren
+===
+
+fn a() {
+  let X(a: x, b:) = 0;
+  x
+}
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (pattern
+          (named_type_unpack
+            (identifier)
+            (parameter (identifier))
+            (pattern (identifier))
+            (parameter (identifier))))
+        (int_literal))
+      (identifier))))
+
+
+===
+Named unpack brace
+===
+
+fn a() {
+  let X{ a: x } = 0;
+  x
+}
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (let_binding
+        (pattern
+          (named_type_unpack
+            (identifier)
+            (parameter (identifier))
+            (pattern (identifier))))
         (int_literal))
       (identifier))))
 
@@ -140,10 +191,14 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (positional_unpack
-          (identifier)
-          (identifier)
-          (tuple_pattern (identifier) (identifier)))
+        (pattern
+          (named_type_unpack
+            (identifier)
+            (pattern (identifier))
+            (pattern
+              (tuple_pattern
+                (pattern (identifier))
+                (pattern (identifier))))))
         (int_literal))
       (identifier))))
 
@@ -163,6 +218,6 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (bool_literal)
+        (pattern (bool_literal))
         (int_literal))
       (identifier))))

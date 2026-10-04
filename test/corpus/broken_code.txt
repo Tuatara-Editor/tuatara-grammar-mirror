@@ -21,16 +21,16 @@ fn a() {
         (identifier)
         (match_block
           (match_arm
-            (int_literal)
+            (pattern (int_literal))
             (array_literal))
           (match_arm
-            (int_literal)
+            (pattern (int_literal))
             (array_literal
               (function_call
                 (identifier)
                 (argument_list (identifier)))))
           (match_arm
-            (identifier)
+            (pattern (identifier))
             (array_literal
               (function_call
                 (identifier)
@@ -59,27 +59,27 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (identifier)
+        (pattern (identifier))
         (match_expression
           (identifier)
           (match_block
             (match_arm
-              (int_literal)
+              (pattern (int_literal))
               (array_literal))
             (match_arm
-              (int_literal)
+              (pattern (int_literal))
               (array_literal
                 (function_call
                   (identifier)
                   (argument_list (identifier)))))
             (match_arm
-              (identifier)
+              (pattern (identifier))
               (array_literal
                 (function_call
                   (identifier)
                   (argument_list (identifier))))))))
       (let_binding
-        (identifier)
+        (pattern (identifier))
         (int_literal))
       (identifier))))
 
@@ -108,27 +108,27 @@ fn a() {
     (parameter_list)
     (block
       (let_binding
-        (identifier)
+        (pattern (identifier))
         (match_expression
           (identifier)
           (match_block
             (match_arm
-              (int_literal)
+              (pattern (int_literal))
               (array_literal))
             (match_arm
-              (int_literal)
+              (pattern (int_literal))
               (array_literal
                 (function_call
                   (identifier)
                   (argument_list (identifier)))))
             (match_arm
-              (identifier)
+              (pattern (identifier))
               (array_literal
                 (function_call
                   (identifier)
                   (argument_list (identifier))))))))
       (let_binding
-        (identifier)
+        (pattern (identifier))
         (match_expression
           (identifier)
           (match_block)))

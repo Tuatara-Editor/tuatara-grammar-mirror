@@ -21,7 +21,7 @@ pipeline(10) x(clk: clk) -> bool {
     (type (builtin_type))
     (block
       (let_binding
-        (identifier)
+        (pattern (identifier))
         (int_literal))
       (pipeline_reg_marker)
       (bool_literal)))

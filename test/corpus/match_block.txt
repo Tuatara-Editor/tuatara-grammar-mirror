@@ -42,10 +42,10 @@ fn a() {
         (identifier)
         (match_block
           (match_arm
-            (identifier)
+            (pattern (identifier))
             (identifier))
           (match_arm
-            (int_literal)
+            (pattern (int_literal))
             (identifier)))))))
 
 
@@ -71,10 +71,10 @@ fn a() {
         (identifier)
         (match_block
           (match_arm
-            (identifier)
+            (pattern (identifier))
             (block (identifier)))
           (match_arm
-            (int_literal)
+            (pattern (int_literal))
             (identifier)))))))
 
 
@@ -100,9 +100,9 @@ fn a() {
         (identifier)
         (match_block
           (match_arm
-            (identifier)
+            (pattern (identifier))
             (identifier)
             (identifier))
           (match_arm
-            (int_literal)
+            (pattern (int_literal))
             (identifier)))))))

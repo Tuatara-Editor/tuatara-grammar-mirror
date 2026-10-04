@@ -37,11 +37,11 @@ fn x() {
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (int_literal))
+      (let_binding (pattern (identifier)) (int_literal))
       (int_literal)))
   (unit_definition
     (identifier)
     (parameter_list)
     (block
-      (let_binding (identifier) (type (builtin_type)) (int_literal))
+      (let_binding (pattern (identifier)) (type (builtin_type)) (int_literal))
       (int_literal))))

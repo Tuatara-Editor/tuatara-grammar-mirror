@@ -313,7 +313,7 @@ module.exports = grammar({
 
         let_binding: $ => seq(
             'let',
-            $._pattern,
+            $.pattern,
             optional(seq(':', $.type)),
             '=',
             $._expression,
@@ -324,7 +324,7 @@ module.exports = grammar({
             '(',
             $.identifier,
             ')',
-            $._pattern,
+            $.pattern,
             optional(seq(':', $.type)),
             repeat(choice($.reg_reset, $.reg_initial)),
             '=',
@@ -435,7 +435,7 @@ module.exports = grammar({
             'if',
             optional(seq(
               'let',
-              $._pattern,
+              $.pattern,
               '='
             )),
             $._expression,
@@ -477,7 +477,7 @@ module.exports = grammar({
         ),
 
         match_arm: $ => seq(
-            $._pattern,
+            $.pattern,
             optional(seq(
                 'if',
                 $._expression
@@ -489,7 +489,7 @@ module.exports = grammar({
         ),
 
         last_match_arm: $ => seq(
-            field('pattern', $._pattern),
+            field('pattern', $.pattern),
             '=>',
             field('value', $._expression),
             optional(',')
@@ -655,7 +655,7 @@ module.exports = grammar({
         parameter: $ => $.identifier,
         self: _ => 'self',
 
-        _pattern: $ => choice(
+        pattern: $ => choice(
             seq(optional('wire'), $._scoped_or_raw_ident),
             $.binding_pattern,
             $.int_literal,
@@ -664,22 +664,29 @@ module.exports = grammar({
             $.char_literal,
             $.tuple_pattern,
             $.array_pattern,
-            $.named_unpack,
-            $.positional_unpack
+            $.named_type_unpack,
         ),
 
-        binding_pattern: $ => seq($.identifier, '@', $._pattern),
-        tuple_pattern: $ => seq('(', sep($._pattern, ',', true), ')'),
-        array_pattern: $ => seq('[', sep($._pattern, ',', true), ']'),
-        named_unpack: $ => seq($._scoped_or_raw_ident, $._named_pattern_list),
-        positional_unpack: $ => seq($._scoped_or_raw_ident, $._positional_pattern_list),
+        binding_pattern: $ => seq($.identifier, '@', $.pattern),
+        tuple_pattern: $ => seq('(', sep($.pattern, ',', true), ')'),
+        array_pattern: $ => seq('[', sep($.pattern, ',', true), ']'),
+        named_type_unpack: $ => seq(
+            $._scoped_or_raw_ident,
+            choice($._dollar_pattern_list, $._braced_pattern_list, $._positional_pattern_list)
+        ),
 
-        _named_pattern_list: $ => seq('$(', sep($.named_pattern_param, ',', true), ')'),
-        _positional_pattern_list: $ => seq('(', sep($._pattern, ',', true), ')'),
+        _dollar_pattern_list: $ => seq('$(', sep($._brace_pattern_param, ',', true), ')'),
+        _braced_pattern_list: $ => seq('{', sep($._brace_pattern_param, ',', true), '}'),
+        _positional_pattern_list: $ => seq('(', sep($._paren_pattern_param, ',', true), ')'),
 
-        named_pattern_param: $ => choice(
+        _brace_pattern_param: $ => choice(
             $.parameter,
-            seq($.parameter, ':', $._pattern)
+            seq($.parameter, ':', $.pattern)
+        ),
+
+        _paren_pattern_param: $ => choice(
+            $.pattern,
+            seq($.parameter, ':', optional($.pattern)),
         ),
 
         type: $ => choice(

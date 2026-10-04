@@ -21,7 +21,7 @@ fn x() {
     (block
       (reg_statement
         (identifier)
-        (identifier)
+        (pattern (identifier))
         (int_literal))
         (bool_literal)))
   (unit_definition
@@ -30,7 +30,7 @@ fn x() {
     (block
       (reg_statement
         (identifier)
-        (identifier)
+        (pattern (identifier))
         (reg_reset
             (identifier)
             (bool_literal))
@@ -56,7 +56,7 @@ fn x() {
     (block
       (reg_statement
         (identifier)
-        (identifier)
+        (pattern (identifier))
         (type (builtin_type))
         (int_literal))
       (bool_literal))))
@@ -78,7 +78,7 @@ fn a() {
     (block
       (reg_statement
         (identifier)
-        (identifier)
+        (pattern (identifier))
         (reg_reset
           (identifier)
           (scoped_identifier (identifier) (identifier)))
@@ -101,7 +101,7 @@ fn a() {
     (block
       (reg_statement
         (identifier)
-        (identifier)
+        (pattern (identifier))
         (reg_initial
           (scoped_identifier (identifier) (identifier)))
         (bool_literal)))))

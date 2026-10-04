@@ -75,9 +75,9 @@ fn a() {
     (parameter_list)
     (block
       (if_expression
-        (positional_unpack
+        (pattern (named_type_unpack
           (identifier)
-          (identifier))
+          (pattern (identifier))))
         (identifier)
         (block
           (bool_literal))
