@@ -131,7 +131,6 @@ module.exports = grammar({
           seq(
             "(",
             field("name", $.symbol),
-            $.dot,
             field("type", $.external_type),
             ")",
           ),
@@ -165,15 +164,15 @@ module.exports = grammar({
 
     _binder: ($) => alias($._word, $.symbol),
 
+    // An argument, like a struct field, is the two-list (name type): the dotted
+    // (name . type) is no longer the language's spelling.
+
     signature: ($) =>
       seq(
         "(",
-        repeat(seq("(", $.symbol, $.dot, $.external_type, ")")),
+        repeat(seq("(", $.symbol, $.external_type, ")")),
         optional(
-          seq(
-            $.ampersand,
-            repeat(seq("(", $.symbol, $.dot, $.external_type, ")")),
-          ),
+          seq($.ampersand, repeat(seq("(", $.symbol, $.external_type, ")"))),
         ),
         ")",
       ),

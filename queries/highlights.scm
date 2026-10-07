@@ -46,7 +46,7 @@
 (external_definition name: (symbol) @function)
 (external_scope library: (symbol) @namespace)
 (external_scope symbol: (symbol) @function)
-(external_definition signature: (signature (symbol) @variable.parameter (dot) (external_type) @type.builtin))
+(external_definition signature: (signature (symbol) @variable.parameter (external_type) @type.builtin))
 (external_definition docstring: (string) @string.documentation)
 (external_definition return_type: (external_type) @type.builtin)
 
