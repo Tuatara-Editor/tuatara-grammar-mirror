@@ -4,9 +4,14 @@
 ;; Let binding
 [ "let" ] @keyword
 
+;; Where two patterns capture the same node, the later one wins, as in Neovim
+;; and Helix since 25.07: the general rules come first, the narrower after.
+
+;; Apply
+(apply_stmt . (symbol) @function)
+
 ;; Builtin operators. The list mirrors the reader's operator enum; it comes
-;; before the apply-head rules so it wins where earlier patterns take
-;; precedence (e.g. Helix).
+;; after the apply-head rule so a builtin head reads as a builtin.
 ((symbol) @function.builtin
   (#any-of? @function.builtin
     "apply"
@@ -18,9 +23,6 @@
     "byt?" "chr?" "nil?" "num?" "pair?" "str?" "sym?" "tru?" "wld?"
     "panic"))
 
-;; Apply
-(apply_stmt . (symbol) @function)
-
 ;; Template data. A symbol directly under a quote, a backquote or a template
 ;; list is literal structure, the hole subtrees alone being code, so it reads
 ;; as a symbol datum rather than as a binding or a call.
@@ -28,11 +30,13 @@
 (backquote_stmt (symbol) @string.special.symbol)
 (quasi_list (symbol) @string.special.symbol)
 
-;; Use module
+;; Use module. Every symbol a use writes names a module, save the items a
+;; group imports, so it comes after the builtin rule: a module named like an
+;; operator, such as str, stays a namespace.
 [ "use" ] @keyword
 
 (use_module_global (symbol) @namespace)
-(use_module_select . (symbol) @namespace)
+(use_module_select (symbol) @namespace)
 (use_item_group . (symbol) @namespace)
 
 ;; Val definition
