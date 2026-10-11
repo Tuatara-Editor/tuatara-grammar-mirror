@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1770562336,
-        "narHash": "sha256-ub1gpAONMFsT/GU2hV6ZWJjur8rJ6kKxdm9IlCT0j84=",
+        "lastModified": 1791594108,
+        "narHash": "sha256-XK4KceonkwD8LuMAt/vNrz982mXJM5jeHAxMwsUXXAQ=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d6c71932130818840fc8fe9509cf50be8c64634f",
+        "rev": "6510408d147d8c5e6d76043e899e9251756f6a75",
         "type": "github"
       },
       "original": {
@@ -26,16 +26,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1787474899,
-        "narHash": "sha256-W+43VmpHihq651eeKoECtxCSQyTGEv9ySMdmPwDFVhM=",
+        "lastModified": 1791480303,
+        "narHash": "sha256-KbPqA6pfplWRUtwRgbNXUF7aivj/n4shJqWbjNO93nQ=",
         "owner": "tree-sitter",
         "repo": "tree-sitter",
-        "rev": "d97971e24500218865c05ed1febdee2acf41bae1",
+        "rev": "10eb5ac119eec9cb4267a8e035066473983f5f3a",
         "type": "github"
       },
       "original": {
         "owner": "tree-sitter",
-        "ref": "v0.26.13",
+        "ref": "v0.27.1",
         "repo": "tree-sitter",
         "type": "github"
       }
