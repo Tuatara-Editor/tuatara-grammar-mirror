@@ -1,0 +1,46 @@
+
+===
+gen if expression
+===
+
+fn a() {
+  gen match x {}
+}
+
+fn b() {
+  gen match x {
+    0 => true,
+    1 => false,
+    _ => true,
+  }
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (gen_match_expression
+        (identifier)
+        (gen_match_block))))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (gen_match_expression
+        (identifier)
+        (gen_match_block
+          (gen_match_arm
+            (type
+              (int_literal))
+            (bool_literal))
+          (gen_match_arm
+            (type
+              (int_literal))
+            (bool_literal))
+          (gen_match_arm
+            (type
+              (identifier))
+            (bool_literal)))))))

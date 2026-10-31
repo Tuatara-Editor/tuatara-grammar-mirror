@@ -470,6 +470,37 @@ module.exports = grammar({
             choice($.naked_gen_if_expression, $.gen_if_expression, $.block)
         ),
 
+        gen_match_expression: $ => seq(
+            'gen',
+            'match',
+            $._expression,
+            $.gen_match_block,
+        ),
+
+        gen_match_block: $ => seq(
+            '{',
+            optional(seq(
+                repeat($.gen_match_arm),
+                alias($.gen_last_match_arm, $.gen_match_arm)
+            )),
+            '}'
+        ),
+
+        gen_match_arm: $ => seq(
+            $.type,
+            '=>',
+            choice(
+                seq($._expression, ','),
+            )
+        ),
+
+        gen_last_match_arm: $ => seq(
+            field('pattern', $.type),
+            '=>',
+            field('value', $._expression),
+            optional(',')
+        ),
+
         match_expression: $ => seq(
             'match',
             $._expression,
@@ -526,6 +557,7 @@ module.exports = grammar({
             $.stage_reference,
             $.if_expression,
             $.gen_if_expression,
+            $.gen_match_expression,
             $.paren_expression,
             $.field_access,
             $.method_call,
