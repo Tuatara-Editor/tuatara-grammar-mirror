@@ -31,7 +31,7 @@ fn x() {
       (reg_statement
         (identifier)
         (pattern (identifier))
-        (reg_reset
+        (reset
             (identifier)
             (bool_literal))
         (int_literal))
@@ -61,7 +61,7 @@ fn x() {
         (int_literal))
       (bool_literal))))
 
-        
+
 ===
 Reg regression
 ===
@@ -79,12 +79,12 @@ fn a() {
       (reg_statement
         (identifier)
         (pattern (identifier))
-        (reg_reset
+        (reset
           (identifier)
           (scoped_identifier (identifier) (identifier)))
         (bool_literal)))))
 
-        
+
 ===
 Reg initial
 ===
@@ -102,6 +102,6 @@ fn a() {
       (reg_statement
         (identifier)
         (pattern (identifier))
-        (reg_initial
+        (initial
           (scoped_identifier (identifier) (identifier)))
         (bool_literal)))))

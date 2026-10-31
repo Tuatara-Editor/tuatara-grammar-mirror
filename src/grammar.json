@@ -1224,6 +1224,19 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "memory_statement"
+            },
+            {
+              "type": "STRING",
+              "value": ";"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "pipeline_reg_marker"
             },
             {
@@ -1362,11 +1375,11 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "reg_reset"
+                "name": "reset"
               },
               {
                 "type": "SYMBOL",
-                "name": "reg_initial"
+                "name": "initial"
               }
             ]
           }
@@ -1378,6 +1391,52 @@
         {
           "type": "SYMBOL",
           "name": "_expression"
+        }
+      ]
+    },
+    "memory_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "memory"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ":"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "type"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "initial"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "braced_parameter_list"
         }
       ]
     },
@@ -1504,7 +1563,7 @@
         }
       ]
     },
-    "reg_reset": {
+    "reset": {
       "type": "SEQ",
       "members": [
         {
@@ -1533,7 +1592,7 @@
         }
       ]
     },
-    "reg_initial": {
+    "initial": {
       "type": "SEQ",
       "members": [
         {
@@ -5034,6 +5093,10 @@
       {
         "type": "STRING",
         "value": "extern"
+      },
+      {
+        "type": "STRING",
+        "value": "memory"
       },
       {
         "type": "STRING",

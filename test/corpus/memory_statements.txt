@@ -1,0 +1,168 @@
+================
+Memory statements
+================
+
+fn x() {
+  memory {
+    p: Ro<uint<8>, 256, 1>,
+  };
+  true
+}
+
+fn x() {
+  memory initial([1u8, 2u8]) {
+    p: Ro<_, _, 1>,
+  };
+  true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (memory_statement
+        (braced_parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (identifier)
+              (generic_list
+                (type
+                  (builtin_type)
+                  (generic_list
+                    (type
+                      (int_literal))))
+                (type
+                  (int_literal))
+                (type
+                  (int_literal)))))))
+      (bool_literal)))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (memory_statement
+        (initial
+          (array_literal
+            (int_literal)
+            (int_literal)))
+        (braced_parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (identifier)
+              (generic_list
+                (type
+                  (identifier))
+                (type
+                  (identifier))
+                (type
+                  (int_literal)))))))
+      (bool_literal))))
+
+================
+With type signature
+================
+fn x() {
+  memory: [uint<8>; 2] {
+    p: Ro<_, _, 1>,
+  };
+  true
+}
+
+fn x() {
+  memory: [uint<8>; 2] initial([1u8, 2u8]) {
+    p: Ro<_, _, 1>,
+  };
+  true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (memory_statement
+        (type
+          (array_type
+            (type
+              (builtin_type)
+              (generic_list
+                (type
+                  (int_literal))))
+            (type
+              (int_literal))))
+        (braced_parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (identifier)
+              (generic_list
+                (type
+                  (identifier))
+                (type
+                  (identifier))
+                (type
+                  (int_literal)))))))
+      (bool_literal)))
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (memory_statement
+        (type
+          (array_type
+            (type
+              (builtin_type)
+              (generic_list
+                (type
+                  (int_literal))))
+            (type
+              (int_literal))))
+        (initial
+          (array_literal
+            (int_literal)
+            (int_literal)))
+        (braced_parameter_list
+          (typed_parameter
+            (parameter
+              (identifier))
+            (type
+              (identifier)
+              (generic_list
+                (type
+                  (identifier))
+                (type
+                  (identifier))
+                (type
+                  (int_literal)))))))
+      (bool_literal))))
+
+
+===
+Bare memory
+===
+
+fn x() {
+  memory {};
+  true
+}
+
+---
+
+(source_file
+  (unit_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (memory_statement
+        (braced_parameter_list))
+      (bool_literal))))

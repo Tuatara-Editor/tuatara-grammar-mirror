@@ -40,6 +40,7 @@ module.exports = grammar({
             'where',
             'gen',
             'extern',
+            'memory',
             'unsafe',
         ],
     },
@@ -50,7 +51,7 @@ module.exports = grammar({
         [$.function_call, $._simple_base_expression],
         [$.field_access, $.method_call]
     ],
-    
+
 
     rules: {
         source_file: $ => repeat($._item),
@@ -305,6 +306,7 @@ module.exports = grammar({
             seq($.let_binding, ';'),
             seq($.set_statement, ';'),
             seq($.reg_statement, ';'),
+            seq($.memory_statement, ';'),
             seq($.pipeline_reg_marker, ';'),
             seq($.assert_statement, ';'),
             seq($.decl_statement, ';'),
@@ -326,9 +328,16 @@ module.exports = grammar({
             ')',
             $.pattern,
             optional(seq(':', $.type)),
-            repeat(choice($.reg_reset, $.reg_initial)),
+            repeat(choice($.reset, $.initial)),
             '=',
             $._expression,
+        ),
+
+        memory_statement: $ => seq(
+            'memory',
+            optional(seq(':', $.type)),
+            repeat(choice($.initial)),
+            $.braced_parameter_list,
         ),
 
         set_statement: $ => seq(
@@ -345,7 +354,7 @@ module.exports = grammar({
 
         assert_statement: $ => seq('assert', $._expression),
 
-        reg_reset: $ => seq(
+        reset: $ => seq(
             'reset',
             '(',
             $._expression,
@@ -354,7 +363,7 @@ module.exports = grammar({
             ')',
         ),
 
-        reg_initial: $ => seq(
+        initial: $ => seq(
             'initial',
             '(',
             $._expression,
