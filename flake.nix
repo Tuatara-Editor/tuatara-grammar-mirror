@@ -1,5 +1,5 @@
 {
-  inputs.tree-sitter.url = "github:tree-sitter/tree-sitter?ref=v0.27.1";
+  inputs.tree-sitter.url = "github:tree-sitter/tree-sitter?ref=v0.27.2";
 
   outputs = { tree-sitter, ... }: {
     devShells = builtins.mapAttrs (system: pkgs: {
