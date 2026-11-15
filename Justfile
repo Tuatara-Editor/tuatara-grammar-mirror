@@ -1,5 +1,7 @@
 set fallback
 
+import? './Justfile.local'
+
 alias t := test
 alias p := parse
 alias w := wasm
