@@ -22,3 +22,5 @@ log.html
 a.out.js
 
 /.direnv/
+
+__pycache__
