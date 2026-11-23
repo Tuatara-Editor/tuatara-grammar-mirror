@@ -208,6 +208,21 @@
 (changelog
   "%changelog" @type.definition)
 
+(changelog_entry
+  ["*" "-"] @markup.list)
+
+(changelog_header
+  date: (changelog_date) @constant)
+
+(changelog_header
+  author: (changelog_author) @label)
+
+(changelog_header
+  (email) @string.special.url)
+
+(changelog_header
+  version: (changelog_version) @number)
+
 ; =============================================================================
 ; MACROS
 ; =============================================================================
