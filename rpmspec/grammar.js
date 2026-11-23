@@ -983,8 +983,9 @@ module.exports = grammar({
                     field('name', alias($.macro_name, $.identifier)),
                     optional($.parametric_options),
                     // Space is required after name/opts, but may be consumed by extras
-                    // when followed by line continuation
-                    field('value', $._macro_value)
+                    // when followed by line continuation. Without a value, rpm fails when
+                    // it reads the line, but not in the branch of a conditional it skips.
+                    optional(field('value', $._macro_value))
                 )
             ),
 

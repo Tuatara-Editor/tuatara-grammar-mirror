@@ -12,6 +12,34 @@ Macros (%define)
     (word)))
 
 ===============================================================================
+Macros (%define without a value, in a conditional)
+===============================================================================
+
+%if 0%{?rhel} > 7
+%define dpdkarches x86_64
+%else
+%define dpdkarches
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (if_statement
+    (binary_expression
+      (concatenation
+        (integer)
+        (macro_expansion
+          (conditional_expansion
+            (identifier))))
+      (integer))
+    (macro_definition
+      (identifier)
+      (word))
+    (else_clause
+      (macro_definition
+        (identifier)))))
+
+===============================================================================
 Macros (%global)
 ===============================================================================
 
