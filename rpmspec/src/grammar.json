@@ -3428,11 +3428,47 @@
           },
           {
             "type": "SYMBOL",
+            "name": "prep_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "generate_buildrequires"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "conf_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "build_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "install_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "check_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "clean_scriptlet"
+          },
+          {
+            "type": "SYMBOL",
             "name": "runtime_scriptlet"
           },
           {
             "type": "SYMBOL",
             "name": "runtime_scriptlet_interpreter"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "trigger"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "file_trigger"
           },
           {
             "type": "SYMBOL",

@@ -656,15 +656,21 @@ typedef bool (*keyword_checker_fn)(const char *, size_t);
  *
  * @param lexer The Tree-sitter lexer (position will be restored)
  * @param checker Function to check if a keyword matches
+ * @param nestable If not NULL, a matching keyword that it also matches is
+ *        ignored after a line of script content: its section then starts
+ *        inside the conditional. Comments, %dnl, macro definitions and
+ *        conditionals are not script content.
  * @return true if the body contains matching keywords, false otherwise
  */
 static bool conditional_body_has_keyword(TSLexer *lexer,
-                                         keyword_checker_fn checker)
+                                         keyword_checker_fn checker,
+                                         keyword_checker_fn nestable)
 {
     /* Track nesting depth of conditionals */
     int32_t nesting = 1; /* We're already inside one %if */
     int32_t lines_scanned = 0;
     bool at_line_start = true;
+    bool after_script = false;
 
     /* Scan character by character, looking for matching keywords */
     while (!lexer->eof(lexer) && lines_scanned < MAX_LOOKAHEAD_LINES) {
@@ -685,6 +691,11 @@ static bool conditional_body_has_keyword(TSLexer *lexer,
             /* Whitespace at line start - still at line start */
             lexer->advance(lexer, false);
             continue;
+        }
+
+        /* A line that starts with neither % nor # is script content */
+        if (at_line_start && lines_scanned > 0 && c != '%' && c != '#') {
+            after_script = true;
         }
 
         if (c == '%' && at_line_start) {
@@ -720,9 +731,27 @@ static bool conditional_body_has_keyword(TSLexer *lexer,
                     nesting++;
                 }
                 /* Check using the provided checker function */
-                else if (checker(id_buf, id_len)) {
+                else if (checker(id_buf, id_len) &&
+                         !(after_script && nestable &&
+                           nestable(id_buf, id_len))) {
                     return true;
                 }
+                /* Any other macro is script content */
+                else if (lines_scanned > 0 &&
+                         !strequal("else", id_buf, id_len) &&
+                         !strequal("elif", id_buf, id_len) &&
+                         !strequal("elifarch", id_buf, id_len) &&
+                         !strequal("elifos", id_buf, id_len) &&
+                         !strequal("dnl", id_buf, id_len) &&
+                         !strequal("global", id_buf, id_len) &&
+                         !strequal("define", id_buf, id_len) &&
+                         !strequal("undefine", id_buf, id_len)) {
+                    after_script = true;
+                }
+            }
+            /* A macro like %{name} or %(cmd) is script content */
+            else if (lines_scanned > 0) {
+                after_script = true;
             }
             at_line_start = false;
         } else {
@@ -741,21 +770,33 @@ static bool conditional_body_has_keyword(TSLexer *lexer,
  *
  * Used to determine if a conditional inside a scriptlet is top-level
  * (contains sections like %files, %package) or scriptlet-level.
+ * Sections matched by nestable may start inside a scriptlet-level
+ * conditional, after its script lines.
  */
-static bool conditional_body_has_section(TSLexer *lexer)
+static bool conditional_body_has_section(TSLexer *lexer,
+                                         keyword_checker_fn nestable)
 {
-    return conditional_body_has_keyword(lexer, is_section_keyword);
+    return conditional_body_has_keyword(lexer, is_section_keyword, nestable);
 }
 
 /**
- * @brief Lookahead to check if %if body contains scriptlet keywords
+ * @brief Check if a string matches a section keyword other than files
+ */
+static bool is_other_section_keyword(const char *str, size_t len)
+{
+    return is_scriptlet_keyword(str, len) || is_subsection_keyword(str, len);
+}
+
+/**
+ * @brief Lookahead to check if %if body contains non-files section keywords
  *
  * Used inside %files sections to determine if a conditional should exit
- * files context. %files can contain nested %files but not scriptlets.
+ * files context. %files can contain nested %files but not scriptlets or
+ * subsections like %package and %description.
  */
-static bool conditional_body_has_scriptlet(TSLexer *lexer)
+static bool conditional_body_has_other_section(TSLexer *lexer)
 {
-    return conditional_body_has_keyword(lexer, is_scriptlet_keyword);
+    return conditional_body_has_keyword(lexer, is_other_section_keyword, NULL);
 }
 
 /**
@@ -912,13 +953,14 @@ static bool scan_macro(TSLexer *lexer, const bool *valid_symbols)
  * Uses cached result if available, otherwise performs lookahead and caches.
  */
 static bool conditional_body_has_section_cached(struct Scanner *scanner,
-                                                TSLexer *lexer)
+                                                TSLexer *lexer,
+                                                keyword_checker_fn nestable)
 {
     if (scanner->lookahead_cache_valid) {
         return scanner->lookahead_has_section;
     }
 
-    bool result = conditional_body_has_section(lexer);
+    bool result = conditional_body_has_section(lexer, nestable);
     scanner->lookahead_cache_valid = true;
     scanner->lookahead_has_section = result;
     return result;
@@ -995,19 +1037,19 @@ select_conditional_token_type(struct Scanner *scanner,
      * Files context with top-level also valid - use lookahead
      *
      * When both files_valid and top_valid are true, we need to check
-     * if the conditional body contains SCRIPTLET keywords (like %pre, %post).
-     * If it does, we should use top_level_if to allow the scriptlet to
-     * be parsed correctly, not files_if which would try to parse
-     * %pre as a file path.
+     * if the conditional body contains section keywords other than
+     * %files: scriptlets (like %pre, %post) or subsections (like %package,
+     * %description). If it does, we should use top_level_if to allow the
+     * section to be parsed correctly, not files_if which would try to
+     * parse %pre or %package as a file path.
      *
-     * Note: We only check for scriptlet keywords, NOT %files or subsection
-     * keywords, because nested %files sections ARE valid inside files
-     * conditionals (e.g., %if %{with x} ... %files subpkg ... %endif).
+     * Note: We do not check for %files, because nested %files sections ARE
+     * valid inside files conditionals (e.g., %if %{with x} ... %files
+     * subpkg ... %endif).
      */
     if (ctx->files_valid && ctx->top_valid) {
-        bool has_scriptlet = conditional_body_has_scriptlet(lexer);
-        if (has_scriptlet) {
-            /* Body contains scriptlet - use top-level */
+        if (conditional_body_has_other_section(lexer)) {
+            /* Body contains another section - use top-level */
             return ctx->top;
         }
         /* Body only contains files content - use files context */
@@ -1038,7 +1080,17 @@ select_conditional_token_type(struct Scanner *scanner,
 
     /* Ambiguous: top + subsection or top + scriptlet - use lookahead */
     if (ctx->top_valid && (ctx->subsection_valid || ctx->scriptlet_valid)) {
-        bool has_section = conditional_body_has_section_cached(scanner, lexer);
+        /*
+         * In a scriptlet, the scriptlet sections may start in the
+         * conditional after script lines, like %generate_buildrequires in
+         * the %else of a %prep
+         */
+        bool has_section = conditional_body_has_section_cached(
+            scanner,
+            lexer,
+            ctx->scriptlet_valid && !ctx->subsection_valid
+                ? is_scriptlet_keyword
+                : NULL);
         /* Invalidate cache for next conditional */
         scanner->lookahead_cache_valid = false;
         if (has_section) {

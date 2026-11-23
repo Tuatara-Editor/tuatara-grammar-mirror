@@ -5439,6 +5439,30 @@
             "named": true
           },
           {
+            "type": "build_scriptlet",
+            "named": true
+          },
+          {
+            "type": "check_scriptlet",
+            "named": true
+          },
+          {
+            "type": "clean_scriptlet",
+            "named": true
+          },
+          {
+            "type": "conf_scriptlet",
+            "named": true
+          },
+          {
+            "type": "file_trigger",
+            "named": true
+          },
+          {
+            "type": "generate_buildrequires",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           },
@@ -5448,6 +5472,10 @@
           },
           {
             "type": "ifos_statement",
+            "named": true
+          },
+          {
+            "type": "install_scriptlet",
             "named": true
           },
           {
@@ -5467,6 +5495,10 @@
             "named": true
           },
           {
+            "type": "prep_scriptlet",
+            "named": true
+          },
+          {
             "type": "runtime_scriptlet",
             "named": true
           },
@@ -5480,6 +5512,10 @@
           },
           {
             "type": "setup_macro",
+            "named": true
+          },
+          {
+            "type": "trigger",
             "named": true
           }
         ]
@@ -5517,6 +5553,30 @@
             "named": true
           },
           {
+            "type": "build_scriptlet",
+            "named": true
+          },
+          {
+            "type": "check_scriptlet",
+            "named": true
+          },
+          {
+            "type": "clean_scriptlet",
+            "named": true
+          },
+          {
+            "type": "conf_scriptlet",
+            "named": true
+          },
+          {
+            "type": "file_trigger",
+            "named": true
+          },
+          {
+            "type": "generate_buildrequires",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           },
@@ -5526,6 +5586,10 @@
           },
           {
             "type": "ifos_statement",
+            "named": true
+          },
+          {
+            "type": "install_scriptlet",
             "named": true
           },
           {
@@ -5545,6 +5609,10 @@
             "named": true
           },
           {
+            "type": "prep_scriptlet",
+            "named": true
+          },
+          {
             "type": "runtime_scriptlet",
             "named": true
           },
@@ -5558,6 +5626,10 @@
           },
           {
             "type": "setup_macro",
+            "named": true
+          },
+          {
+            "type": "trigger",
             "named": true
           }
         ]
@@ -5595,6 +5667,30 @@
             "named": true
           },
           {
+            "type": "build_scriptlet",
+            "named": true
+          },
+          {
+            "type": "check_scriptlet",
+            "named": true
+          },
+          {
+            "type": "clean_scriptlet",
+            "named": true
+          },
+          {
+            "type": "conf_scriptlet",
+            "named": true
+          },
+          {
+            "type": "file_trigger",
+            "named": true
+          },
+          {
+            "type": "generate_buildrequires",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           },
@@ -5604,6 +5700,10 @@
           },
           {
             "type": "ifos_statement",
+            "named": true
+          },
+          {
+            "type": "install_scriptlet",
             "named": true
           },
           {
@@ -5623,6 +5723,10 @@
             "named": true
           },
           {
+            "type": "prep_scriptlet",
+            "named": true
+          },
+          {
             "type": "runtime_scriptlet",
             "named": true
           },
@@ -5636,6 +5740,10 @@
           },
           {
             "type": "setup_macro",
+            "named": true
+          },
+          {
+            "type": "trigger",
             "named": true
           }
         ]
@@ -5659,6 +5767,30 @@
             "named": true
           },
           {
+            "type": "build_scriptlet",
+            "named": true
+          },
+          {
+            "type": "check_scriptlet",
+            "named": true
+          },
+          {
+            "type": "clean_scriptlet",
+            "named": true
+          },
+          {
+            "type": "conf_scriptlet",
+            "named": true
+          },
+          {
+            "type": "file_trigger",
+            "named": true
+          },
+          {
+            "type": "generate_buildrequires",
+            "named": true
+          },
+          {
             "type": "if_statement",
             "named": true
           },
@@ -5668,6 +5800,10 @@
           },
           {
             "type": "ifos_statement",
+            "named": true
+          },
+          {
+            "type": "install_scriptlet",
             "named": true
           },
           {
@@ -5687,6 +5823,10 @@
             "named": true
           },
           {
+            "type": "prep_scriptlet",
+            "named": true
+          },
+          {
             "type": "runtime_scriptlet",
             "named": true
           },
@@ -5700,6 +5840,10 @@
           },
           {
             "type": "setup_macro",
+            "named": true
+          },
+          {
+            "type": "trigger",
             "named": true
           }
         ]

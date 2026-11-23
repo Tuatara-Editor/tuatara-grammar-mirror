@@ -728,3 +728,49 @@ Files (parametric macro call in files body)
       (path
         (macro_expansion
           (identifier))))))
+
+===============================================================================
+Files (conditional subpackage after files body)
+===============================================================================
+
+%files
+/usr/bin/foo
+
+%if 0%{?coverage:1}
+%package testresults
+Summary: Coverage files
+%description testresults
+Coverage files.
+%files testresults
+/usr/share/foo
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (files
+    (file
+      (path)))
+  (if_statement
+    condition: (concatenation
+      (integer)
+      (macro_expansion
+        (conditional_expansion
+          condition: (identifier)
+          consequence: (text
+            (text_content)))))
+    consequence: (package
+      name: (identifier)
+      (package_tag
+        (tag)
+        value: (concatenation
+          (word)
+          (word))))
+    consequence: (description
+      name: (identifier)
+      (text
+        (text_content)))
+    consequence: (files
+      name: (identifier)
+      (file
+        (path)))))

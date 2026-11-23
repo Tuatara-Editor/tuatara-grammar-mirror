@@ -637,3 +637,73 @@ make arm
         (word)
         (file
           (path))))))
+
+===============================================================================
+Conditionals (%if with subpackage after a comment in a scriptlet)
+===============================================================================
+
+%prep
+%autosetup -p1
+%if 0%{?x}
+%dnl a comment
+%package sub
+Summary: s
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (autosetup_macro
+        (builtin)
+        (macro_option))))
+  (if_statement
+    (concatenation
+      (integer)
+      (macro_expansion
+        (conditional_expansion
+          (identifier))))
+    (comment)
+    (package
+      (identifier)
+      (package_tag
+        (tag)
+        (word)))))
+
+===============================================================================
+Conditionals (%if with trigger after script lines in a scriptlet)
+===============================================================================
+
+%prep
+%setup
+%if 0%{?x}
+make
+%triggerin -- foo
+echo t
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (setup_macro
+        (builtin))
+      (if_statement
+        (concatenation
+          (integer)
+          (macro_expansion
+            (conditional_expansion
+              (identifier))))
+        (script_line
+          (script_content))
+        (trigger
+          (trigger_condition
+            (dependency
+              (word)))
+          (script_block
+            (script_line
+              (script_content))))))))

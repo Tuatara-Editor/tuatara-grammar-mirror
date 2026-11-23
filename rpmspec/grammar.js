@@ -1412,8 +1412,20 @@ module.exports = grammar({
             repeat1(
                 choice(
                     $._scriptlet_compound_statements,
+                    // A scriptlet section starting in the conditional, after
+                    // script lines, like %generate_buildrequires in the %else
+                    // of a %prep
+                    $.prep_scriptlet,
+                    $.generate_buildrequires,
+                    $.conf_scriptlet,
+                    $.build_scriptlet,
+                    $.install_scriptlet,
+                    $.check_scriptlet,
+                    $.clean_scriptlet,
                     $.runtime_scriptlet,
                     $.runtime_scriptlet_interpreter,
+                    $.trigger,
+                    $.file_trigger,
                     $.macro_definition,
                     $.macro_undefinition,
                     $.setup_macro,

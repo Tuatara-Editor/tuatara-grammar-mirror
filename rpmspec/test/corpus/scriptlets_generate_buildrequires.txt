@@ -43,3 +43,55 @@ echo "prepending to generate_buildrequires"
     (script_block
       (script_line
         (script_content)))))
+
+===============================================================================
+%generate_buildrequires starting in a conditional of %prep
+===============================================================================
+
+%prep
+%autosetup -p1
+%if 0%{?rhel} < 9
+ln -s setup27.py setup.py
+%else
+sed -i s/a/b/ pyproject.toml
+%generate_buildrequires
+%pyproject_buildrequires
+%endif
+
+%build
+make
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (autosetup_macro
+        (builtin)
+        (macro_option))
+      (script_line
+        (if_statement
+          (binary_expression
+            (concatenation
+              (integer)
+              (macro_expansion
+                (conditional_expansion
+                  (identifier))))
+            (integer))
+          (script_line
+            (script_content))
+          (scriptlet_else_clause
+            (script_line
+              (script_content))
+            (generate_buildrequires
+              (section_generate_buildrequires)
+              (script_block
+                (script_line
+                  (macro_simple_expansion
+                    (simple_macro))))))))))
+  (build_scriptlet
+    (section_build)
+    (script_block
+      (script_line
+        (script_content)))))
