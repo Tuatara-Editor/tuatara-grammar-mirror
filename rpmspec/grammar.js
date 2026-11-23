@@ -3232,7 +3232,10 @@ module.exports = grammar({
                             repeat(seq(/[ \t]+/, $.string, /\n/))
                         ),
                         // Legacy format: item without leading - (must start with non-whitespace)
-                        seq(/[^\s*%-]/, optional($.string), /\n/)
+                        seq(/[^\s*%-]/, optional($.string), /\n/),
+                        // Legacy format starting with an escaped percent:
+                        // %%{_prefix}/lib/debug/... (a literal %{_prefix})
+                        seq(token(prec(1, '%%')), optional($.string), /\n/)
                     )
                 )
             ),

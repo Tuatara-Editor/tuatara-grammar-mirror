@@ -162,3 +162,47 @@ Changelog (macro line before entries)
         (changelog_version))
       (string
         (string_content)))))
+
+===============================================================================
+Changelog (line starting with escaped percent)
+===============================================================================
+
+%changelog
+* Mon Feb  8 2010 David Malcolm <dmalcolm@redhat.com> - 3.1.1-24
+- move the -gdb.py file from %%{_libdir}/INSTSONAME-gdb.py to
+%%{_prefix}/lib/debug/%%{_libdir}/INSTSONAME.debug-gdb.py to avoid noise from
+ldconfig (bug 562980)
+
+* Mon Feb  1 2010 A <a@b> - 1
+- x
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)
+        (macro_simple_expansion
+          (escaped_percent))
+        (string_content))
+      (string
+        (string_content)
+        (macro_simple_expansion
+          (escaped_percent))
+        (string_content))
+      (string
+        (string_content)))
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))))
