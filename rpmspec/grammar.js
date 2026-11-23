@@ -2110,15 +2110,32 @@ module.exports = grammar({
                             'content',
                             choice(
                                 $.nested_qualified_dependency, // Nested: bundled(golang(...))
-                                $.macro_expansion, // Macro: %{pkgname}
-                                $.macro_simple_expansion, // Simple macro: %pkgname
-                                $.identifier, // Simple identifier: Carp, pytest
-                                $.word // Complex: x86-64, glib-2.0, golang.org/x/arch
+                                $._dependency_qualifier_piece,
+                                // Joined pieces: perl(:MODULE_COMPAT_%(...)), perl(Foo::%{bar})
+                                alias(
+                                    $._dependency_qualifier_concatenation,
+                                    $.concatenation
+                                )
                             )
                         )
                     ),
                     ')'
                 )
+            ),
+
+        _dependency_qualifier_concatenation: ($) =>
+            seq(
+                $._dependency_qualifier_piece,
+                repeat1($._dependency_qualifier_piece)
+            ),
+
+        _dependency_qualifier_piece: ($) =>
+            choice(
+                $.macro_expansion, // Macro: %{pkgname}
+                $.macro_simple_expansion, // Simple macro: %pkgname
+                $.macro_shell_expansion, // Shell: %(echo $version)
+                $.identifier, // Simple identifier: Carp, pytest
+                $.word // Complex: x86-64, glib-2.0, golang.org/x/arch
             ),
 
         // Nested qualifier for bundled(golang(...)) patterns

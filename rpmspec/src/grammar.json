@@ -6084,19 +6084,16 @@
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "macro_expansion"
+                      "name": "_dependency_qualifier_piece"
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "macro_simple_expansion"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "identifier"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "word"
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_dependency_qualifier_concatenation"
+                      },
+                      "named": true,
+                      "value": "concatenation"
                     }
                   ]
                 }
@@ -6112,6 +6109,47 @@
           }
         ]
       }
+    },
+    "_dependency_qualifier_concatenation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_dependency_qualifier_piece"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_dependency_qualifier_piece"
+          }
+        }
+      ]
+    },
+    "_dependency_qualifier_piece": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "macro_expansion"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_simple_expansion"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_shell_expansion"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word"
+        }
+      ]
     },
     "nested_qualified_dependency": {
       "type": "SEQ",

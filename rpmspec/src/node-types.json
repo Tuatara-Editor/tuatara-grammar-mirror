@@ -1346,6 +1346,10 @@
         {
           "type": "_primary_expression",
           "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
         }
       ]
     }
@@ -1524,11 +1528,19 @@
         "required": false,
         "types": [
           {
+            "type": "concatenation",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
           {
             "type": "macro_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_shell_expansion",
             "named": true
           },
           {

@@ -262,3 +262,45 @@ Provides: deprecated()
     (qualified_dependency
       (word)
       (dependency_qualifier))))
+
+===============================================================================
+Dependency qualifiers (joined pieces and shell expansion)
+===============================================================================
+
+Requires: perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
+Requires: perl(Foo::%{bar})
+Requires: foo(%(echo 5))
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    value: (qualified_dependency
+      name: (word)
+      qualifier: (dependency_qualifier
+        content: (concatenation
+          (word)
+          (macro_shell_expansion
+            (shell_command
+              (script_code)
+              (macro_expansion
+                (identifier))
+              (script_code)))))))
+  (preamble_tag
+    (dependency_tag)
+    value: (qualified_dependency
+      name: (word)
+      qualifier: (dependency_qualifier
+        content: (concatenation
+          (word)
+          (macro_expansion
+            (identifier))))))
+  (preamble_tag
+    (dependency_tag)
+    value: (qualified_dependency
+      name: (word)
+      qualifier: (dependency_qualifier
+        content: (macro_shell_expansion
+          (shell_command
+            (script_code)))))))
