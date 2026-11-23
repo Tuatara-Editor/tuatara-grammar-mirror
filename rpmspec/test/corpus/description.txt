@@ -387,3 +387,30 @@ Use %define name value to define a macro.
     (text
       (text_content)
       (text_content))))
+
+===============================================================================
+Description (name after the blanks)
+:cst
+===============================================================================
+
+%description libs
+Libraries.
+
+%description -l de	libs
+Bibliotheken.
+
+-------------------------------------------------------------------------------
+
+1:0  - 6:0    spec
+1:0  - 2:10     description
+1:0  - 1:12       "%description"
+1:13 - 1:17       name: identifier `libs`
+2:0  - 2:10       text
+2:0  - 2:10         text_content `Libraries.`
+4:0  - 5:13     description
+4:0  - 4:12       "%description"
+4:13 - 4:15       "-l"
+4:16 - 4:18       locale: locale `de`
+4:19 - 4:23       name: identifier `libs`
+5:0  - 5:13       text
+5:0  - 5:13         text_content `Bibliotheken.`

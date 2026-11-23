@@ -2461,7 +2461,17 @@ module.exports = grammar({
             prec.right(
                 seq(
                     '%description',
-                    optional(seq('-l', field('locale', $.locale))),
+                    // The blanks after it and after its locale, rather than in its
+                    // name: its inline text may start with blanks, so they are no
+                    // separators there
+                    optional($._description_blank),
+                    optional(
+                        seq(
+                            '-l',
+                            field('locale', $.locale),
+                            optional($._description_blank)
+                        )
+                    ),
                     optional(
                         choice(
                             seq(
@@ -2478,6 +2488,8 @@ module.exports = grammar({
                     optional($._description_content) // Multi-line content with conditionals
                 )
             ),
+
+        _description_blank: (_) => token.immediate(prec(2, /[ \t]+/)),
 
         // Content allowed inside %description sections
         // Includes text, description-specific conditionals (%if/%endif with
