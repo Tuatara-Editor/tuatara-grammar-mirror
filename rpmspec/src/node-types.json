@@ -1635,6 +1635,14 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
+            "named": true
+          },
+          {
             "type": "os",
             "named": true
           },
@@ -1694,6 +1702,14 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
             "named": true
           },
           {
@@ -1777,6 +1793,14 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
+            "named": true
+          },
+          {
             "type": "os",
             "named": true
           },
@@ -1819,6 +1843,14 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "macro_definition",
+          "named": true
+        },
+        {
+          "type": "macro_undefinition",
+          "named": true
+        },
         {
           "type": "text",
           "named": true

@@ -110,6 +110,9 @@ enum TokenType {
     /* Zero-width marker before a macro joined to the previous part of a
        dependency name, without blanks between them */
     MACRO_JOIN,
+    /* Zero-width marker before a macro definition line in text content */
+    TEXT_MACRO_DEFINITION_START, /**< Before %define/%global/%undefine at line
+                                    start inside text */
     /* Newline token for explicit line termination */
     NEWLINE,    /**< Newline character for line-sensitive contexts */
     END_OF_FILE /**< Empty token at the end of the file */
@@ -1433,6 +1436,17 @@ rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
     }
 
     /*
+     * Text content (like %description) spans lines, so the grammar cannot
+     * tell a %define line from text. Remember whether the scan starts at a
+     * line start, before whitespace skipping moves the lexer. get_column
+     * reads the line again from its start, so the scanner calls it only
+     * where such a line can start: elsewhere, a long line would take a
+     * quadratic time.
+     */
+    bool text_define_line_start = valid_symbols[TEXT_MACRO_DEFINITION_START] &&
+                                  lexer->get_column(lexer) == 0;
+
+    /*
      * 0. Handle newlines for line-sensitive contexts
      *
      * When the grammar expects a newline (valid_symbols[NEWLINE] is true),
@@ -1484,6 +1498,9 @@ rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
                 }
                 /* Skip carriage return as whitespace */
             }
+            if (lexer->lookahead == '\n' || lexer->lookahead == '\r') {
+                text_define_line_start = true;
+            }
             lexer->advance(lexer, true); /* skip */
         }
     }
@@ -1503,8 +1520,18 @@ rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
     bool conditionals_valid = any_conditional_valid(valid_symbols);
     bool parametric_valid = valid_symbols[PARAMETRIC_MACRO_NAME];
     bool sections_valid = any_section_token_valid(valid_symbols);
+    /*
+     * rpm expands every line of a %description as it reads it, so a line
+     * starting with %define, %global or %undefine defines a macro. A
+     * zero-width marker before it ends the text there. Skipped during
+     * error recovery, where every token is valid.
+     */
+    bool text_define_valid =
+        valid_symbols[TEXT_MACRO_DEFINITION_START] && text_define_line_start &&
+        !(valid_symbols[EXPAND_CODE] && valid_symbols[SCRIPT_CODE]);
 
-    if (conditionals_valid || parametric_valid || sections_valid) {
+    if (conditionals_valid || parametric_valid || sections_valid ||
+        text_define_valid) {
         /*
          * Determine if parametric macros should match in this context.
          *
@@ -1531,7 +1558,17 @@ rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
                                                keyword,
                                                sizeof(keyword),
                                                &keyword_len)) {
-                /* Try conditional first (highest priority) */
+                /* Macro definition line inside text: zero-width marker */
+                if (text_define_valid &&
+                    (strequal("define", keyword, keyword_len) ||
+                     strequal("global", keyword, keyword_len) ||
+                     strequal("undefine", keyword, keyword_len)) &&
+                    is_horizontal_space(lexer->lookahead)) {
+                    lexer->result_symbol = TEXT_MACRO_DEFINITION_START;
+                    return true;
+                }
+
+                /* Try conditional (highest priority among keywords) */
                 if (conditionals_valid &&
                     is_cond_keyword(keyword, keyword_len)) {
                     if (try_scan_conditional(scanner,

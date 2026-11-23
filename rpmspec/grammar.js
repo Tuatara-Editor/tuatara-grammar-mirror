@@ -241,6 +241,9 @@ module.exports = grammar({
         // Zero-width marker before a macro joined to the previous part of a
         // dependency name: a blank between them starts another dependency
         $._macro_join,
+        // Zero-width marker before a %define/%global/%undefine line inside
+        // text content, so the text ends there instead of absorbing it
+        $._text_macro_definition_start,
         // Newline token for explicit line termination
         /\n/,
         // Empty token at the end of the file
@@ -2468,11 +2471,15 @@ module.exports = grammar({
             ),
 
         // Content allowed inside %description sections
-        // Includes text and description-specific conditionals (%if/%endif with text)
+        // Includes text, description-specific conditionals (%if/%endif with
+        // text) and macro definitions: rpm expands each description line as
+        // it reads it, so a %define/%global line defines its macro
         _description_content: ($) =>
             repeat1(
                 choice(
                     $.text,
+                    seq($._text_macro_definition_start, $.macro_definition),
+                    seq($._text_macro_definition_start, $.macro_undefinition),
                     $._description_if_statement,
                     $._description_ifarch_statement,
                     $._description_ifos_statement

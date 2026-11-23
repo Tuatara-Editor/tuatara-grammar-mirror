@@ -7046,6 +7046,32 @@
             "name": "text"
           },
           {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_text_macro_definition_start"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "macro_definition"
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_text_macro_definition_start"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "macro_undefinition"
+              }
+            ]
+          },
+          {
             "type": "SYMBOL",
             "name": "_description_if_statement"
           },
@@ -13090,6 +13116,10 @@
     {
       "type": "SYMBOL",
       "name": "_macro_join"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_text_macro_definition_start"
     },
     {
       "type": "PATTERN",

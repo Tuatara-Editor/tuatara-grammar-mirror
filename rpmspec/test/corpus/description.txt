@@ -343,3 +343,47 @@ Inline text after a space.
         (identifier)))
     (text
       (text_content))))
+
+===============================================================================
+Description (macro definitions after text)
+===============================================================================
+
+%description
+Some text.
+
+%define templatedir %{_datadir}/templates
+  %global other 1
+%undefine other
+
+-------------------------------------------------------------------------------
+
+(spec
+  (description
+    (text
+      (text_content))
+    (macro_definition
+      name: (identifier)
+      value: (macro_expansion
+        (identifier))
+      value: (word))
+    (macro_definition
+      name: (identifier)
+      value: (integer))
+    (macro_undefinition
+      (builtin)
+      name: (identifier))))
+
+===============================================================================
+Description (define in the middle of a line is text)
+===============================================================================
+
+%description
+Use %define name value to define a macro.
+
+-------------------------------------------------------------------------------
+
+(spec
+  (description
+    (text
+      (text_content)
+      (text_content))))
