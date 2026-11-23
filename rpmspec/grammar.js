@@ -912,7 +912,12 @@ module.exports = grammar({
                         choice(
                             alias($.macro_name, $.identifier),
                             // %{?-f:...} - option references in parametric macros
-                            alias($._macro_option_reference, $.macro_option)
+                            alias($._macro_option_reference, $.macro_option),
+                            // %{?1:...} - positional argument given
+                            alias(
+                                token.immediate(/[0-9]+/),
+                                $.special_variable_name
+                            )
                         )
                     ),
                     optional(

@@ -1845,6 +1845,18 @@
                   },
                   "named": true,
                   "value": "macro_option"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9]+"
+                    }
+                  },
+                  "named": true,
+                  "value": "special_variable_name"
                 }
               ]
             }

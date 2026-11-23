@@ -641,3 +641,30 @@ Provides: %1 \
       (special_macro))
     value: (line_continuation)
     value: (word)))
+
+===============================================================================
+Macro expansion (positional argument conditions)
+===============================================================================
+
+%define m() %{?1:first} %{!?2:no second} %{?1}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    name: (identifier)
+    (parametric_options)
+    value: (macro_expansion
+      (conditional_expansion
+        condition: (special_variable_name)
+        consequence: (text
+          (text_content))))
+    value: (macro_expansion
+      (conditional_expansion
+        operator: (negation_operator)
+        condition: (special_variable_name)
+        consequence: (text
+          (text_content))))
+    value: (macro_expansion
+      (conditional_expansion
+        condition: (special_variable_name)))))
