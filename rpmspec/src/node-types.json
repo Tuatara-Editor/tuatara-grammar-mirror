@@ -2733,7 +2733,15 @@
           "named": true
         },
         {
+          "type": "macro_definition",
+          "named": true
+        },
+        {
           "type": "macro_parametric_expansion",
+          "named": true
+        },
+        {
+          "type": "macro_undefinition",
           "named": true
         },
         {
@@ -2786,7 +2794,15 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
             "type": "macro_parametric_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
             "named": true
           }
         ]
@@ -2840,7 +2856,15 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
             "type": "macro_parametric_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
             "named": true
           }
         ]
@@ -2894,7 +2918,15 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
             "type": "macro_parametric_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
             "named": true
           }
         ]
@@ -2934,7 +2966,15 @@
             "named": true
           },
           {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
             "type": "macro_parametric_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
             "named": true
           }
         ]

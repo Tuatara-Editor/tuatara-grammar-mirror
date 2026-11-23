@@ -1595,13 +1595,16 @@ module.exports = grammar({
             ),
 
         // Content allowed inside files conditionals (files section context)
-        // Allows: nested conditionals, defattr, file entries, and nested %files sections
+        // Allows: nested conditionals, defattr, macro definitions, file
+        // entries, and nested %files sections
         // Nested %files needed for cases like: %if %{with dc} ... %files subpkg ... %endif
         _files_conditional_content: ($) =>
             repeat1(
                 choice(
                     $._files_compound_statements,
                     $.defattr,
+                    $.macro_definition,
+                    $.macro_undefinition,
                     $.macro_parametric_expansion,
                     $.file,
                     $.files
@@ -3088,6 +3091,8 @@ module.exports = grammar({
                         choice(
                             $._files_compound_statements, // Conditional file inclusion (files context)
                             $.defattr, // Default file attributes
+                            $.macro_definition, // %define, %global
+                            $.macro_undefinition, // %undefine
                             $.macro_parametric_expansion, // Macro calls like %python_alternative %{_bindir}/foo
                             $.file // Individual file entries
                         )

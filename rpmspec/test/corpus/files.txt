@@ -774,3 +774,45 @@ Coverage files.
       name: (identifier)
       (file
         (path)))))
+
+===============================================================================
+Files (macro definitions in body)
+===============================================================================
+
+%files
+/a
+%undefine _debuginfo_subpackages
+ %global foo bar
+%{_bindir}/b
+%if 1
+%define x 1
+/c
+%endif
+%doc README
+
+-------------------------------------------------------------------------------
+
+(spec
+  (files
+    (file
+      (path))
+    (macro_undefinition
+      (builtin)
+      name: (identifier))
+    (macro_definition
+      name: (identifier)
+      value: (word))
+    (file
+      (path
+        (macro_expansion
+          (identifier))))
+    (if_statement
+      condition: (integer)
+      consequence: (macro_definition
+        name: (identifier)
+        value: (integer))
+      consequence: (file
+        (path)))
+    (file
+      (file_qualifier)
+      (path))))

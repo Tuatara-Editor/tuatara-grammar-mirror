@@ -4323,6 +4323,14 @@
           },
           {
             "type": "SYMBOL",
+            "name": "macro_definition"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "macro_undefinition"
+          },
+          {
+            "type": "SYMBOL",
             "name": "macro_parametric_expansion"
           },
           {
@@ -9690,6 +9698,14 @@
                 {
                   "type": "SYMBOL",
                   "name": "defattr"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "macro_definition"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "macro_undefinition"
                 },
                 {
                   "type": "SYMBOL",
