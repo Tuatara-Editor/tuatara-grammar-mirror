@@ -95,6 +95,20 @@ const SETUP_FLAGS = ['c', 'C', 'D', 'T', 'q'];
 const AUTOSETUP_FLAGS = ['v', 'N', 'c', 'C', 'D', 'T'];
 
 /**
+ * A literal version of a dependency: [epoch:]version[-release]
+ */
+function dependencyVersion() {
+    const digits = repeat1(/[0-9]+_?/);
+    return seq(
+        optional(seq(digits, ':')), // Optional epoch: N:
+        digits,
+        optional(seq('.', digits)), // Optional minor version
+        optional(/[a-zA-Z0-9+._~]+/), // Optional version suffix
+        optional(seq('-', /[0-9]+[a-zA-Z0-9+._~]*/)) // Optional release
+    );
+}
+
+/**
  * Creates a build scriptlet rule with -a (append) and -p (prepend) options
  *
  * Build scriptlets support augmentation options since rpm >= 4.20.
@@ -218,6 +232,9 @@ module.exports = grammar({
         $.section_install,
         $.section_check,
         $.section_clean,
+        // Zero-width marker before a macro joined to the previous part of a
+        // dependency name: a blank between them starts another dependency
+        $._macro_join,
         // Newline token for explicit line termination
         /\n/,
         // Empty token at the end of the file
@@ -2169,41 +2186,63 @@ module.exports = grammar({
         _dependency_name_base: ($) =>
             choice(
                 $._dependency_name_concatenation, // %{name}-libs, foo%{?_isa}
-                $.word, // simple: foo
+                alias($._dependency_word, $.word), // simple: foo
                 $.macro_expansion, // %{name}
-                $.macro_simple_expansion // %name
+                $.macro_simple_expansion, // %name
+                $.macro_shell_expansion // %(echo foo)
             ),
 
-        // Concatenation of dependency name parts
+        // A word of a dependency name: commas separate the dependencies
+        _dependency_word: (_) =>
+            token(
+                seq(
+                    noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
+                    repeat(noneOf(...PACKAGE_NAME_SPECIAL_CHARS))
+                )
+            ),
+
+        // A word right after the previous part of a dependency name
+        _dependency_word_immediate: (_) =>
+            token.immediate(
+                seq(
+                    noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
+                    repeat(noneOf(...PACKAGE_NAME_SPECIAL_CHARS))
+                )
+            ),
+
+        _dependency_name_macro: ($) =>
+            choice(
+                $.macro_expansion,
+                $.macro_simple_expansion,
+                $.macro_shell_expansion
+            ),
+
+        // A part right after the previous one: a blank starts another dependency
+        _dependency_name_joined: ($) =>
+            choice(
+                alias($._dependency_word_immediate, $.word),
+                seq($._macro_join, $._dependency_name_macro)
+            ),
+
+        // Concatenation of dependency name parts, without blanks between them
         // Handles: %{name}-libs, foo%{?_isa}, %{name}%{?_isa}
         // Note: At least one macro must be present for concatenation
-        // (word + word would be two separate dependencies)
+        // (word + word would be one word)
         _dependency_name_concatenation: ($) =>
             prec.left(
                 PREC.dependency_concat,
                 choice(
                     // Starts with macro, followed by anything
                     seq(
-                        choice($.macro_expansion, $.macro_simple_expansion),
-                        repeat1(
-                            choice(
-                                $.word,
-                                $.macro_expansion,
-                                $.macro_simple_expansion
-                            )
-                        )
+                        $._dependency_name_macro,
+                        repeat1($._dependency_name_joined)
                     ),
                     // Starts with word, must be followed by macro (not another word)
                     seq(
-                        $.word,
-                        choice($.macro_expansion, $.macro_simple_expansion),
-                        repeat(
-                            choice(
-                                $.word,
-                                $.macro_expansion,
-                                $.macro_simple_expansion
-                            )
-                        )
+                        alias($._dependency_word, $.word),
+                        $._macro_join,
+                        $._dependency_name_macro,
+                        repeat($._dependency_name_joined)
                     )
                 )
             ),
@@ -2224,6 +2263,7 @@ module.exports = grammar({
                 alias($.dependency_version, $.version), // literal: 1.0.0-1.fc35
                 $.macro_expansion, // %{version}
                 $.macro_simple_expansion, // %version
+                $.macro_shell_expansion, // %(echo 1.0)
                 $.dependency_version_string // fallback: git hashes, arbitrary strings
             ),
 
@@ -2234,21 +2274,26 @@ module.exports = grammar({
                 seq(
                     choice(
                         alias($.dependency_version, $.version),
-                        $.macro_expansion,
-                        $.macro_simple_expansion
+                        alias($._dependency_epoch, $.version), // 1:%{version}
+                        $._dependency_name_macro
                     ),
+                    // Without blanks: a blank starts another dependency
                     repeat1(
-                        seq(
-                            optional(token.immediate('-')), // hyphen separator
-                            choice(
-                                alias($.dependency_version, $.version),
-                                $.macro_expansion,
-                                $.macro_simple_expansion
+                        choice(
+                            // -1, with its separator, rather than a dependency -1
+                            alias($._dependency_version_immediate, $.version),
+                            seq(
+                                optional(token.immediate(choice('-', ':'))), // %{epoch}:%{version}
+                                $._macro_join,
+                                $._dependency_name_macro
                             )
                         )
                     )
                 )
             ),
+
+        // Epoch before a macro: 1:%{version}
+        _dependency_epoch: (_) => token(prec(3, /[0-9]+:/)),
 
         // Comparison operators for dependencies
         // Note: spaces are required around these in RPM syntax
@@ -3752,22 +3797,13 @@ module.exports = grammar({
 
         // Dependency version: version with optional release for dependency specifications
         // Format: [epoch:]version[-release] - used in dependency contexts like Requires
-        dependency_version: ($) => {
-            const digits = repeat1(/[0-9]+_?/);
+        dependency_version: (_) => token(prec(3, dependencyVersion())),
 
-            return token(
-                prec(
-                    3,
-                    seq(
-                        optional(seq(digits, ':')), // Optional epoch: N:
-                        digits,
-                        optional(seq('.', digits)), // Optional minor version
-                        optional(/[a-zA-Z0-9+._~]+/), // Optional version suffix
-                        optional(seq('-', /[0-9]+[a-zA-Z0-9+._~]*/)) // Optional release
-                    )
-                )
-            );
-        },
+        // A version right after the previous part of a version: %{version}-1
+        _dependency_version_immediate: (_) =>
+            token.immediate(
+                prec(3, seq(optional(choice('-', ':')), dependencyVersion()))
+            ),
 
         // Arbitrary version string: for git hashes, commit IDs, etc.
         // Fallback when dependency_version doesn't match

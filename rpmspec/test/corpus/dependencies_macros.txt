@@ -154,3 +154,117 @@ BuildRequires: %{python_module pdfminer.six >= 20220319}
         argument: (word)
         argument: (word)
         argument: (integer)))))
+
+===============================================================================
+Dependencies with shell expansions
+===============================================================================
+
+Requires: %(echo foo)
+Requires: bar >= %(echo 1)
+Requires: a-%(echo b)
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (macro_shell_expansion
+        (shell_command
+          (script_code)))))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (macro_shell_expansion
+        (shell_command
+          (script_code)))))
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (word)
+      (macro_shell_expansion
+        (shell_command
+          (script_code))))))
+
+===============================================================================
+Dependencies joined without blanks, separated by commas
+===============================================================================
+
+BuildRequires: a-devel, b-devel,c
+Requires: %{name}-%{sub} = 1
+Requires: %{name}-libs%{?_isa} = %{version}
+Requires: foo %{bar}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (word))
+    (dependency
+      (word))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (macro_expansion
+        (identifier))
+      (word)
+      (macro_expansion
+        (builtin))
+      (version)))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (macro_expansion
+        (identifier))
+      (word)
+      (macro_expansion
+        (conditional_expansion
+          (identifier)))
+      (macro_expansion
+        (identifier))))
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (word))
+    (dependency
+      (macro_expansion
+        (identifier)))))
+
+===============================================================================
+Dependency versions with an epoch and macros
+===============================================================================
+
+Requires: bar = 1:%{version}-%{release}%{?dist}, baz
+Requires: foo = %{epoch}:%{version}-1
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (version)
+      (macro_expansion
+        (identifier))
+      (macro_expansion
+        (identifier))
+      (macro_expansion
+        (conditional_expansion
+          (identifier))))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (macro_expansion
+        (identifier))
+      (version))))

@@ -107,6 +107,9 @@ enum TokenType {
     SECTION_INSTALL,                /**< %install with word boundary */
     SECTION_CHECK,                  /**< %check with word boundary */
     SECTION_CLEAN,                  /**< %clean with word boundary */
+    /* Zero-width marker before a macro joined to the previous part of a
+       dependency name, without blanks between them */
+    MACRO_JOIN,
     /* Newline token for explicit line termination */
     NEWLINE,    /**< Newline character for line-sensitive contexts */
     END_OF_FILE /**< Empty token at the end of the file */
@@ -1416,6 +1419,19 @@ static void skip_leading_whitespace(TSLexer *lexer)
 static inline bool
 rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
 {
+    /*
+     * A macro right after the previous part of a dependency name, like
+     * %{?_isa} in %{name}-libs%{?_isa}, continues it, where a blank would
+     * start another dependency: checked before skipping the blanks.
+     * Skipped during error recovery, where every token is valid.
+     */
+    if (valid_symbols[MACRO_JOIN] && lexer->lookahead == '%' &&
+        !(valid_symbols[EXPAND_CODE] && valid_symbols[SCRIPT_CODE])) {
+        lexer->mark_end(lexer);
+        lexer->result_symbol = MACRO_JOIN;
+        return true;
+    }
+
     /*
      * 0. Handle newlines for line-sensitive contexts
      *

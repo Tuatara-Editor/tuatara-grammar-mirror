@@ -120,7 +120,8 @@ BuildRequires: binutils %{?binutils_version_req}
     (package_tag
       (dependency_tag)
       value: (dependency
-        name: (word)
+        name: (word))
+      value: (dependency
         name: (macro_expansion
           (conditional_expansion
             condition: (identifier)))))))

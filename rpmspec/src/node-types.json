@@ -1508,6 +1508,10 @@
             "named": true
           },
           {
+            "type": "macro_shell_expansion",
+            "named": true
+          },
+          {
             "type": "macro_simple_expansion",
             "named": true
           },
@@ -2930,6 +2934,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "if_statement",
@@ -4951,6 +4960,10 @@
             "named": true
           },
           {
+            "type": "macro_shell_expansion",
+            "named": true
+          },
+          {
             "type": "macro_simple_expansion",
             "named": true
           },
@@ -4974,10 +4987,6 @@
         "multiple": true,
         "required": false,
         "types": [
-          {
-            "type": "-",
-            "named": false
-          },
           {
             "type": "<",
             "named": false
@@ -5004,6 +5013,10 @@
           },
           {
             "type": "macro_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_shell_expansion",
             "named": true
           },
           {
@@ -6588,6 +6601,10 @@
             "named": true
           },
           {
+            "type": "macro_shell_expansion",
+            "named": true
+          },
+          {
             "type": "macro_simple_expansion",
             "named": true
           },
@@ -6601,10 +6618,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "-",
-            "named": false
-          },
           {
             "type": "<",
             "named": false
@@ -6631,6 +6644,10 @@
           },
           {
             "type": "macro_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_shell_expansion",
             "named": true
           },
           {
@@ -7203,10 +7220,6 @@
   {
     "type": "hg",
     "named": false
-  },
-  {
-    "type": "identifier",
-    "named": true
   },
   {
     "type": "if",
