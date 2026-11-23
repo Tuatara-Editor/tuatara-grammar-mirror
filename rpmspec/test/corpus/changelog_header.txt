@@ -175,7 +175,8 @@ Changelog header (not a date, falls back to text)
 (spec
   (changelog
     (changelog_entry
-      (string_content)
+      (string
+        (string_content))
       (string
         (string_content)))))
 
@@ -192,7 +193,8 @@ Changelog header (misspelled weekday, falls back to text)
 (spec
   (changelog
     (changelog_entry
-      (string_content)
+      (string
+        (string_content))
       (string
         (string_content)))))
 

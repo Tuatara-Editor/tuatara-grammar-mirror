@@ -10156,7 +10156,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "string_content"
+              "name": "string"
             }
           ]
         },

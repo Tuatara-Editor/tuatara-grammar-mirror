@@ -206,3 +206,28 @@ ldconfig (bug 562980)
         (changelog_version))
       (string
         (string_content)))))
+
+===============================================================================
+Changelog (header with macros)
+===============================================================================
+
+%changelog
+* %changelogdate Jane Doe <jane@example.com> - %{version}-%{release}
+- Rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (string
+        (macro_simple_expansion
+          (simple_macro))
+        (string_content)
+        (macro_expansion
+          (identifier))
+        (string_content)
+        (macro_expansion
+          (identifier)))
+      (string
+        (string_content)))))

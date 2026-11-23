@@ -1239,10 +1239,6 @@
         {
           "type": "string",
           "named": true
-        },
-        {
-          "type": "string_content",
-          "named": true
         }
       ]
     }

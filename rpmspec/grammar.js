@@ -3219,7 +3219,9 @@ module.exports = grammar({
         changelog_entry: ($) =>
             seq(
                 '*',
-                choice($.changelog_header, $.string_content),
+                // A string, with its macros, when the header does not parse,
+                // like %changelogdate Name <email> - %{version}-%{release}
+                choice($.changelog_header, $.string),
                 /\n/,
                 repeat(
                     choice(
