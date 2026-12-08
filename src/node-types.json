@@ -24,6 +24,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -96,6 +100,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -425,6 +433,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -536,6 +548,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -615,6 +631,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -687,6 +707,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -801,6 +825,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -926,6 +954,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -986,6 +1018,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -1092,6 +1128,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -1211,6 +1251,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -1279,6 +1323,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -1384,6 +1432,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -1452,6 +1504,10 @@
         },
         {
           "type": "char",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -1609,6 +1665,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "gensym",
           "named": true
         },
@@ -1699,6 +1759,10 @@
   {
     "type": "ext",
     "named": false
+  },
+  {
+    "type": "float",
+    "named": true
   },
   {
     "type": "gensym",

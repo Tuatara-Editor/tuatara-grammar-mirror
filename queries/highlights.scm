@@ -15,12 +15,12 @@
 ((symbol) @function.builtin
   (#any-of? @function.builtin
     "apply"
-    "+" "-" "*" "/" "%" ">=" ">" "<=" "<"
+    "+" "-" "*" "/" "%" "+." "-." "*." "/." ">=" ">" "<=" "<"
     "and" "=" "<>" "not" "or"
-    "bitand" "bitnot" "bitor" "bitxor"
+    "bitand" "bitnot" "bitor" "bitshl" "bitshr" "bitxor"
     "car" "cdr" "conc" "cons"
-    "bytes" "chr" "dec" "enc" "len" "slice" "str" "sym" "unpack"
-    "byt?" "chr?" "nil?" "num?" "pair?" "str?" "sym?" "tru?" "wld?"
+    "bytes" "chr" "dec" "enc" "flt" "len" "slice" "str" "sym" "trunc" "unpack"
+    "byt?" "chr?" "flt?" "nil?" "num?" "pair?" "str?" "sym?" "tru?" "wld?"
     "panic"))
 
 ;; Template data. A symbol directly under a quote, a backquote or a template
@@ -88,6 +88,7 @@
 (char) @constant.character
 (comment) @comment
 (number) @constant.numeric
+(float) @constant.numeric.float
 (string) @string
 
 ;; Punctuation

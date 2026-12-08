@@ -1,10 +1,18 @@
 const CHAR = token(/\^([!-\[]|[\]-~]|\\[\\0enrst]|\\x[0-9a-fA-F]{2})/);
 const NUMBER = token(/-?[0-9][0-9_]*/);
+// A float carries a point, an exponent or both, a digit opening each run of
+// digits; underscores group the digits of every run.
+const FLOAT = token(
+  /-?[0-9][0-9_]*(\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?|[eE][+-]?[0-9][0-9_]*)/,
+);
 const HEXNUMBER = token(/x[0-9a-fA-F][0-9a-fA-F_]*/);
 const STRING = token(/"([^"\\]|\\["\\0\\e\\n\\r\\t])*"/);
 // A symbol never leads with @, the second char of the splice sigils, nor with
-// a digit or a comma; all three may continue one.
-const SYMBOL = token(/([a-zA-Z]|[!$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/);
+// a digit or a comma; all three may continue one. No symbol holds a dot, save
+// the four float operators, +. -. *. and /., which are those two chars alone.
+const SYMBOL = token(
+  /([a-zA-Z]|[!$%&*_+\-={}\[\]#|\\<>?/])([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*|[+\-*/]\./,
+);
 const GENSYM = token(prec(1, /#([a-zA-Z0-9]|[!@$%&*_+\-={}\[\]#|\\<>?,/])*/));
 const COMMENT = token(/;.*/);
 
@@ -351,9 +359,18 @@ module.exports = grammar({
     // Terminal.
 
     _terminal: ($) =>
-      choice($.number, $.char, $.string, $.symbol, $.gensym, $.wildcard),
+      choice(
+        $.number,
+        $.float,
+        $.char,
+        $.string,
+        $.symbol,
+        $.gensym,
+        $.wildcard,
+      ),
 
     number: ($) => choice(NUMBER, HEXNUMBER),
+    float: ($) => FLOAT,
     char: ($) => CHAR,
     string: ($) => STRING,
     symbol: ($) =>

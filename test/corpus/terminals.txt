@@ -175,3 +175,65 @@ Symbols continue with @ but never lead with it
         (tilde_splice_stmt
           (tilde_splice)
           (symbol))))))
+
+================================================================================
+Floats
+================================================================================
+
+(def main () (foo 1.5 -0.25 1e10 2.5e-3 1E+2 1_000.000_5 1e1_0 12 -3))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      name: (symbol)
+      parameters: (parameters)
+      (apply_stmt
+        (symbol)
+        (float)
+        (float)
+        (float)
+        (float)
+        (float)
+        (float)
+        (float)
+        (number)
+        (number)))))
+
+================================================================================
+Float operators
+================================================================================
+
+(def main () (+. (-. a b) (*. 1.5 (/. c 2.0)) (float:parse x) '(+. . -.)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (function_definition
+      name: (symbol)
+      parameters: (parameters)
+      (apply_stmt
+        (symbol)
+        (apply_stmt
+          (symbol)
+          (symbol)
+          (symbol))
+        (apply_stmt
+          (symbol)
+          (float)
+          (apply_stmt
+            (symbol)
+            (symbol)
+            (float)))
+        (apply_stmt
+          (symbol
+            (colon))
+          (symbol))
+        (quote_stmt
+          (quote)
+          (quasi_list
+            (symbol)
+            (dot)
+            (symbol)))))))
