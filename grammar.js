@@ -110,6 +110,8 @@ module.exports = grammar({
     external_type: ($) =>
       choice(
         "bytes",
+        "f32",
+        "f64",
         "i8",
         "i16",
         "i32",
