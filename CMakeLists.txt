@@ -72,7 +72,14 @@ if(ENABLE_FUZZING)
     add_subdirectory(tests/fuzz)
 endif()
 
+# Run syntax-highlighting assertion tests from the repository root, where
+# tree-sitter.json knows that .spec files belong to rpmspec.
+add_custom_target(ts-test-highlight
+                  COMMAND "${TREE_SITTER_CLI}" test -p .
+                  WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+                  COMMENT "tree-sitter test (syntax highlighting)")
+
 # Aggregate test target that runs tests for all grammars
 add_custom_target(ts-test
-                  DEPENDS ts-test-rpmspec ts-test-rpmbash
+                  DEPENDS ts-test-rpmspec ts-test-rpmbash ts-test-highlight
                   COMMENT "Run tree-sitter tests for all grammars")

@@ -1,23 +1,5 @@
 [
   {
-    "type": "_compound_statements",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "if_statement",
-        "named": true
-      },
-      {
-        "type": "ifarch_statement",
-        "named": true
-      },
-      {
-        "type": "ifos_statement",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "_primary_expression",
     "named": true,
     "subtypes": [
@@ -1927,10 +1909,6 @@
         "required": true,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "build_scriptlet",
             "named": true
           },
@@ -1964,6 +1942,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -2057,10 +2047,6 @@
         "required": true,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "build_scriptlet",
             "named": true
           },
@@ -2094,6 +2080,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -2187,10 +2185,6 @@
         "required": true,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "build_scriptlet",
             "named": true
           },
@@ -2224,6 +2218,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -2303,10 +2309,6 @@
         "required": true,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "build_scriptlet",
             "named": true
           },
@@ -2340,6 +2342,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -2962,10 +2976,6 @@
         "required": false,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "autopatch_macro",
             "named": true
           },
@@ -3015,6 +3025,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -3170,10 +3192,6 @@
         "required": false,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "autopatch_macro",
             "named": true
           },
@@ -3223,6 +3241,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -3378,10 +3408,6 @@
         "required": false,
         "types": [
           {
-            "type": "_compound_statements",
-            "named": true
-          },
-          {
             "type": "autopatch_macro",
             "named": true
           },
@@ -3431,6 +3457,18 @@
           },
           {
             "type": "generate_buildrequires",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "ifarch_statement",
+            "named": true
+          },
+          {
+            "type": "ifos_statement",
             "named": true
           },
           {
@@ -5971,10 +6009,6 @@
       "required": false,
       "types": [
         {
-          "type": "_compound_statements",
-          "named": true
-        },
-        {
           "type": "build_scriptlet",
           "named": true
         },
@@ -6008,6 +6042,18 @@
         },
         {
           "type": "generate_buildrequires",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "ifarch_statement",
+          "named": true
+        },
+        {
+          "type": "ifos_statement",
           "named": true
         },
         {

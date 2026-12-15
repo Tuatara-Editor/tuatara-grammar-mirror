@@ -231,3 +231,36 @@ Changelog (header with macros)
           (identifier)))
       (string
         (string_content)))))
+
+===============================================================================
+Changelog (empty item)
+===============================================================================
+
+%changelog
+* Tue Dec 15 2026 Jane Doe <jane@example.com> - 1.0-2
+-
+
+* Sun Dec 13 2026 Jane Doe <jane@example.com> - 1.0-1
+- Change
+  continued
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version)))
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content))
+      (string
+        (string_content)))))

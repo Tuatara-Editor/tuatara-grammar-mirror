@@ -3225,6 +3225,10 @@ module.exports = grammar({
                 /\n/,
                 repeat(
                     choice(
+                        // An empty item: a dash alone on its line. The immediate
+                        // token keeps the string of an item from taking the
+                        // blank lines and the header of the next entry.
+                        seq('-', token.immediate(prec(1, /[ \t]*\r?\n/))),
                         // Standard format: - item description
                         seq(
                             '-',
