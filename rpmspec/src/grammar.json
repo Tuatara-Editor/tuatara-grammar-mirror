@@ -7859,16 +7859,31 @@
             "name": "macro_simple_expansion"
           },
           {
-            "type": "SYMBOL",
-            "name": "_package_if_statement"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_package_if_statement"
+            },
+            "named": true,
+            "value": "if_statement"
           },
           {
-            "type": "SYMBOL",
-            "name": "_package_ifarch_statement"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_package_ifarch_statement"
+            },
+            "named": true,
+            "value": "ifarch_statement"
           },
           {
-            "type": "SYMBOL",
-            "name": "_package_ifos_statement"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_package_ifos_statement"
+            },
+            "named": true,
+            "value": "ifos_statement"
           }
         ]
       }
@@ -7901,16 +7916,31 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "_package_elif_clause"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_package_elif_clause"
+                  },
+                  "named": true,
+                  "value": "elif_clause"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_package_elifarch_clause"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_package_elifarch_clause"
+                  },
+                  "named": true,
+                  "value": "elifarch_clause"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_package_elifos_clause"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_package_elifos_clause"
+                  },
+                  "named": true,
+                  "value": "elifos_clause"
                 }
               ]
             }
@@ -7923,8 +7953,13 @@
               "type": "FIELD",
               "name": "alternative",
               "content": {
-                "type": "SYMBOL",
-                "name": "_package_else_clause"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_package_else_clause"
+                },
+                "named": true,
+                "value": "else_clause"
               }
             },
             {

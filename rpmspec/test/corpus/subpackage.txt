@@ -75,15 +75,16 @@ Conflicts: baz
       (dependency_tag)
       value: (dependency
         name: (word)))
-    condition: (concatenation
-      (integer)
-      (macro_expansion
-        (conditional_expansion
-          condition: (identifier))))
-    consequence: (package_tag
-      (dependency_tag)
-      value: (dependency
-        name: (word)))
+    (if_statement
+      condition: (concatenation
+        (integer)
+        (macro_expansion
+          (conditional_expansion
+            condition: (identifier))))
+      consequence: (package_tag
+        (dependency_tag)
+        value: (dependency
+          name: (word))))
     (package_tag
       (dependency_tag)
       value: (dependency
@@ -108,13 +109,14 @@ BuildRequires: binutils %{?binutils_version_req}
     (package_tag
       (tag)
       value: (word))
-    condition: (arch
-      (identifier))
-    consequence: (macro_definition
-      name: (identifier)
-      value: (word)
-      value: (word)
-      value: (version))
+    (ifarch_statement
+      condition: (arch
+        (identifier))
+      consequence: (macro_definition
+        name: (identifier)
+        value: (word)
+        value: (word)
+        value: (version)))
     (package_tag
       (dependency_tag)
       value: (dependency
@@ -164,3 +166,51 @@ Summary: Master package
     (macro_expansion
       (conditional_expansion
         condition: (identifier)))))
+
+===============================================================================
+Subpackage (with %if, %elif and %else)
+===============================================================================
+
+%package devel
+Summary: x
+%if 0%{?rhel}
+Requires: a
+%elif 0%{?fedora}
+Requires: b
+%else
+Requires: c
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (package
+    name: (identifier)
+    (package_tag
+      (tag)
+      value: (word))
+    (if_statement
+      condition: (concatenation
+        (integer)
+        (macro_expansion
+          (conditional_expansion
+            condition: (identifier))))
+      consequence: (package_tag
+        (dependency_tag)
+        value: (dependency
+          name: (word)))
+      alternative: (elif_clause
+        condition: (concatenation
+          (integer)
+          (macro_expansion
+            (conditional_expansion
+              condition: (identifier))))
+        consequence: (package_tag
+          (dependency_tag)
+          value: (dependency
+            name: (word))))
+      alternative: (else_clause
+        body: (package_tag
+          (dependency_tag)
+          value: (dependency
+            name: (word)))))))

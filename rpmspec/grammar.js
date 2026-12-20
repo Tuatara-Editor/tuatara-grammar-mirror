@@ -2600,19 +2600,19 @@ module.exports = grammar({
                     $.macro_definition,
                     $.macro_expansion, // %{?systemd_requires}, etc.
                     $.macro_simple_expansion, // %systemd_requires, etc.
-                    $._package_if_statement,
-                    $._package_ifarch_statement,
-                    $._package_ifos_statement
+                    alias($._package_if_statement, $.if_statement),
+                    alias($._package_ifarch_statement, $.ifarch_statement),
+                    alias($._package_ifos_statement, $.ifos_statement)
                 )
             ),
 
         // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
         _package_conditional_rest: makeConditionalRest(
             ($) => $._package_content,
-            ($) => $._package_elif_clause,
-            ($) => $._package_elifarch_clause,
-            ($) => $._package_elifos_clause,
-            ($) => $._package_else_clause
+            ($) => alias($._package_elif_clause, $.elif_clause),
+            ($) => alias($._package_elifarch_clause, $.elifarch_clause),
+            ($) => alias($._package_elifos_clause, $.elifos_clause),
+            ($) => alias($._package_else_clause, $.else_clause)
         ),
 
         // Package-specific %if (body contains preambles, not shell code)
