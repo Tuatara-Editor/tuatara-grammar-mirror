@@ -472,3 +472,29 @@ Icon: foo.xpm
   (preamble_tag
     (tag)
     value: (word)))
+
+===============================================================================
+Preamble (Vendor with email)
+===============================================================================
+
+Vendor: Example Corp <support@example.com>
+Vendor: Example Corp
+Version: 1.0
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    value: (concatenation
+      (word)
+      (word))
+    email: (email))
+  (preamble_tag
+    (tag)
+    value: (concatenation
+      (word)
+      (word)))
+  (preamble_tag
+    (tag)
+    value: (version)))

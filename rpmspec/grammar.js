@@ -1700,10 +1700,10 @@ module.exports = grammar({
                     field('value', $._literal), // Simple values (can contain macros)
                     /\n/
                 ),
-                // Packager tag - name may be followed by an <email>
+                // Packager and Vendor tags - name may be followed by an <email>
                 // Example: Packager: John Doe <john@example.com>
                 seq(
-                    alias($._packager_tag, $.tag),
+                    alias($._contact_tag, $.tag),
                     choice(
                         seq(
                             field('value', $._literal),
@@ -1820,9 +1820,8 @@ module.exports = grammar({
                 'Epoch', // Version epoch for upgrade ordering
 
                 // Descriptive metadata
-                // Note: Packager is handled by _packager_tag (allows <email>)
+                // Note: Packager and Vendor are handled by _contact_tag (allows <email>)
                 'License', // Package license (required)
-                'Vendor', // Vendor/distributor information
                 'Icon', // GIF/XPM icon for the package
 
                 // Build and distribution metadata
@@ -1852,8 +1851,8 @@ module.exports = grammar({
         _url_tag: (_) =>
             tagWithColon('URL', 'BugURL', 'TranslationUrl', 'UpstreamReleases'),
 
-        // Packager tag: value is usually "Name <email>"
-        _packager_tag: (_) => tagWithColon('Packager'),
+        // Packager and Vendor tags: value is usually "Name <email>"
+        _contact_tag: (_) => tagWithColon('Packager', 'Vendor'),
 
         // Email address in angle brackets: <user@example.com>
         email: (_) => token(seq('<', /[^<>@\r\n]*@[^<>\r\n]*/, '>')),

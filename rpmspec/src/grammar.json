@@ -4735,7 +4735,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_packager_tag"
+                "name": "_contact_tag"
               },
               "named": true,
               "value": "tag"
@@ -5136,10 +5136,6 @@
               },
               {
                 "type": "PATTERN",
-                "value": "[vV][eE][nN][dD][oO][rR]"
-              },
-              {
-                "type": "PATTERN",
                 "value": "[iI][cC][oO][nN]"
               },
               {
@@ -5252,14 +5248,23 @@
         ]
       }
     },
-    "_packager_tag": {
+    "_contact_tag": {
       "type": "TOKEN",
       "content": {
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[pP][aA][cC][kK][aA][gG][eE][rR]"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[pP][aA][cC][kK][aA][gG][eE][rR]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[vV][eE][nN][dD][oO][rR]"
+              }
+            ]
           },
           {
             "type": "STRING",
