@@ -3240,7 +3240,7 @@ module.exports = grammar({
                         // Standard format: - item description
                         seq(
                             '-',
-                            $.string,
+                            alias($._changelog_item_text, $.string),
                             /\n/,
                             // Continuation lines: start with whitespace, not * or -
                             repeat(seq(/[ \t]+/, $.string, /\n/))
@@ -3253,6 +3253,27 @@ module.exports = grammar({
                     )
                 )
             ),
+
+        // The text of a changelog item, a string. Its content follows the
+        // dash and the macros right away, so a # in it, like in
+        // "- #123: fix", is text: rpm only reads a line starting with # as a
+        // comment.
+        _changelog_item_text: ($) =>
+            prec.left(
+                repeat1(
+                    choice(
+                        seq(
+                            optional('%'),
+                            alias($._changelog_item_content, $.string_content)
+                        ),
+                        $.macro_simple_expansion,
+                        $.macro_expansion
+                    )
+                )
+            ),
+
+        _changelog_item_content: (_) =>
+            token.immediate(prec(1, /([^%\\\r\n]|\\.)+/)),
 
         // Tue May 31 2016 Adam Miller <adam@example.com> - 0.1-1
         // Without an <email>, the version needs a '-' to end the author name

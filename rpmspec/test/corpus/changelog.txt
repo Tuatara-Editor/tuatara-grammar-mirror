@@ -282,3 +282,38 @@ Changelog (empty item at the end of the file)
         (changelog_author)
         (email)
         (changelog_version)))))
+
+===============================================================================
+Changelog (item starting with a #)
+===============================================================================
+
+%changelog
+* Tue Dec 15 2026 Jane Doe <jane@example.com> - 1.0-2
+- #123: fix the build
+-#456
+- %{name} #789
+# a comment
+- last item
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content))
+      (string
+        (string_content))
+      (string
+        (string_content)
+        (macro_expansion
+          (identifier))
+        (string_content))
+      (comment)
+      (string
+        (string_content)))))
