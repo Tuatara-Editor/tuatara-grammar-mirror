@@ -264,3 +264,21 @@ Changelog (empty item)
         (string_content))
       (string
         (string_content)))))
+
+===============================================================================
+Changelog (empty item at the end of the file)
+===============================================================================
+
+%changelog
+* Tue Dec 15 2026 Jane Doe <jane@example.com> - 1.0-2
+-
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version)))))

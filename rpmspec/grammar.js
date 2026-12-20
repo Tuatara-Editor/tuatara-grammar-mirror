@@ -220,6 +220,8 @@ module.exports = grammar({
         $.section_clean,
         // Newline token for explicit line termination
         /\n/,
+        // Empty token at the end of the file
+        $._end_of_file,
     ],
 
     // Inline rules are flattened in the parse tree to reduce nesting
@@ -3228,7 +3230,13 @@ module.exports = grammar({
                         // An empty item: a dash alone on its line. The immediate
                         // token keeps the string of an item from taking the
                         // blank lines and the header of the next entry.
-                        seq('-', token.immediate(prec(1, /[ \t]*\r?\n/))),
+                        seq(
+                            '-',
+                            choice(
+                                token.immediate(prec(1, /[ \t]*\r?\n/)),
+                                $._end_of_file
+                            )
+                        ),
                         // Standard format: - item description
                         seq(
                             '-',

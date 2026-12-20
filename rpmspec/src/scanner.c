@@ -108,7 +108,8 @@ enum TokenType {
     SECTION_CHECK,                  /**< %check with word boundary */
     SECTION_CLEAN,                  /**< %clean with word boundary */
     /* Newline token for explicit line termination */
-    NEWLINE /**< Newline character for line-sensitive contexts */
+    NEWLINE,    /**< Newline character for line-sensitive contexts */
+    END_OF_FILE /**< Empty token at the end of the file */
 };
 
 /**
@@ -1377,6 +1378,21 @@ rpmspec_scan(struct Scanner *scanner, TSLexer *lexer, const bool *valid_symbols)
      * SCRIPT_CODE) are valid - they need to capture whitespace as content.
      */
     if (!valid_symbols[EXPAND_CODE] && !valid_symbols[SCRIPT_CODE]) {
+        /*
+         * Only skip blanks before the end of the file: the grammar ends the
+         * line itself when there is a newline.
+         */
+        if (valid_symbols[END_OF_FILE]) {
+            while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+                lexer->advance(lexer, true);
+            }
+            if (lexer->eof(lexer)) {
+                lexer->mark_end(lexer);
+                lexer->result_symbol = END_OF_FILE;
+                return true;
+            }
+        }
+
         while (isspace(lexer->lookahead)) {
             if (lexer->lookahead == '\n') {
                 if (valid_symbols[NEWLINE]) {
