@@ -89,6 +89,12 @@ const SPECIAL_CHARACTERS = [
  */
 const PACKAGE_NAME_SPECIAL_CHARS = [...SPECIAL_CHARACTERS, '&', '=', ','];
 
+// rpm splits dependencies only at blanks and commas: past its first
+// character, a dependency name can hold the comparison operators (foo=1.0)
+const DEPENDENCY_NAME_SPECIAL_CHARS = PACKAGE_NAME_SPECIAL_CHARS.filter(
+    (c) => !['<', '>', '='].includes(c)
+);
+
 // Single-letter %setup and %autosetup flags without a value. rpm parses
 // these with getopt, so they can be combined (-qc, -qcT, -cp1)
 const SETUP_FLAGS = ['c', 'C', 'D', 'T', 'q'];
@@ -103,8 +109,8 @@ function dependencyVersion() {
         optional(seq(digits, ':')), // Optional epoch: N:
         digits,
         optional(seq('.', digits)), // Optional minor version
-        optional(/[a-zA-Z0-9+._~]+/), // Optional version suffix
-        optional(seq('-', /[0-9]+[a-zA-Z0-9+._~]*/)) // Optional release
+        optional(/[a-zA-Z0-9+._~^]+/), // Optional version suffix
+        optional(seq('-', /[0-9]+[a-zA-Z0-9+._~^]*/)) // Optional release
     );
 }
 
@@ -2140,10 +2146,24 @@ module.exports = grammar({
                 )
             ),
 
+        // rpm splits a dependency at a blank, even inside the parentheses
         _dependency_qualifier_concatenation: ($) =>
             seq(
                 $._dependency_qualifier_piece,
-                repeat1($._dependency_qualifier_piece)
+                repeat1(
+                    choice(
+                        alias($._qualifier_word_immediate, $.word),
+                        seq($._macro_join, $._dependency_name_macro)
+                    )
+                )
+            ),
+
+        _qualifier_word_immediate: (_) =>
+            token.immediate(
+                seq(
+                    noneOf(...SPECIAL_CHARACTERS),
+                    repeat(noneOf(...SPECIAL_CHARACTERS))
+                )
             ),
 
         _dependency_qualifier_piece: ($) =>
@@ -2197,7 +2217,7 @@ module.exports = grammar({
             token(
                 seq(
                     noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
-                    repeat(noneOf(...PACKAGE_NAME_SPECIAL_CHARS))
+                    repeat(noneOf(...DEPENDENCY_NAME_SPECIAL_CHARS))
                 )
             ),
 
@@ -2206,7 +2226,7 @@ module.exports = grammar({
             token.immediate(
                 seq(
                     noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
-                    repeat(noneOf(...PACKAGE_NAME_SPECIAL_CHARS))
+                    repeat(noneOf(...DEPENDENCY_NAME_SPECIAL_CHARS))
                 )
             ),
 
@@ -2275,6 +2295,7 @@ module.exports = grammar({
                     choice(
                         alias($.dependency_version, $.version),
                         alias($._dependency_epoch, $.version), // 1:%{version}
+                        $.dependency_version_string,
                         $._dependency_name_macro
                     ),
                     // Without blanks: a blank starts another dependency
@@ -2282,6 +2303,11 @@ module.exports = grammar({
                         choice(
                             // -1, with its separator, rather than a dependency -1
                             alias($._dependency_version_immediate, $.version),
+                            // .%{minor}, ~rc1, ^20240101git, +git
+                            alias(
+                                $._dependency_version_string_immediate,
+                                $.dependency_version_string
+                            ),
                             seq(
                                 optional(token.immediate(choice('-', ':'))), // %{epoch}:%{version}
                                 $._macro_join,
@@ -3807,15 +3833,24 @@ module.exports = grammar({
 
         // Arbitrary version string: for git hashes, commit IDs, etc.
         // Fallback when dependency_version doesn't match
-        // Must start with alphanumeric, greedy match to end
-        dependency_version_string: ($) => {
-            return token(
+        // Must start with alphanumeric, greedy match to end. It does not end
+        // with the separator of a macro that follows: 1.0-%{release}
+        dependency_version_string: (_) =>
+            token(
                 prec(
                     1, // Lower precedence than dependency_version
-                    /[a-zA-Z0-9][a-zA-Z0-9+._~-]*/
+                    /[a-zA-Z0-9]([a-zA-Z0-9+._~^:-]*[a-zA-Z0-9+._~^])?/
                 )
-            );
-        },
+            ),
+
+        // Any other part of a version right after the previous one
+        _dependency_version_string_immediate: (_) =>
+            token.immediate(
+                prec(
+                    2,
+                    /[-:]?[a-zA-Z0-9+._~^]([a-zA-Z0-9+._~^:-]*[a-zA-Z0-9+._~^])?/
+                )
+            ),
 
         // Text blocks: multi-line content with macro expansion support
         // Used in %description sections and other narrative content

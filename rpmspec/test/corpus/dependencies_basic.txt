@@ -263,3 +263,34 @@ Suggests: nice-to-have >= 1.0
     value: (version_dependency
       name: (word)
       version: (version))))
+
+===============================================================================
+Dependency names with comparison operators and no blanks
+===============================================================================
+
+Requires: foo=1.0
+Requires: (foo>=1.0 or bar)
+Requires: foo >= 1.0, bar=2
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    value: (dependency
+      name: (word)))
+  (preamble_tag
+    (dependency_tag)
+    value: (boolean_dependency
+      (boolean_or_expression
+        left: (dependency
+          name: (word))
+        right: (dependency
+          name: (word)))))
+  (preamble_tag
+    (dependency_tag)
+    value: (version_dependency
+      name: (word)
+      version: (version))
+    value: (dependency
+      name: (word))))

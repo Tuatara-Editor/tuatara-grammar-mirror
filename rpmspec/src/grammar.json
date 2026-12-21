@@ -6120,11 +6120,53 @@
         {
           "type": "REPEAT1",
           "content": {
-            "type": "SYMBOL",
-            "name": "_dependency_qualifier_piece"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_qualifier_word_immediate"
+                },
+                "named": true,
+                "value": "word"
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_macro_join"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_dependency_name_macro"
+                  }
+                ]
+              }
+            ]
           }
         }
       ]
+    },
+    "_qualifier_word_immediate": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^\"<>{}\\[\\]()%|\\\\\\s#]"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "PATTERN",
+              "value": "[^\"<>{}\\[\\]()%|\\\\\\s#]"
+            }
+          }
+        ]
+      }
     },
     "_dependency_qualifier_piece": {
       "type": "CHOICE",
@@ -6303,7 +6345,7 @@
             "type": "REPEAT",
             "content": {
               "type": "PATTERN",
-              "value": "[^\"<>{}\\[\\]()%|\\\\\\s#&=,]"
+              "value": "[^\"{}\\[\\]()%|\\\\\\s#&,]"
             }
           }
         ]
@@ -6322,7 +6364,7 @@
             "type": "REPEAT",
             "content": {
               "type": "PATTERN",
-              "value": "[^\"<>{}\\[\\]()%|\\\\\\s#&=,]"
+              "value": "[^\"{}\\[\\]()%|\\\\\\s#&,]"
             }
           }
         ]
@@ -6506,6 +6548,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "dependency_version_string"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "_dependency_name_macro"
               }
             ]
@@ -6523,6 +6569,15 @@
                   },
                   "named": true,
                   "value": "version"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_dependency_version_string_immediate"
+                  },
+                  "named": true,
+                  "value": "dependency_version_string"
                 },
                 {
                   "type": "SEQ",
@@ -12348,7 +12403,7 @@
               "members": [
                 {
                   "type": "PATTERN",
-                  "value": "[a-zA-Z0-9+._~]+"
+                  "value": "[a-zA-Z0-9+._~^]+"
                 },
                 {
                   "type": "BLANK"
@@ -12367,7 +12422,7 @@
                     },
                     {
                       "type": "PATTERN",
-                      "value": "[0-9]+[a-zA-Z0-9+._~]*"
+                      "value": "[0-9]+[a-zA-Z0-9+._~^]*"
                     }
                   ]
                 },
@@ -12472,7 +12527,7 @@
                   "members": [
                     {
                       "type": "PATTERN",
-                      "value": "[a-zA-Z0-9+._~]+"
+                      "value": "[a-zA-Z0-9+._~^]+"
                     },
                     {
                       "type": "BLANK"
@@ -12491,7 +12546,7 @@
                         },
                         {
                           "type": "PATTERN",
-                          "value": "[0-9]+[a-zA-Z0-9+._~]*"
+                          "value": "[0-9]+[a-zA-Z0-9+._~^]*"
                         }
                       ]
                     },
@@ -12513,7 +12568,18 @@
         "value": 1,
         "content": {
           "type": "PATTERN",
-          "value": "[a-zA-Z0-9][a-zA-Z0-9+._~-]*"
+          "value": "[a-zA-Z0-9]([a-zA-Z0-9+._~^:-]*[a-zA-Z0-9+._~^])?"
+        }
+      }
+    },
+    "_dependency_version_string_immediate": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "PATTERN",
+          "value": "[-:]?[a-zA-Z0-9+._~^]([a-zA-Z0-9+._~^:-]*[a-zA-Z0-9+._~^])?"
         }
       }
     },

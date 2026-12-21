@@ -268,3 +268,74 @@ Requires: foo = %{epoch}:%{version}-1
       (macro_expansion
         (identifier))
       (version))))
+
+===============================================================================
+Dependency versions with macros joined to other parts
+===============================================================================
+
+Requires: foo >= %{major}.%{minor}.%{patch}-%{release}
+Requires: foo >= 1:%{version}-%{release}.%{dist}
+Requires: foo >= %{version}~rc1, bar >= %{version}^1
+Requires: foo >= %{version}+git, bar >= %{version}.1
+Requires: foo >= 1.0-%{rel}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string)
+      (macro_expansion
+        (identifier))
+      (macro_expansion
+        (identifier))))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (version)
+      (macro_expansion
+        (identifier))
+      (macro_expansion
+        (identifier))
+      (dependency_version_string)
+      (macro_expansion
+        (identifier))))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string))
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string)))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string))
+    (version_dependency
+      (word)
+      (macro_expansion
+        (identifier))
+      (dependency_version_string)))
+  (preamble_tag
+    (dependency_tag)
+    (version_dependency
+      (word)
+      (version)
+      (macro_expansion
+        (identifier)))))

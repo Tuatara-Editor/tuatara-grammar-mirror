@@ -304,3 +304,23 @@ Requires: foo(%(echo 5))
         content: (macro_shell_expansion
           (shell_command
             (script_code)))))))
+
+===============================================================================
+Dependency qualifiers (a word after a macro)
+===============================================================================
+
+Requires: perl(Foo%{x}Bar::Baz)
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    value: (qualified_dependency
+      name: (word)
+      qualifier: (dependency_qualifier
+        content: (concatenation
+          (identifier)
+          (macro_expansion
+            (identifier))
+          (word))))))
