@@ -4491,6 +4491,16 @@
           }
         ]
       },
+      "url": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "url",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": true,
         "required": false,
@@ -4918,6 +4928,16 @@
         "types": [
           {
             "type": "email",
+            "named": true
+          }
+        ]
+      },
+      "url": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "url",
             "named": true
           }
         ]

@@ -1700,16 +1700,13 @@ module.exports = grammar({
                     field('value', $._literal), // Simple values (can contain macros)
                     /\n/
                 ),
-                // Packager and Vendor tags - name may be followed by an <email>
+                // Packager and Vendor tags - name may be followed by an <email> or a <URL>
                 // Example: Packager: John Doe <john@example.com>
                 seq(
                     alias($._contact_tag, $.tag),
                     choice(
-                        seq(
-                            field('value', $._literal),
-                            optional(field('email', $.email))
-                        ),
-                        field('email', $.email)
+                        seq(field('value', $._literal), optional($._contact)),
+                        $._contact
                     ),
                     /\n/
                 ),
@@ -1856,6 +1853,16 @@ module.exports = grammar({
 
         // Email address in angle brackets: <user@example.com>
         email: (_) => token(seq('<', /[^<>@\r\n]*@[^<>\r\n]*/, '>')),
+
+        // The contact of a packager or a vendor: an email or the URL of a project
+        _contact: ($) =>
+            choice(
+                field('email', $.email),
+                field('url', alias($._bracketed_url, $.url))
+            ),
+
+        _bracketed_url: (_) =>
+            token(seq('<', /[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^<>\s]*/, '>')),
 
         // i18n tags: Summary and Group support optional (locale) qualifier
         // Format: Tag: value or Tag(locale): value

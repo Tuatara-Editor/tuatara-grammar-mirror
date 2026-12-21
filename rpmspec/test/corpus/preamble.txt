@@ -498,3 +498,20 @@ Version: 1.0
   (preamble_tag
     (tag)
     value: (version)))
+
+===============================================================================
+Preamble (Packager with the URL of a project)
+===============================================================================
+
+Packager: The Net-SNMP Coders <http://sourceforge.net/projects/net-snmp/>
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    value: (concatenation
+      (word)
+      (word)
+      (word))
+    url: (url)))

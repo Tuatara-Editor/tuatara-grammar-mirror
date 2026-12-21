@@ -4758,12 +4758,8 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "FIELD",
-                          "name": "email",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "email"
-                          }
+                          "type": "SYMBOL",
+                          "name": "_contact"
                         },
                         {
                           "type": "BLANK"
@@ -4773,12 +4769,8 @@
                   ]
                 },
                 {
-                  "type": "FIELD",
-                  "name": "email",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "email"
-                  }
+                  "type": "SYMBOL",
+                  "name": "_contact"
                 }
               ]
             },
@@ -5285,6 +5277,52 @@
           {
             "type": "PATTERN",
             "value": "[^<>@\\r\\n]*@[^<>\\r\\n]*"
+          },
+          {
+            "type": "STRING",
+            "value": ">"
+          }
+        ]
+      }
+    },
+    "_contact": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "email",
+          "content": {
+            "type": "SYMBOL",
+            "name": "email"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "url",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_bracketed_url"
+            },
+            "named": true,
+            "value": "url"
+          }
+        }
+      ]
+    },
+    "_bracketed_url": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "<"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\/[^<>\\s]*"
           },
           {
             "type": "STRING",
