@@ -8,6 +8,14 @@ fn main() {
     #[cfg(target_env = "msvc")]
     c_config.flag("-utf-8");
 
+    if std::env::var("TARGET").unwrap() == "wasm32-unknown-unknown" {
+        let Ok(wasm_headers) = std::env::var("DEP_TREE_SITTER_LANGUAGE_WASM_HEADERS") else {
+            panic!("Environment variable DEP_TREE_SITTER_LANGUAGE_WASM_HEADERS must be set by the language crate");
+        };
+
+        c_config.include(&wasm_headers);
+    }
+
     for grammar in ["rpmspec", "rpmbash"] {
         let src_dir = std::path::Path::new(grammar).join("src");
         c_config.include(&src_dir);
