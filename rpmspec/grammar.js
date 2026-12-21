@@ -2159,12 +2159,7 @@ module.exports = grammar({
             ),
 
         _qualifier_word_immediate: (_) =>
-            token.immediate(
-                seq(
-                    noneOf(...SPECIAL_CHARACTERS),
-                    repeat(noneOf(...SPECIAL_CHARACTERS))
-                )
-            ),
+            token.immediate(wordOf(SPECIAL_CHARACTERS)),
 
         _dependency_qualifier_piece: ($) =>
             choice(
@@ -2215,18 +2210,18 @@ module.exports = grammar({
         // A word of a dependency name: commas separate the dependencies
         _dependency_word: (_) =>
             token(
-                seq(
-                    noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
-                    repeat(noneOf(...DEPENDENCY_NAME_SPECIAL_CHARS))
+                wordOf(
+                    PACKAGE_NAME_SPECIAL_CHARS,
+                    DEPENDENCY_NAME_SPECIAL_CHARS
                 )
             ),
 
         // A word right after the previous part of a dependency name
         _dependency_word_immediate: (_) =>
             token.immediate(
-                seq(
-                    noneOf(...PACKAGE_NAME_SPECIAL_CHARS),
-                    repeat(noneOf(...DEPENDENCY_NAME_SPECIAL_CHARS))
+                wordOf(
+                    PACKAGE_NAME_SPECIAL_CHARS,
+                    DEPENDENCY_NAME_SPECIAL_CHARS
                 )
             ),
 
@@ -4309,4 +4304,16 @@ function noneOf(...characters) {
         .map((c) => (c === '\\' ? '\\\\' : c))
         .join('');
     return new RegExp('[^' + negatedString + ']');
+}
+
+/**
+ * A word: one character that is not in `first`, then any number that are not
+ * in `rest`. Shared by the plain and the immediate variant of a word token.
+ *
+ * @param {string[]} first - Characters excluded at the start of the word
+ * @param {string[]} [rest] - Characters excluded after it, `first` by default
+ * @returns {RuleOrLiteral} A rule matching the word
+ */
+function wordOf(first, rest = first) {
+    return seq(noneOf(...first), repeat(noneOf(...rest)));
 }
