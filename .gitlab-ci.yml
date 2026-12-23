@@ -76,7 +76,9 @@ rust/build:
   stage: test
   image: $CI_REGISTRY/$BUILD_IMAGES_PROJECT:$FEDORA_BUILD
   script:
-    - cargo build
+    - cargo clippy --all-targets -- -D warnings
+    - cargo build --release
+    - cargo test
 
 python/build:
   stage: test
