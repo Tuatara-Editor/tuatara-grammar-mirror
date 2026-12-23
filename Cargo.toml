@@ -4,7 +4,7 @@ description = "rpmspec grammar for the tree-sitter parsing library"
 version = "0.0.1"
 keywords = ["incremental", "parsing", "rpmspec"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/tree-sitter/tree-sitter-rpmspec"
+repository = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec"
 edition = "2018"
 license = "MIT"
 
