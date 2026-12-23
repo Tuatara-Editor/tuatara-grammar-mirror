@@ -29,6 +29,15 @@ fn main() {
 
     c_config.compile("tree-sitter-rpmspec");
 
+    for query in [
+        "rpmspec/queries/highlights.scm",
+        "rpmspec/queries/injections.scm",
+        "rpmspec/queries/locals.scm",
+        "rpmspec/queries/tags.scm",
+    ] {
+        println!("cargo:rerun-if-changed={query}");
+    }
+
     println!("cargo:rustc-check-cfg=cfg(with_highlights_query)");
     if std::path::Path::new("rpmspec/queries/highlights.scm").exists() {
         println!("cargo:rustc-cfg=with_highlights_query");
@@ -38,11 +47,11 @@ fn main() {
         println!("cargo:rustc-cfg=with_injections_query");
     }
     println!("cargo:rustc-check-cfg=cfg(with_locals_query)");
-    if std::path::Path::new("queries/locals.scm").exists() {
+    if std::path::Path::new("rpmspec/queries/locals.scm").exists() {
         println!("cargo:rustc-cfg=with_locals_query");
     }
     println!("cargo:rustc-check-cfg=cfg(with_tags_query)");
-    if std::path::Path::new("queries/tags.scm").exists() {
+    if std::path::Path::new("rpmspec/queries/tags.scm").exists() {
         println!("cargo:rustc-cfg=with_tags_query");
     }
 }
