@@ -5,7 +5,7 @@ version = "0.0.1"
 keywords = ["incremental", "parsing", "rpmspec"]
 categories = ["parsing", "text-editors"]
 repository = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec"
-edition = "2018"
+edition = "2021"
 license = "MIT"
 
 build = "bindings/rust/build.rs"

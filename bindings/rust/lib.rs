@@ -22,7 +22,7 @@
 
 use tree_sitter_language::LanguageFn;
 
-extern "C" {
+unsafe extern "C" {
     fn tree_sitter_rpmspec() -> *const ();
     fn tree_sitter_rpmbash() -> *const ();
 }
