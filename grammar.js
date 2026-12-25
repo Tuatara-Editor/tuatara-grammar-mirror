@@ -195,22 +195,40 @@ module.exports = grammar({
         seq(
           "(",
           "use",
-          repeat(choice($.use_module_global, $.use_module_select)),
+          repeat(
+            choice($.use_module_global, $.use_alias, $.use_module_select),
+          ),
           ")",
         ),
       ),
 
     // A use group is written bare: nothing evaluates a use form, so no quote
-    // guards it.
+    // guards it. Every name in it is plain: a use form holds no path. A
+    // global is a one-segment module; a select is a head and its items.
 
-    use_module_global: ($) => $.symbol,
-    use_module_select: ($) => seq("(", repeat($._use_item), ")"),
+    use_module_global: ($) => $._use_name,
+    use_module_select: ($) => seq("(", $._use_name, repeat($._use_item), ")"),
 
-    // A use item is a leaf name or a nested group recursing under the
-    // enclosing prefix with its head as the next segment.
+    // A use item is a leaf name, a leaf under an alias, or a nested group
+    // recursing under the enclosing prefix with its head as the next segment.
 
-    _use_item: ($) => choice($.symbol, $.use_item_group),
-    use_item_group: ($) => seq("(", $.symbol, repeat($._use_item), ")"),
+    _use_item: ($) => choice($._use_name, $.use_alias, $.use_item_group),
+    use_item_group: ($) => seq("(", $._use_name, repeat($._use_item), ")"),
+
+    // An alias names a leaf under another name: a module under the key its
+    // paths go through, or a name a module declares under the name it is read
+    // by. It stands where a leaf does and never as a group's head.
+
+    use_alias: ($) =>
+      seq(
+        "(",
+        field("name", $._use_name),
+        $.dot,
+        field("alias", $._use_name),
+        ")",
+      ),
+
+    _use_name: ($) => alias($._word, $.symbol),
 
     // Val definition. The value is data, bound verbatim.
 

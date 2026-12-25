@@ -39,6 +39,11 @@
 (use_module_select (symbol) @namespace)
 (use_item_group . (symbol) @namespace)
 
+;; An alias, (name . alias), is left uncaptured. At the top level it names a
+;; module under a key, but below a group the grammar cannot tell a module
+;; under a key from a name a module declares opened under another name: a
+;; prefix and a module are told apart by the file system alone.
+
 ;; Val definition
 [ "val" ] @keyword
 

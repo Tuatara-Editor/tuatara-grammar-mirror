@@ -136,24 +136,90 @@ Use module (global and select)
         (symbol)))))
 
 ================================================================================
-Use module with a hierarchical path
+Use module with a path is refused
+:error
 ================================================================================
 
 (use std:list (std:lang cond match))
 
 --------------------------------------------------------------------------------
 
+================================================================================
+Use module under an alias at the top level
+================================================================================
+
+(use (standalone . s) list)
+
+--------------------------------------------------------------------------------
+
 (source_file
   (top_level_stmt
     (use_module
+      (use_alias
+        name: (symbol)
+        (dot)
+        alias: (symbol))
       (use_module_global
-        (symbol
-          (colon)))
-      (use_module_select
-        (symbol
-          (colon))
-        (symbol)
         (symbol)))))
+
+================================================================================
+Use module under an alias below a prefix
+================================================================================
+
+(use (std io (list . l)) (crispy (exchange (deribit (feed . deribit-feed)))))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (use_module
+      (use_module_select
+        (symbol)
+        (symbol)
+        (use_alias
+          name: (symbol)
+          (dot)
+          alias: (symbol)))
+      (use_module_select
+        (symbol)
+        (use_item_group
+          (symbol)
+          (use_item_group
+            (symbol)
+            (use_alias
+              name: (symbol)
+              (dot)
+              alias: (symbol))))))))
+
+================================================================================
+Use a name under an alias
+================================================================================
+
+(use (std (iterators map (foldl . fold))))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_stmt
+    (use_module
+      (use_module_select
+        (symbol)
+        (use_item_group
+          (symbol)
+          (symbol)
+          (use_alias
+            name: (symbol)
+            (dot)
+            alias: (symbol)))))))
+
+================================================================================
+Use module with an alias as a group's head is refused
+:error
+================================================================================
+
+(use (std ((list . l) map)))
+
+--------------------------------------------------------------------------------
 
 ================================================================================
 Use module with nested items
