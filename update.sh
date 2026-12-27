@@ -16,7 +16,8 @@
 #        update.sh push DIR               push what DIR holds to this repository
 #        update.sh check [MANIFEST]       say which pinned commits are not here
 # A source that does not answer is said so and passed over until the next run.
-# Exit status: 0, or 1 when check finds a pinned commit missing.
+# Exit status: 0, or 1 when push has one refused or check finds a pinned commit
+# missing.
 set -euo pipefail
 mirror="${MIRROR:-https://github.com/Tuatara-Editor/tuatara-grammar-mirror}"
 manifest_url=https://raw.githubusercontent.com/Tuatara-Editor/tuatara/main/syntax/grammars.tsv
@@ -65,14 +66,15 @@ gather() {
 }
 
 push() {
-  local ref names
+  local ref names refused=0
   names="$(held)"
   # one at a time, so that one refused keeps no other out
-  git -C "$1" for-each-ref --format='%(refname)' refs/grammars | while read -r ref; do
+  while read -r ref; do
     grep -qxF "$ref" <<< "$names" && continue
     if git -C "$1" push -q "${PUSH_TO:-$mirror}" "$ref:$ref"; then echo "$ref added"
-    else echo "$ref was refused"; fi
-  done
+    else echo "$ref was refused"; refused=1; fi
+  done < <(git -C "$1" for-each-ref --format='%(refname)' refs/grammars)
+  return $refused
 }
 
 check() {

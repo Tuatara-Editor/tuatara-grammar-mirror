@@ -1,7 +1,10 @@
 # Brings what is new in the mirrored grammars in once a week, or by hand
 # (Actions, Update, Run workflow). Nothing fetched is run; the token that may
 # write is given only to the step that pushes, and it reaches this repository
-# alone. The run fails when a commit Tuatara pins is not here.
+# alone. The run fails when a commit is refused, or one Tuatara pins is not here.
+#
+# GitHub refuses that token a commit whose history changes a workflow file. The
+# run names it; push it by hand with update.sh gather and update.sh push.
 name: Update
 on:
   schedule:
@@ -30,4 +33,5 @@ jobs:
           git config --global credential.https://github.com.helper '!gh auth git-credential'
           ./update.sh push "$RUNNER_TEMP/grammars"
       - name: Every commit Tuatara pins is here
+        if: ${{ !cancelled() }}
         run: ./update.sh check
