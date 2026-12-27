@@ -1,0 +1,33 @@
+# Brings what is new in the mirrored grammars in once a week, or by hand
+# (Actions, Update, Run workflow). Nothing fetched is run; the token that may
+# write is given only to the step that pushes, and it reaches this repository
+# alone. The run fails when a commit Tuatara pins is not here.
+name: Update
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch what is new
+        run: ./update.sh gather "$RUNNER_TEMP/grammars"
+      - name: Add it here
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global credential.https://github.com.helper '!gh auth git-credential'
+          ./update.sh push "$RUNNER_TEMP/grammars"
+      - name: Every commit Tuatara pins is here
+        run: ./update.sh check
